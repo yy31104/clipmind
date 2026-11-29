@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "purpose": "ClipMind software-screen V2 development. Exposed and newly annotated sources may be used for development and validation folds.",
+  "cases": [
+    {
+      "case_id": "software-gimp",
+      "title": "GIMP fit the image to the canvas",
+      "page_url": "https://commons.wikimedia.org/wiki/File:GIMP_fit_the_image_to_the_canvas.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/GIMP_fit_the_image_to_the_canvas.webm",
+      "creator": "Info-farmer",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher_media_bytes": 62234292,
+      "publisher_media_sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+      "publisher_file": "gimp-original.webm",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 197.199,
+      "captions_available": false,
+      "source_first_video_pts": 1,
+      "native_video_time_base": "1/1000",
+      "publisher": "Info-farmer",
+      "publication_host": "Wikimedia Commons",
+      "software": [
+        "GIMP"
+      ],
+      "coverage": [
+        "raster graphics",
+        "layers",
+        "resize form"
+      ],
+      "license_proof_url": "https://commons.wikimedia.org/wiki/File:GIMP_fit_the_image_to_the_canvas.webm",
+      "exposure": "previously published evaluation",
+      "public_source_labels": "https://github.com/yy31104/clipmind/blob/3a26d3c/docs/data/software-screen-labels.json",
+      "source_label_file_sha256": "88bc16d6581d19288467a3098782943cb4efd43c20ac8d3b8950900456f719bf",
+      "original_media": {
+        "path": "media/gimp-original.webm",
+        "sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+        "bytes": 62234292,
+        "duration_seconds": 197.199,
+        "format": "matroska,webm",
+        "video_codec": "vp8",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 1,
+        "width": 1920,
+        "height": 1080
+      },
+      "working_input": {
+        "path": "working/software-gimp/input.mp4",
+        "sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+        "bytes": 62234292,
+        "duration_seconds": 197.199,
+        "format": "matroska,webm",
+        "video_codec": "vp8",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 1,
+        "width": 1920,
+        "height": 1080
+      },
+      "preparation": "Publisher file linked byte for byte into working/input.mp4."
+    },
+    {
+      "case_id": "software-live-kotlin",
+      "title": "Live Coding for Artists and Designers",
+      "page_url": "https://media.ccc.de/v/lgm-2026-110673-live-coding-for-artists-and-designers",
+      "source_url": "https://cdn.media.ccc.de/conferences/lgm/2026/h264-sd/lgm2026-110673-eng-Live_Coding_for_Artists_and_Designers_sd.mp4",
+      "creator": "Abe Pazos Solatie",
+      "license": "CC BY 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher_media_bytes": 125517090,
+      "publisher_media_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+      "publisher_file": "lgm-original.mp4",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 1366.122,
+      "captions_available": false,
+      "source_first_video_pts": 256,
+      "native_video_time_base": "1/12800",
+      "recording_credit": "c3voc and Chaos West TV",
+      "publisher": "Libre Graphics Meeting / c3voc",
+      "publication_host": "media.ccc.de",
+      "software": [
+        "IntelliJ IDEA",
+        "OPENRNDR"
+      ],
+      "coverage": [
+        "Kotlin",
+        "code",
+        "graphics preview"
+      ],
+      "license_proof_url": "https://media.ccc.de/v/lgm-2026-110673-live-coding-for-artists-and-designers",
+      "exposure": "previously published evaluation",
+      "public_source_labels": "https://github.com/yy31104/clipmind/blob/3a26d3c/docs/data/software-screen-labels.json",
+      "source_label_file_sha256": "88bc16d6581d19288467a3098782943cb4efd43c20ac8d3b8950900456f719bf",
+      "original_media": {
+        "path": "media/lgm-original.mp4",
+        "sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+        "bytes": 125517090,
+        "duration_seconds": 1366.122,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/12800",
+        "source_first_video_pts": 256,
+        "width": 720,
+        "height": 576
+      },
+      "working_input": {
+        "path": "working/software-live-kotlin/input.mp4",
+        "sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+        "bytes": 125517090,
+        "duration_seconds": 1366.122,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/12800",
+        "source_first_video_pts": 256,
+        "width": 720,
+        "height": 576
+      },
+      "preparation": "Publisher file linked byte for byte into working/input.mp4."
+    },
+    {
+      "id": "mucad-parametric-bricks",
+      "role": "code",
+      "filename": "mucad-params-1098.mp4",
+      "title": "µcad Live Coding: Parametric Bricks",
+      "creator": "Micha (Main mucad channel)",
+      "page_url": "https://fair.tube/w/bEnaFxqjtWGYYDmRzSMyTj",
+      "publisher_metadata_url": "https://fair.tube/api/v1/videos/5656b1c6-f370-4039-8218-2e1470bed928",
+      "source_url": "https://fair.tube/download/streaming-playlists/hls/videos/5656b1c6-f370-4039-8218-2e1470bed928-1098-fragmented.mp4",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher_media_bytes": 28558828,
+      "publisher_media_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+      "duration_seconds": 240.421016,
+      "native_video_time_base": "1/15360",
+      "source_first_video_pts": 1014,
+      "source_last_video_pts": 3693046,
+      "native_video_frame_count": 7212,
+      "frame_width": 1628,
+      "frame_height": 1098,
+      "container_start_seconds": 0.045,
+      "publication_date": "2026-10-28",
+      "provenance": "Whole source-aspect 1098p fragmented MP4 downloadable from the producer's FairTube upload. The producer API marks this video as CC BY 4.0.",
+      "case_id": "mucad-parametric-bricks",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 240.421016,
+      "captions_available": false,
+      "publisher": "Main mucad channel",
+      "publication_host": "FairTube",
+      "software": [
+        "µcad"
+      ],
+      "coverage": [
+        "CAD",
+        "code",
+        "3D render"
+      ],
+      "license_proof_url": "https://fair.tube/api/v1/videos/5656b1c6-f370-4039-8218-2e1470bed928",
+      "exposure": "previously published evaluation",
+      "public_source_labels": "https://github.com/yy31104/clipmind/blob/3a26d3c/docs/data/software-screen-reserve-labels.json",
+      "source_label_file_sha256": "2e17a426203966d3237b5d841d81333e51106d3bcf82b6ff5439b9a3610f9a8c",
+      "original_media": {
+        "path": "media/mucad-params-1098.mp4",
+        "sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+        "bytes": 28558828,
+        "duration_seconds": 240.421016,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/15360",
+        "source_first_video_pts": 1014,
+        "width": 1628,
+        "height": 1098
+      },
+      "working_input": {
+        "path": "working/mucad-parametric-bricks/input.mp4",
+        "sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+        "bytes": 28558828,
+        "duration_seconds": 240.421016,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/15360",
+        "source_first_video_pts": 1014,
+        "width": 1628,
+        "height": 1098
+      },
+      "preparation": "Publisher file linked byte for byte into working/input.mp4."
+    },
+    {
+      "id": "ocdp-inkscape",
+      "role": "software_workflow",
+      "filename": "ocdp-inkscape.webm",
+      "title": "How to use Inkscape",
+      "creator": "Ocdp",
+      "page_url": "https://commons.wikimedia.org/wiki/File:How_to_use_Inkscape.webm",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/How_to_use_Inkscape.webm",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher_media_bytes": 25830718,
+      "publisher_media_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+      "duration_seconds": 321.302,
+      "native_video_time_base": "1/1000",
+      "source_first_video_pts": 7,
+      "source_last_video_pts": 321207,
+      "native_video_frame_count": 9637,
+      "frame_width": 1920,
+      "frame_height": 1080,
+      "container_start_seconds": 0.0,
+      "publication_date": "2024-12-10",
+      "provenance": "Original full-resolution WebM self-uploaded by the copyright holder at Wikimedia Commons.",
+      "case_id": "ocdp-inkscape",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 321.302,
+      "captions_available": false,
+      "publisher": "Ocdp",
+      "publication_host": "Wikimedia Commons",
+      "software": [
+        "Inkscape"
+      ],
+      "coverage": [
+        "vector graphics",
+        "editor",
+        "render"
+      ],
+      "license_proof_url": "https://commons.wikimedia.org/wiki/File:How_to_use_Inkscape.webm",
+      "exposure": "previously published evaluation",
+      "public_source_labels": "https://github.com/yy31104/clipmind/blob/3a26d3c/docs/data/software-screen-reserve-labels.json",
+      "source_label_file_sha256": "2e17a426203966d3237b5d841d81333e51106d3bcf82b6ff5439b9a3610f9a8c",
+      "original_media": {
+        "path": "media/ocdp-inkscape.webm",
+        "sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+        "bytes": 25830718,
+        "duration_seconds": 321.302,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 7,
+        "width": 1920,
+        "height": 1080
+      },
+      "working_input": {
+        "path": "working/ocdp-inkscape/input.mp4",
+        "sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+        "bytes": 25830718,
+        "duration_seconds": 321.302,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 7,
+        "width": 1920,
+        "height": 1080
+      },
+      "preparation": "Publisher file linked byte for byte into working/input.mp4."
+    },
+    {
+      "case_id": "r03-a03",
+      "title": "Hello World in Linux with GCC, Emacs and Makefiles",
+      "authors": [
+        "Renepick"
+      ],
+      "publisher": "Renepick",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hallo_Welt_in_Linux_mit_gcc,_emacs_und_make_files..ogv",
+      "video_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Hallo_Welt_in_Linux_mit_gcc%2C_emacs_und_make_files..ogv",
+      "license": "CC BY-SA 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "license_proof_url": "https://commons.wikimedia.org/wiki/File:Hallo_Welt_in_Linux_mit_gcc,_emacs_und_make_files..ogv",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 1242.133333,
+      "ocr_languages": [
+        "de-DE"
+      ],
+      "tesseract_languages": "eng",
+      "captions_available": false,
+      "captions_reason": "The publisher lists no timed caption tracks for these bytes.",
+      "captions_inventory_url": "https://commons.wikimedia.org/w/api.php?action=query&list=allpages&apnamespace=102&apprefix=Hallo_Welt_in_Linux_mit_gcc%2C_emacs_und_make_files..ogv&format=json",
+      "creator": "Renepick",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Hallo_Welt_in_Linux_mit_gcc%2C_emacs_und_make_files..ogv",
+      "publisher_file": "r03-a03-original.ogv",
+      "publisher_media_bytes": 57962395,
+      "publisher_media_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+      "publication_host": "Wikimedia Commons",
+      "software": [
+        "GNU Emacs",
+        "GCC",
+        "GNU Make"
+      ],
+      "coverage": [
+        "C code",
+        "terminal",
+        "command output",
+        "diagnostic"
+      ],
+      "exposure": "previously published evaluation",
+      "public_source_labels": "https://github.com/yy31104/clipmind/blob/3a26d3c/docs/data/v160-round3-labels.json",
+      "source_label_file_sha256": "b5dcea5259091b4c22cb21b73600c74fe7db4111c8d7a6caaef3b735aa681ffb",
+      "original_media": {
+        "path": "media/r03-a03-original.ogv",
+        "sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+        "bytes": 57962395,
+        "duration_seconds": 1242.133333,
+        "format": "ogg",
+        "video_codec": "theora",
+        "native_video_time_base": "1/15",
+        "source_first_video_pts": 0,
+        "width": 800,
+        "height": 592
+      },
+      "working_input": {
+        "path": "working/r03-a03/input.mp4",
+        "sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+        "bytes": 57962395,
+        "duration_seconds": 1242.133333,
+        "format": "ogg",
+        "video_codec": "theora",
+        "native_video_time_base": "1/15",
+        "source_first_video_pts": 0,
+        "width": 800,
+        "height": 592
+      },
+      "preparation": "Publisher file linked byte for byte into working/input.mp4."
+    },
+    {
+      "title": "Typing Chinese characters with SunPinyin screencast",
+      "creator": "Derbeth",
+      "publisher": "Derbeth",
+      "publication_host": "Wikimedia Commons",
+      "publication_date": "2022-02-19",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Typing_Chinese_characters_with_SunPinyin_screencast.webm",
+      "license_proof_url": "https://commons.wikimedia.org/w/index.php?title=File:Typing_Chinese_characters_with_SunPinyin_screencast.webm&oldid=1257873235",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Typing_Chinese_characters_with_SunPinyin_screencast.webm",
+      "license": "CC BY 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence": "The Commons file page identifies the upload as the author's own work and explicitly grants CC BY 4.0.",
+      "publisher_media_bytes": 3985181,
+      "publisher_media_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+      "software": [
+        "SunPinyin for IBus",
+        "LibreOffice Writer"
+      ],
+      "coverage": [
+        "Chinese input-method interface",
+        "candidate popover",
+        "committed text"
+      ],
+      "captions_available": false,
+      "captions_reason": "Rendered text and input method demo with no speech reference used.",
+      "ocr_languages": [
+        "zh-Hans",
+        "en-US"
+      ],
+      "tesseract_languages": "chi_sim+eng",
+      "case_id": "derbeth-sunpinyin",
+      "exposure": "source-only development annotation",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 83.384,
+      "publisher_source_window_seconds": [
+        0,
+        83.384
+      ],
+      "original_media": {
+        "path": "media/derbeth-sunpinyin-original.webm",
+        "sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+        "bytes": 3985181,
+        "duration_seconds": 83.384,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 0,
+        "width": 640,
+        "height": 640
+      },
+      "working_input": {
+        "path": "working/derbeth-sunpinyin/input.mp4",
+        "sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+        "bytes": 3985181,
+        "duration_seconds": 83.384,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 0,
+        "width": 640,
+        "height": 640
+      },
+      "preparation_command": [
+        "ln",
+        "media/derbeth-sunpinyin-original.webm",
+        "working/derbeth-sunpinyin/input.mp4"
+      ]
+    },
+    {
+      "title": "Creating Charts With LibreOffice",
+      "creator": "DistroTube",
+      "publisher": "DistroTube",
+      "publication_host": "Wikimedia Commons",
+      "publication_date": "2023-11-20",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Creating_Charts_With_LibreOffice.webm",
+      "creator_publication_url": "https://www.youtube.com/watch?v=4co7k-IyG6Y",
+      "license_proof_url": "https://commons.wikimedia.org/w/index.php?title=File:Creating_Charts_With_LibreOffice.webm&oldid=1145691951",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Creating_Charts_With_LibreOffice.webm",
+      "license": "CC BY 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "license_evidence": "Commons reviewer Speravir confirmed the creator's YouTube CC BY 3.0 grant on 2025-05-08. The downloaded bytes are the legally distributed Commons original, an import of the creator's video.",
+      "publisher_media_bytes": 66101291,
+      "publisher_media_sha1": "7c5195ac8d0d4621e9328715da3bc907e54c4d87",
+      "publisher_media_sha256": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+      "software": [
+        "LibreOffice Calc"
+      ],
+      "coverage": [
+        "spreadsheet",
+        "selection",
+        "wizard",
+        "chart render"
+      ],
+      "captions_available": false,
+      "captions_reason": "This licensed Commons rendition has no bound publisher speech captions in the corpus.",
+      "ocr_languages": [
+        "en-US"
+      ],
+      "tesseract_languages": "eng",
+      "excerpt_seek_container_seconds": "112.000",
+      "case_id": "distrotube-calc-charts",
+      "exposure": "source-only development annotation",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 110.0,
+      "publisher_source_window_seconds": [
+        112,
+        222
+      ],
+      "original_media": {
+        "path": "media/distrotube-calc-charts-original.webm",
+        "sha256": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+        "bytes": 66101291,
+        "duration_seconds": 859.424,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "working_input": {
+        "path": "working/distrotube-calc-charts/input.mp4",
+        "sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+        "bytes": 9179842,
+        "duration_seconds": 110.0,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "preparation_command": [
+        "sh",
+        "prepare_excerpt.sh",
+        "media/distrotube-calc-charts-original.webm",
+        "112.000",
+        "110",
+        "working/distrotube-calc-charts/input.mp4"
+      ]
+    },
+    {
+      "title": "Top 10 reasons why you should be using Eshell",
+      "creator": "Howard Abrams",
+      "publisher": "EmacsConf 2022",
+      "publication_host": "media.emacsconf.org",
+      "publication_date": "2022-12-04",
+      "page_url": "https://emacsconf.org/2022/talks/eshell/",
+      "license_proof_url": "https://emacsconf.org/2022/submit/",
+      "license_confirmation_url": "https://emacsconf.org/2022/organizers-notebook/#streaming",
+      "source_url": "https://media.emacsconf.org/2022/emacsconf-2022-eshell--top-10-reasons-why-you-should-be-using-eshell--howard-abrams--main.webm",
+      "license": "CC BY-SA 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "The organizer's submission terms apply CC BY-SA 4.0 to prerecordings and the organizer's public release states the same terms for videos. The organizer's talk page identifies the speaker and provides this exact download.",
+      "publisher_media_bytes": 47105751,
+      "publisher_media_sha256": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+      "software": [
+        "GNU Emacs",
+        "Eshell"
+      ],
+      "coverage": [
+        "terminal",
+        "REPL",
+        "commands",
+        "command output",
+        "dark pane"
+      ],
+      "captions_available": false,
+      "captions_reason": "The talk has publisher captions. This development excerpt uses a visual-only score and omits the speech reference.",
+      "ocr_languages": [
+        "en-US"
+      ],
+      "tesseract_languages": "eng",
+      "excerpt_seek_container_seconds": "28.028",
+      "case_id": "howard-abrams-eshell",
+      "exposure": "source-only development annotation",
+      "sample_start_seconds": 0,
+      "sample_end_seconds": 127.011,
+      "publisher_source_window_seconds": [
+        28,
+        155
+      ],
+      "original_media": {
+        "path": "media/howard-abrams-eshell-original.webm",
+        "sha256": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+        "bytes": 47105751,
+        "duration_seconds": 841.961,
+        "format": "matroska,webm",
+        "video_codec": "vp9",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 28,
+        "width": 1920,
+        "height": 1200
+      },
+      "working_input": {
+        "path": "working/howard-abrams-eshell/input.mp4",
+        "sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+        "bytes": 3671490,
+        "duration_seconds": 127.011,
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video_codec": "h264",
+        "native_video_time_base": "1/1000",
+        "source_first_video_pts": 0,
+        "width": 1920,
+        "height": 1200
+      },
+      "preparation_command": [
+        "sh",
+        "prepare_excerpt.sh",
+        "media/howard-abrams-eshell-original.webm",
+        "28.028",
+        "127",
+        "working/howard-abrams-eshell/input.mp4"
+      ]
+    }
+  ]
+}
