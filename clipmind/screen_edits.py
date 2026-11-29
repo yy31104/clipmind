@@ -147,11 +147,12 @@ def _settled_patch(
         negative = mask & (measured < 0)
         replaced = min(np.count_nonzero(positive), np.count_nonzero(negative))
         pixels = np.count_nonzero(mask)
-        if low_motion and _settled_ink(
+        if _settled_ink(
             before, delta, tail, stable, x, y, w, h, count, returns_to_earlier_view,
         ):
             return True
-        if (pixels < 18 or replaced < 6 or np.count_nonzero(strong[region] & mask) < 8
+        durable_pixels = np.count_nonzero(strong[region] & mask)
+        if (pixels < 18 or replaced < 6 or durable_pixels < 8
                 or np.max(np.abs(measured[mask])) < 42):
             continue
         _, _, span_w, span_h = cv2.boundingRect(mask.astype(np.uint8))
@@ -168,11 +169,18 @@ def _settled_patch(
             tone = np.median(background)
             artwork = np.mean((np.abs(background - tone) <= 16)
                               & (np.abs(background + delta[padded] - tone) <= 16)) >= 0.65
-        if not artwork:
-            if (not low_motion or count - np.count_nonzero(strong[padded]) > max(8, 0.17 * pixels)
-                    or max(np.count_nonzero(frame[region] >= 24) for frame in tail)
-                    > max(15, 0.43 * pixels)):
-                continue
+        local_motion = max(np.count_nonzero(frame[region] >= 24) for frame in tail)
+        stationary_edit = (low_motion
+                           and count - np.count_nonzero(strong[padded]) <= max(8, 0.17 * pixels)
+                           and local_motion <= max(15, 0.43 * pixels))
+        # A small region can change durably while a pointer or an indicator
+        # elsewhere on the screen is still moving.
+        local_edit = (durable_pixels >= 32
+                      and durable_pixels >= 0.7 * np.count_nonzero(strong[region])
+                      and local_motion <= max(12, 0.35 * durable_pixels)
+                      and not returns_to_earlier_view(region, mask))
+        if not (artwork or stationary_edit or local_edit):
+            continue
         # Two independently durable contrast directions certify a local
         # replacement. A filled blinking or relocated caret can also give
         # both directions, so exclude patches dominated by solid blocks.

@@ -78,6 +78,21 @@ class IncrementalScreenTests(unittest.TestCase):
             self.assertEqual(kept[0].path.name, '2.png')
             self.assertEqual(kept[0].stable_duration, 3)
 
+    def test_unrelated_later_change_does_not_replace_the_cut_screenshot(self):
+        before = Image.new('L', (640, 360), 24)
+        cut = before.copy()
+        ImageDraw.Draw(cut).rectangle((0, 0, 275, 359), fill=210)
+        later = cut.copy()
+        ImageDraw.Draw(later).rectangle((352, 263, 621, 285), fill=43)
+        with tempfile.TemporaryDirectory() as directory:
+            frames = []
+            for i, image in enumerate([before] * 3 + [cut] * 2 + [later] * 4):
+                path = Path(directory) / f'{i}.png'
+                image.save(path)
+                frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+            self.assertEqual([(f.timestamp, f.source_timestamp) for f in media.dedupe(frames)],
+                             [(0, 0), (1.5, 1.5)])
+
     def test_repeated_characters_still_form_a_complete_build(self):
         frames = [Frame(0, 0, Path('a.jpg'), lines=('x = x + x',)),
                   Frame(1, 12, Path('b.jpg'), lines=('x = x + x', 'x = x + x'))]
@@ -207,6 +222,27 @@ class IncrementalScreenTests(unittest.TestCase):
                 else:
                     self.assertEqual([f.timestamp for f in kept], [0])
 
+    def test_local_edit_survives_unrelated_motion_when_it_persists(self):
+        font = ImageFont.load_default(size=26)
+        for persistent in (False, True):
+            with self.subTest(persistent=persistent), tempfile.TemporaryDirectory() as directory:
+                frames = []
+                for i in range(14):
+                    path = Path(directory) / f'{i}.png'
+                    image = Image.new('L', (640, 360), 23)
+                    draw = ImageDraw.Draw(image)
+                    draw.text((32, 60), 'Configuration', font=font, fill=240)
+                    value = int(i == 6 or (persistent and i > 6))
+                    draw.text((220, 130), f'timeout = {value}', font=font, fill=240)
+                    if i % 2:
+                        draw.rectangle((0, 280, 639, 308), fill=41)
+                    image.save(path)
+                    frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+                kept = media.dedupe(frames)
+                self.assertEqual([frame.timestamp for frame in kept], [0, 3] if persistent else [0])
+                if persistent:
+                    self.assertEqual(kept[-1].source_timestamp, 3)
+
     def test_inverting_caret_does_not_hide_a_new_glyph_or_duplicate_old_ink(self):
         for edit in (False, True):
             with self.subTest(edit=edit), tempfile.TemporaryDirectory() as directory:
@@ -287,6 +323,9 @@ class IncrementalScreenTests(unittest.TestCase):
             scrolled = [(0, .5, 1, paths[1]), (1, 1.5, 3, paths[3])]
             self.assertEqual(captures(paths), [*scrolled, (3, 3, 6, paths[6])])
             self.assertEqual(captures(paths[:6]), scrolled)
+            self.assertEqual(captures([paths[-1]] * 4 + paths),
+                             [(0, 0, 0, paths[-1]), (2, 2, 4, paths[0]),
+                              (3, 3.5, 7, paths[3]), (5, 5, 10, paths[6])])
             flashed = paths[:3] + [paths[0]] * 3 + paths[6:]
             self.assertEqual(captures(flashed), [(0, 1.5, 3, paths[0]), (3, 3, 6, paths[6])])
 
