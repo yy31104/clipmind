@@ -1,0 +1,89 @@
+{
+  "commit_with_runtime_changes": "99e4c7b",
+  "native_vision_smoke": {
+    "passed": true,
+    "recognized_slide_count": 4,
+    "ocr_failures": 0,
+    "fixture": "generated-silent-four-slide-video",
+    "model_scope": "warm Vision synthetic control"
+  },
+  "docker_image": "sha256:d19231e1855fde1b456c05b5d1a447a29eaf0cdb5500dfd2baf9085900a02613",
+  "architecture": "arm64",
+  "versions": {
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.8.2",
+    "numpy": "2.5.2"
+  },
+  "docker_cpus": 4,
+  "docker_memory_bytes": 4294967296,
+  "source_case": "software-live-kotlin",
+  "source_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+  "input_wav_sha256": {
+    "parity.wav": "4c6fb327cf80edfdc86cd9246b8897069b8ced062ae88ee81f5b62fbd7672e69",
+    "stress.wav": "f432829cf001e4f2d79632619ab8cbf906fe23e508b17858913863817986b43b"
+  },
+  "input_duration_seconds": {
+    "parity": 1366.122188,
+    "stress": 2732.244313
+  },
+  "stress_input": "Two consecutive copies of the exposed recording audio decoded to PCM mono at 16 kHz.",
+  "identical_transcript_records_and_word_times_on_parity": true,
+  "speech_model": "large-v3-turbo",
+  "language_detection": "auto",
+  "runs": {
+    "stock-parity": {
+      "exit_code": 0,
+      "oom_killed": false,
+      "started_at": "2026-11-29T06:08:37.995522293Z",
+      "finished_at": "2026-11-29T06:12:11.323431878Z",
+      "mode": "stock",
+      "engine": "faster-whisper",
+      "model": "large-v3-turbo",
+      "language": "en",
+      "segments": 166,
+      "word_count": 2507,
+      "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+      "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d",
+      "memory_peak_bytes": 3304513536,
+      "elapsed_seconds": 212.552
+    },
+    "bounded-parity": {
+      "exit_code": 0,
+      "oom_killed": false,
+      "started_at": "2026-11-29T06:12:11.808840628Z",
+      "finished_at": "2026-11-29T06:16:00.116794387Z",
+      "mode": "bounded",
+      "engine": "faster-whisper",
+      "model": "large-v3-turbo",
+      "language": "en",
+      "segments": 166,
+      "word_count": 2507,
+      "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+      "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d",
+      "memory_peak_bytes": 3748962304,
+      "elapsed_seconds": 227.263
+    },
+    "stock-stress": {
+      "exit_code": 137,
+      "oom_killed": true,
+      "started_at": "2026-11-29T06:16:00.448628387Z",
+      "finished_at": "2026-11-29T06:16:12.106734545Z"
+    },
+    "bounded-stress": {
+      "exit_code": 0,
+      "oom_killed": false,
+      "started_at": "2026-11-29T06:16:12.698340212Z",
+      "finished_at": "2026-11-29T06:26:25.819401843Z",
+      "mode": "bounded",
+      "engine": "faster-whisper",
+      "model": "large-v3-turbo",
+      "language": "en",
+      "segments": 332,
+      "word_count": 5018,
+      "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+      "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c",
+      "memory_peak_bytes": 4154859520,
+      "elapsed_seconds": 611.629
+    }
+  }
+}
