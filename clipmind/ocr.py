@@ -49,7 +49,12 @@ _worker_stderr = deque(maxlen=16)
 _worker_stderr_tail = ""
 _worker_module_path = None
 _worker_requests = 0
+_vision_first_request_done = False
 _VISION_REQUEST_TIMEOUT = 10.0
+# macOS loads the accurate text recognizer on its first use in a session and
+# that load alone can take minutes, so the first request waits much longer.
+# Without this the whole run returns OCR failures on an otherwise healthy Mac.
+_VISION_FIRST_REQUEST_TIMEOUT = 300.0
 _VISION_MAX_REQUESTS = 32
 _VISION_IDLE_SECONDS = 30.0
 RECOVER_MAX_COVERED = 0.5
@@ -529,6 +534,7 @@ def _expire_vision_worker(process, requests: int) -> None:
 def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResult:
     global _worker_process, _worker_connection, _worker_requests, _worker_idle_timer
     global _worker_reader, _worker_error_reader, _worker_replies, _worker_module_path
+    global _vision_first_request_done
     with _worker_lock:
         started = time.monotonic()
         if _worker_idle_timer is not None:
@@ -560,11 +566,13 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
                 args=(_worker_process.stderr, _worker_stderr), daemon=True)
             _worker_reader.start()
             _worker_error_reader.start()
+        budget = (_VISION_REQUEST_TIMEOUT if _vision_first_request_done
+                  else _VISION_FIRST_REQUEST_TIMEOUT)
         try:
             _worker_connection.write(json.dumps({"image": str(image.resolve()),
                                                  "languages": languages}) + "\n")
             _worker_connection.flush()
-            kind, value = _worker_replies.get(timeout=max(0, _VISION_REQUEST_TIMEOUT -
+            kind, value = _worker_replies.get(timeout=max(0, budget -
                                                             (time.monotonic() - started)))
             if kind != "reply":
                 raise OCRError(value)
@@ -575,9 +583,10 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
                 for block in value["blocks"]))
             _worker_module_path = value.get("ocr_module")
         except (queue.Empty, BrokenPipeError, OSError, OCRError, KeyError, TypeError) as exc:
+            _vision_first_request_done = True
             _stop_vision_worker()
             if isinstance(exc, queue.Empty):
-                error = OCRError("Vision recognition exceeded its 10-second deadline")
+                error = OCRError(f"Vision recognition exceeded its {budget:g}-second deadline")
             elif isinstance(exc, OCRError):
                 error = exc
             else:
@@ -585,6 +594,7 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
             if _worker_stderr_tail:
                 error.add_note(_worker_stderr_tail)
             raise error from exc
+        _vision_first_request_done = True
         _worker_requests += 1
         process = _worker_process
         _worker_idle_timer = threading.Timer(_VISION_IDLE_SECONDS, _expire_vision_worker,
