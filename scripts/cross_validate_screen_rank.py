@@ -84,18 +84,38 @@ def training_rows(runs):
     return features, target, weights
 
 
-def fit_logistic(features, target, weights):
+def nearby_contrasts(runs, scale):
+    contrasts = []
+    for run in runs:
+        times = np.asarray([run["times"][i] for i in run["indices"]])
+        usable = run["trainable"]
+        negative = usable & ~run["target"]
+        for i in np.flatnonzero(usable & run["target"]):
+            close = np.flatnonzero(negative & (np.abs(times - times[i]) <= 6.0))
+            if len(close):
+                delta = run["features"][i] - run["features"][close].mean(axis=0)
+                contrasts.append(delta / scale)
+    return np.asarray(contrasts)
+
+
+def fit_logistic(features, target, weights, *, contrast_runs=()):
     center = features.mean(axis=0)
     scale = features.std(axis=0)
     scale[scale < 1e-7] = 1.0
     design = np.column_stack(((features - center) / scale, np.ones(len(features))))
+    contrasts = nearby_contrasts(contrast_runs, scale)
 
     def objective(theta):
         logits = design @ theta
         data = weights * (np.logaddexp(0.0, logits) - target * logits)
         gradient = design.T @ (weights * (expit(logits) - target))
         gradient[:-1] += 16.0 * theta[:-1]
-        return data.sum() + 8.0 * (theta[:-1] @ theta[:-1]), gradient
+        loss = data.sum() + 8.0 * (theta[:-1] @ theta[:-1])
+        if contrasts.size:
+            margins = contrasts @ theta[:-1]
+            loss += np.logaddexp(0.0, -margins).sum()
+            gradient[:-1] -= contrasts.T @ expit(-margins)
+        return loss, gradient
 
     fit = minimize(objective, np.zeros(design.shape[1]), jac=True, method="L-BFGS-B",
                    options={"maxiter": 500})
@@ -110,16 +130,15 @@ def fit_model(runs, strategy):
     features, target, weights = training_rows(runs)
     if strategy == "logistic":
         return fit_logistic(features, target, weights)
+    if strategy == "pairwise":
+        return fit_logistic(features, target, weights, contrast_runs=runs)
     from sklearn.ensemble import RandomForestClassifier
 
     forest = RandomForestClassifier(
         n_estimators=96, max_depth=5, min_samples_leaf=8, n_jobs=2, random_state=20261129,
     )
     forest.fit(features, target, sample_weight=weights)
-    if strategy == "forest":
-        return lambda x: forest.predict_proba(x)[:, 1]
-    linear = fit_logistic(features, target, weights)
-    return lambda x: (linear(x) + forest.predict_proba(x)[:, 1]) / 2.0
+    return lambda x: forest.predict_proba(x)[:, 1]
 
 
 def held_out_scores(runs, strategy):
@@ -180,7 +199,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--strategy", choices=("logistic", "forest", "blend"), required=True)
+    parser.add_argument("--strategy", choices=("logistic", "forest", "pairwise"), required=True)
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text())
     if manifest["split"] != "development":
