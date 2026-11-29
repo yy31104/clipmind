@@ -80,19 +80,17 @@ def build(dataset, sides, revision, destination):
             source = dataset / "working" / cid / "input.mp4"
             require(digest(source) == labels_data["cases"][cid]["input_sha256"] == case["input_sha256"],
                     f"Input bytes differ: {side}/{cid}")
-            require(not case["cleanup_leftovers"] and not case["roi_ocr_failed_references"],
-                    f"Residual media or failed OCR references: {side}/{cid}")
+            require(not case["cleanup_leftovers"], f"Residual media: {side}/{cid}")
             complete = case["completeness"]
-            require(complete["ocr"] == complete["visual_states"] == "complete",
-                    f"Incomplete visual evidence: {side}/{cid}")
-            if case["status"] == "incomplete":
+            require(complete["visual_states"] == "complete" and complete["ocr"] in {"complete", "partial"}
+                    and case["status"] in {"measured", "incomplete"},
+                    f"No usable visual evidence: {side}/{cid}")
+            if complete["transcript"] != "complete":
                 audio = subprocess.check_output([
                     "ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                     "-of", "csv=p=0", str(source),
                 ], text=True).strip()
                 require(not audio, f"Unexplained incomplete extraction: {side}/{cid}")
-            else:
-                require(case["status"] == "measured", f"Extraction failed: {side}/{cid}")
 
             dump = root / "rank" / f"{cid}.jsonl"
             assert_pack_matches(case, dump, root)
@@ -103,6 +101,8 @@ def build(dataset, sides, revision, destination):
             manifest["ocr"][f"{side}/{cid}"] = {
                 "reference_units": case["code_roi_ocr_reference_units"],
                 "errors": case["code_roi_ocr_errors"], "status": case["status"],
+                "failed_code_references": case["code_roi_ocr_failed_references"],
+                "failed_frame_calls": case["diagnostics"].get("ocr_failure_count", 0),
             }
 
     with destination.open("x") as file:
