@@ -2,7 +2,10 @@
 
 Each source matches the SHA-256 associated with its labels. The primary metric uses the real source timestamp of each saved screenshot and matches each reference at most once within one second. The interval-start column uses the published boundary metric. Counts and rates cover the full input, with matches scored in the labeled software window where one exists.
 
-32 of 32 measured recordings met the 90% screenshot coverage gate.
+All 32 recordings met the 90% screenshot coverage gate. Matches increased
+from 806/1,141 to 1,114/1,141 over 398 minutes. Screenshot density increased
+from 17.12 to 18.46 per minute. The intermediate revision matched 1,084
+changes at 17.65 screenshots per minute.
 
 | Recording | Screenshot PTS matches | Interval-start matches | Screenshots | Screenshots/min |
 | --- | ---: | ---: | ---: | ---: |
