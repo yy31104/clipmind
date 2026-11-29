@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import linear_sum_assignment, minimize
 from scipy.special import expit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -19,6 +19,21 @@ from scripts.screen_evaluation import boundary_inventory
 
 
 BACKENDS = {"mac", "docker"}
+
+
+def training_targets(reference, times, in_scope):
+    distance = np.abs(np.asarray(reference)[:, None] - times)
+    nearby = (distance <= 1.0) & in_scope
+    # Maximize the event count before minimizing offsets. A close candidate
+    # must not take the only viable state for the following reference.
+    missing = len(reference) + 1.0
+    cost = np.where(nearby, distance, 2.0 * missing)
+    _, assignment = linear_sum_assignment(
+        np.column_stack((cost, np.full((len(reference), len(reference)), missing))),
+    )
+    target = np.zeros(len(times), dtype=bool)
+    target[assignment[assignment < len(times)]] = True
+    return target, nearby.any(axis=0)
 
 
 def load_run(entry, directory):
@@ -50,19 +65,8 @@ def load_run(entry, directory):
         raise ValueError(f"Incomplete feature or reference clocks: {entry['case_id']}")
 
     feature_times = np.asarray([times[i] for i in indexed])
-    positives = set()
-    ambiguous = np.zeros(len(indexed), dtype=bool)
     in_scope = (feature_times > start) & (feature_times < end)
-    for event in reference:
-        distance = np.abs(feature_times - event)
-        nearby = (distance <= 1.0) & in_scope
-        ambiguous |= nearby
-        closest = min((int(i) for i in np.flatnonzero(nearby) if i not in positives),
-                      key=lambda i: (distance[i], i), default=None)
-        if closest is not None:
-            positives.add(closest)
-    target = np.zeros(len(indexed), dtype=bool)
-    target[list(positives)] = True
+    target, ambiguous = training_targets(reference, feature_times, in_scope)
     trainable = (target | ~ambiguous) & in_scope
     raw = np.asarray(list(indexed.values()), dtype=np.float64)
     return dict(entry, digest=digest, times=times, warnings=warnings, reference=reference,
