@@ -70,7 +70,10 @@ class NoisySlidesEvaluationTests(unittest.IsolatedAsyncioTestCase):
 
     def _provider_boundary(self, **kwargs):
         stack = ExitStack()
-        stack.enter_context(patch.dict(sys.modules, {"faster_whisper": self._model_module(**kwargs)}))
+        module = self._model_module(**kwargs)
+        stack.enter_context(patch.dict(sys.modules, {"faster_whisper": module}))
+        stack.enter_context(patch.object(asr, "_new_faster_model", lambda name:
+                                        module.WhisperModel(name, device="auto", compute_type="auto")))
         stack.enter_context(patch.object(asr, "faster_whisper_available", return_value=True))
         return stack
 
