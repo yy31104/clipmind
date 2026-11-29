@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from hashlib import file_digest
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -29,6 +30,8 @@ def load_run(entry, directory):
     dump = directory / entry["dump"]
     with dump.open("rb") as file:
         digest = file_digest(file, "sha256").hexdigest()
+    if "dump_sha256" in entry and digest != entry["dump_sha256"]:
+        raise ValueError(f"Feature bytes differ from the extraction receipt: {entry['case_id']}")
     header, *states = [json.loads(line) for line in dump.read_text().splitlines()]
     if header.get("schema") != "clipmind-development-rank-v1":
         raise ValueError(f"Unsupported rank dump: {entry['case_id']}")
@@ -152,7 +155,11 @@ def held_out_scores(runs, strategy):
             raise ValueError(f"Both backends are required for {group}")
         model = fit_model(training, strategy)
         for run in validation:
-            yield run, dict(zip(run["indices"], map(float, model(run["features"])), strict=True))
+            scores = dict(zip(run["indices"], map(float, model(run["features"])), strict=True))
+            selected = _select(run["times"], scores, run["warnings"], cutoff=-math.inf)
+            # Lower-scored selections cannot displace previously selected,
+            # higher-scored ones, so all cutoff decisions can share this pass.
+            yield run, {i: scores[i] for i in selected - run["warnings"]}
 
 
 def score_run(run, selected):
@@ -168,9 +175,8 @@ def measure(held_out, cutoff=None):
     totals = defaultdict(Counter)
     cases = []
     for run, scores in held_out:
-        selected = run["baseline"] if cutoff is None else _select(
-            run["times"], scores, run["warnings"], cutoff=cutoff,
-        )
+        selected = (run["baseline"] if cutoff is None else
+                    run["warnings"] | {i for i, probability in scores.items() if probability >= cutoff})
         row = score_run(run, selected)
         key = (run.get("kind", "software"), run["backend"])
         totals[key].update({key: row[key] for key in ("matched", "prediction_count", "reference_count")})
@@ -195,6 +201,12 @@ def meets_boundary_gate(row):
                     for backend in BACKENDS))
 
 
+def decision_cutoffs(held_out):
+    scores = {probability for run, ranked in held_out for i, probability in ranked.items()
+              if run["start"] < run["times"][i] < run["end"]}
+    return sorted({CUTOFF, math.nextafter(max(scores, default=1.0), math.inf), *scores})
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -215,8 +227,7 @@ def main():
         parser.error("Both backends must share the same original recording group.")
     held_out = list(held_out_scores(runs, args.strategy))
     baseline = measure([(run, {}) for run in runs])
-    cutoffs = sorted({CUTOFF, *np.round(np.arange(0.025, .976, .025), 3)})
-    rows = [measure(held_out, cutoff) for cutoff in cutoffs]
+    rows = [measure(held_out, cutoff) for cutoff in decision_cutoffs(held_out)]
     feasible = [row for row in rows if meets_boundary_gate(row)]
 
     def quality(row):
@@ -226,6 +237,10 @@ def main():
 
     selected = max(feasible or rows, key=quality)
     result = {"strategy": args.strategy, "split": "leave one recording out, both backends grouped",
+              "calibration": "One cutoff selected on these pooled out-of-fold predictions.",
+              "baseline_policy": "Production decisions, including interaction adjustments.",
+              "candidate_policy": "Learned scores with the production time window and warning retention.",
+              "reference_scope": "Software annotation window when present, otherwise full input.",
               "boundary_gate_passed": bool(feasible), "baseline": baseline, "selected": selected,
               "cutoffs": [{k: v for k, v in row.items() if k != "cases"} for row in rows]}
     with args.output.open("x", encoding="utf-8") as file:
