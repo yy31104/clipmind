@@ -1,0 +1,65 @@
+{
+  "base_revision": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+  "candidate_revision": "38d63e4e89f9cde531fbdd9c767fd42054ce1167",
+  "method": "Apple Vision legacy boundary typing on fixed retained frames and OCR per case, with SHA-256-verified original v1.5.0 development videos and labels",
+  "sets": {
+    "dev3": {
+      "records": 3,
+      "retained_states": 361,
+      "kind_differences": 0,
+      "before": {
+        "matched": 75,
+        "reference_count": 78,
+        "prediction_count": 182,
+        "recall": 0.9615384615384616,
+        "precision": 0.41208791208791207
+      },
+      "after": {
+        "matched": 75,
+        "reference_count": 78,
+        "prediction_count": 182,
+        "recall": 0.9615384615384616,
+        "precision": 0.41208791208791207
+      }
+    },
+    "dev10": {
+      "records": 10,
+      "retained_states": 629,
+      "kind_differences": 0,
+      "before": {
+        "matched": 51,
+        "reference_count": 60,
+        "prediction_count": 97,
+        "recall": 0.85,
+        "precision": 0.5257731958762887
+      },
+      "after": {
+        "matched": 51,
+        "reference_count": 60,
+        "prediction_count": 97,
+        "recall": 0.85,
+        "precision": 0.5257731958762887
+      }
+    }
+  },
+  "overall": {
+    "records": 13,
+    "retained_states": 990,
+    "kind_differences": 0,
+    "ocr_warnings": 0,
+    "before": {
+      "matched": 126,
+      "reference_count": 138,
+      "prediction_count": 279,
+      "recall": 0.9130434782608695,
+      "precision": 0.45161290322580644
+    },
+    "after": {
+      "matched": 126,
+      "reference_count": 138,
+      "prediction_count": 279,
+      "recall": 0.9130434782608695,
+      "precision": 0.45161290322580644
+    }
+  }
+}
