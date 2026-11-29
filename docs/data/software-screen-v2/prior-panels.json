@@ -1,0 +1,24 @@
+{
+  "requirements_percent": {
+    "recall_minimum": 85,
+    "precision_minimum": 50,
+    "code_cer_maximum": 15
+  },
+  "score_order": ["recall", "precision", "code_cer"],
+  "sources": {
+    "published": "https://github.com/yy31104/clipmind/pull/53",
+    "recovered": "Recorded in the local run transcript. The original score files are unavailable."
+  },
+  "panels": [
+    {"number": 1, "candidate": "PR #53 initial", "source": "published", "mac": [71.93, 28.67, 32.12], "docker": [70.18, 29.96, 32.55], "result": "failed"},
+    {"number": 2, "candidate": "PR #53 reserve", "source": "published", "mac": [66.67, 53.95, 5.94], "docker": [56.91, 54.69, 18.13], "result": "failed"},
+    {"number": 3, "candidate": "e9a58ed", "source": "recovered", "mac": [50.38, 61.68, 12.59], "docker": [52.67, 60.53, 25.45], "result": "failed"},
+    {"number": 4, "candidate": "cb677dc", "source": "recovered", "mac": [41.86, 22.22, 11.00], "docker": [40.31, 22.32, 16.99], "result": "failed"},
+    {"number": 5, "candidate": "c110918", "source": "recovered", "mac": [89.23, 20.86, 9.06], "docker": [89.23, 20.94, 33.78], "result": "failed"},
+    {"number": 6, "candidate": "1bab144", "source": "recovered", "mac": [77.33, 27.75, 11.88], "docker": [80.00, 30.30, 17.28], "result": "failed"},
+    {"number": 7, "candidate": "3794ad4", "source": "recovered", "mac": [78.48, 28.44, 9.40], "docker": [83.54, 28.57, 8.67], "result": "failed"},
+    {"number": 8, "candidate": "99cedd7", "source": "recovered", "mac": [81.98, 37.68, 48.40], "docker": [83.33, 38.62, 47.26], "result": "failed"},
+    {"number": 9, "candidate": "25dbb95", "source": "recovered", "mac_status": "exited successfully; score file unavailable", "docker_status": "out of memory after one recording", "result": "interrupted"},
+    {"number": 10, "candidate": "dc7fa5d", "source": "recovered", "mac_status": "exited successfully; score file unavailable", "docker_status": "exit 137 during shutdown", "result": "interrupted"}
+  ]
+}
