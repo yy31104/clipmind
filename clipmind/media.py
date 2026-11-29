@@ -127,8 +127,9 @@ async def extract_still(video: Path, timestamp: float, dest: Path) -> Path:
 
 # Identifies how canonical membership was decided, so a later evaluation can
 # tell "the algorithm changed" apart from "the source bytes changed".
-DEDUPE_ALGORITHM = "dhash-local-persistence-native-onset-v10"
+DEDUPE_ALGORITHM = "dhash-local-persistence-native-onset-v11"
 _SETTLING_WINDOW_SECONDS = 2.0
+_MINIMUM_DWELL_SECONDS = 0.85
 
 
 def _detail_signature(path: Path) -> np.ndarray:
@@ -333,7 +334,7 @@ def _restore_settled_edits(
     starts = [positions[time] for time in coarse_onsets]
     captured_at = {path: time for time, path in samples}
     detector = SettledEdits(samples)
-    minimum_dwell = 0.85
+    minimum_dwell = _MINIMUM_DWELL_SECONDS
 
     @lru_cache(maxsize=8)
     def thumbnail(position: int) -> np.ndarray:
@@ -409,10 +410,45 @@ def _restore_settled_edits(
     return restored
 
 
+def _retain_early_screenshots(
+    samples: list[tuple[float, Path]],
+    source_frames: dict[float, Frame],
+    kept: list[Frame],
+    coarse_onsets: dict[int, float],
+) -> list[Frame]:
+    """Preserve the first visible screenshot when a settled still arrives later."""
+    positions = {time: index for index, (time, _) in enumerate(samples)}
+    if len(positions) != len(samples):
+        return kept
+    used_indices = {frame.index for frame in kept}
+    result: list[Frame] = []
+    for index, frame in enumerate(kept):
+        early = source_frames.get(frame.timestamp)
+        coarse = coarse_onsets.get(id(frame))
+        settled = frame.source_timestamp
+        next_onset = kept[index + 1].timestamp if index + 1 < len(kept) else float("inf")
+        if (result and early is not None and early.index not in used_indices
+                and coarse is not None and settled is not None and settled in positions
+                and early.timestamp < settled < next_onset
+                and (early.timestamp < coarse or settled - early.timestamp >= _MINIMUM_DWELL_SECONDS)):
+            start, cut, end = positions[early.timestamp], positions[coarse], positions[settled]
+            early.observed_sample_count = end - start
+            early.stable_duration = samples[end - 1][0] - early.timestamp
+            result[-1].observed_sample_count = max(1, result[-1].observed_sample_count - (cut - start))
+            frame.observed_sample_count = max(1, frame.observed_sample_count - (end - cut))
+            frame.stable_duration = max(0.0, frame.stable_duration - (settled - coarse))
+            frame.timestamp = settled
+            used_indices.add(early.index)
+            result.append(early)
+        result.append(frame)
+    return result
+
+
 def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
     """Drop near-duplicates; retain and mark frames that cannot be compared."""
     threshold = settings.dedupe_threshold if threshold is None else threshold
     samples = [(frame.timestamp, frame.path) for frame in frames]
+    source_frames: dict[float, Frame] = {}
     kept: list[Frame] = []
     last_hash: int | None = None
     last_detail: np.ndarray | None = None
@@ -436,6 +472,8 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
             following_detail = None
             previous_detail = None
             continue
+        if frame.source_timestamp is not None:
+            source_frames[frame.timestamp] = replace(frame)
         try:
             detail = following_detail if following_detail is not None else _detail_signature(frame.path)
         except (OSError, ValueError):
@@ -488,8 +526,9 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
         last_detail = detail
         representative_detail = detail
         transition_origin = before_detail
-    coarse_onsets = [frame.timestamp for frame in kept]
+    coarse_onsets = {id(frame): frame.timestamp for frame in kept}
     _restore_fade_onsets(samples, kept)
-    kept = _restore_settled_edits(frames, samples, kept, coarse_onsets)
+    kept = _restore_settled_edits(frames, samples, kept, list(coarse_onsets.values()))
+    kept = _retain_early_screenshots(samples, source_frames, kept, coarse_onsets)
     _clamp_stable_durations(kept)
     return kept

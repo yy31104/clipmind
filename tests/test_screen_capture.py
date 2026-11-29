@@ -93,6 +93,20 @@ class IncrementalScreenTests(unittest.TestCase):
             self.assertEqual([(f.timestamp, f.source_timestamp) for f in media.dedupe(frames)],
                              [(0, 0), (1.5, 1.5)])
 
+    def test_a_long_settle_preserves_both_cut_and_settled_screenshots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            frames = []
+            for i, level in enumerate((24, 24, 24, 210, 210, 229, 229, 229, 229)):
+                path = Path(directory) / f'{i}.png'
+                image = Image.new('L', (640, 360), 24)
+                ImageDraw.Draw(image).rectangle((0, 0, 275, 359), fill=level)
+                image.save(path)
+                frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+            kept = media.dedupe(frames)
+            self.assertEqual([(f.timestamp, f.source_timestamp, f.observed_sample_count) for f in kept],
+                             [(0, 0, 3), (1.5, 1.5, 2), (2.5, 2.5, 4)])
+            self.assertEqual([f.path.name for f in kept], ['0.png', '3.png', '5.png'])
+
     def test_repeated_characters_still_form_a_complete_build(self):
         frames = [Frame(0, 0, Path('a.jpg'), lines=('x = x + x',)),
                   Frame(1, 12, Path('b.jpg'), lines=('x = x + x', 'x = x + x'))]
@@ -265,7 +279,7 @@ class IncrementalScreenTests(unittest.TestCase):
                 if edit:
                     self.assertEqual(kept[-1].path.name, '10.png')
 
-    def test_fade_uses_a_visible_onset_and_preserves_the_settled_capture(self):
+    def test_fade_preserves_visible_onset_and_settled_screenshots(self):
         before = Image.new('RGB', (640, 360), '#181818')
         ImageDraw.Draw(before).text((35, 25), 'Sending a message', fill='white')
         settled = before.copy()
@@ -285,11 +299,12 @@ class IncrementalScreenTests(unittest.TestCase):
                     Image.blend(before, settled, opacity).save(path)
                     frames.append(Frame(index, index / 2, path, source_timestamp=index / 2))
                 kept = media.dedupe(frames)
-                self.assertEqual(len(kept), 2)
-                self.assertEqual(kept[1].timestamp, onset)
-                self.assertEqual(kept[1].source_timestamp, capture)
+                expected = [0, onset, capture] if onset < capture else [0, onset]
+                self.assertEqual([frame.timestamp for frame in kept], expected)
+                self.assertEqual([frame.source_timestamp for frame in kept[1:]], expected[1:])
+                self.assertEqual(sum(frame.observed_sample_count for frame in kept), len(frames))
                 self.assertLess(kept[0].source_timestamp, onset)
-                self.assertEqual(kept[1].path, Path(directory) / f'{round(capture * 2)}.png')
+                self.assertEqual(kept[-1].path, Path(directory) / f'{round(capture * 2)}.png')
 
     def test_scroll_keeps_both_captures_before_an_unrelated_cut(self):
         code = Image.new('L', (300, 250), 24)
