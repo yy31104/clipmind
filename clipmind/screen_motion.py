@@ -24,6 +24,8 @@ _WIDTH, _HEIGHT = 640, 360
 
 @dataclass(frozen=True)
 class MotionEvidence:
+    """A recurring pane can be supported even when its surroundings changed."""
+
     kind: str = "uncertain"
     reason: str = "No supported speaker pane with an unchanged surrounding screen."
     regions: tuple[Box, ...] = ()
@@ -102,17 +104,30 @@ def _supported_region(frames: list[Frame], panes: list[tuple[Box, ...]],
     return None, 0
 
 
-def _motion_confined(before: np.ndarray, after: np.ndarray, region: Box) -> bool:
+def _pane_motion(before: np.ndarray, after: np.ndarray, region: Box) -> tuple[int, np.ndarray]:
     changed = np.max(np.abs(after - before), axis=2) > 24
     x, y, width, height = region
     left, right = round(x * _WIDTH), round((x + width) * _WIDTH)
     top, bottom = round(y * _HEIGHT), round((y + height) * _HEIGHT)
     inside = np.count_nonzero(changed[top:bottom, left:right])
     changed[top:bottom, left:right] = False
+    return inside, changed
+
+
+def _has_outside_motion(changed: np.ndarray) -> bool:
     # A tiny total alone can hide a small code token. Local tiles must also be
-    # unchanged; only isolated compression specks can pass this comparison.
-    return (inside > 64 and np.count_nonzero(changed) <= 16
-            and changed.reshape(30, 12, 40, 16).sum(axis=(1, 3)).max() <= 3)
+    # checked to distinguish a compact change from isolated compression specks.
+    return (np.count_nonzero(changed) > 16
+            or changed.reshape(30, 12, 40, 16).sum(axis=(1, 3)).max() > 3)
+
+
+def changed_outside_pane(anchor: Frame, frame: Frame, region: Box) -> bool:
+    """Compare the area outside the current pane with the information anchor."""
+    try:
+        _, outside = _pane_motion(_pixels(anchor), _pixels(frame), region)
+    except (OSError, ValueError):
+        return False
+    return _has_outside_motion(outside)
 
 
 def screen_motion_evidence(
@@ -143,11 +158,14 @@ def screen_motion_evidence(
             continue
         region, support = _supported_region(frames, panes, position)
         if (position and before is not None and region is not None
-                and not frame.ocr_warning and not frame.dedupe_warning
-                and _motion_confined(before, after, region)):
-            result[frame.index] = MotionEvidence(
-                "speaker", "Motion confined to a recurring face-supported pane; surrounding screen unchanged.",
-                (region,), support)
+                and not frame.ocr_warning and not frame.dedupe_warning):
+            inside, outside = _pane_motion(before, after, region)
+            if _has_outside_motion(outside):
+                result[frame.index] = MotionEvidence(regions=(region,), supporting_frames=support)
+            elif inside > 64:
+                result[frame.index] = MotionEvidence(
+                    "speaker", "Motion confined to a recurring face-supported pane; surrounding screen unchanged.",
+                    (region,), support)
         before = after
     return result
 

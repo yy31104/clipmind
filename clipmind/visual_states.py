@@ -250,6 +250,15 @@ def annotate_change_kinds(frames: list[Frame]) -> None:
             frame.change_reason = "The display stayed the same while the surrounding image changed."
         elif display.outside_detail:
             frame.change_kind, frame.change_reason = "content", SIDE_DETAIL_REASON
+        # Motion confined to the same pane at the next state corroborates persistence.
+        elif (anchor is not None and lines == anchor_lines
+              and (regions := motion[frame.index].regions)
+              and position + 1 < len(frames)
+              and 0 < (following := frames[position + 1]).timestamp - frame.timestamp <= TRANSIENT_WINDOW_SECONDS
+              and (witness := motion[following.index]).kind == "speaker"
+              and witness.regions == regions
+              and screen_motion.changed_outside_pane(anchor, frame, regions[0])):
+            frame.change_reason = "Visual change outside the recurring speaker pane persisted."
         elif (anchor is not None and not _adds_information(*_text_novelty(anchor_lines, lines)[::2])
               and (share := _changed_share(signature(anchor), signature(frame))) is not None
               and share < RETURN_MAX_CHANGED_SHARE):
