@@ -1,0 +1,220 @@
+{
+  "archived_runtime_revision": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+  "context_manifest_sha256": "1ad0bb99229122217ca4a056cbe425333d6145316968e81dc905a6fa3747da25",
+  "backends": {
+    "mac": {
+      "39c3-1611": {
+        "count": 20,
+        "sha256": "acda031e8ec45435d95574ba8a59c585d229e839ec1ef4e419150fa74729e210",
+        "rank_dump_sha256": "8bf048b152fba3421231128557dda21a6ddcbef4323d5f02590b529544a676df"
+      },
+      "39c3-2274": {
+        "count": 8,
+        "sha256": "5f718f2087fa0d66812f183275c8b0fcad6a5893741f241615c397fe159ea730",
+        "rank_dump_sha256": "8841d576a0acd3510120a717046f39a5f6647995132004aaf912e51b9756663f"
+      },
+      "39c3-1317": {
+        "count": 13,
+        "sha256": "2880be68220a9b827ef4d823b6745650cbf19cb0372db75e0e75de8198d4817b",
+        "rank_dump_sha256": "0b7501c26cdddb54a46024e89805bb8f5b0c7294b27d9a03835512d8a7a33973"
+      },
+      "39c3-1989": {
+        "count": 6,
+        "sha256": "6b23845ef96117440f39278ba9c10acca1226c445f0e66f932d84fa60c2d68d1",
+        "rank_dump_sha256": "2ae34a7252c26d3f3d87ecc7171d8f740b24e27479876316ea95f4b15c4a1d0c"
+      },
+      "39c3-1979": {
+        "count": 6,
+        "sha256": "e80314e2d9d306113d90a0546dbb9b518b3dffffe57d42e85b84510e3bf9de38",
+        "rank_dump_sha256": "8a2a728082dd8c272bb5d5e10d358056b57500177df62d7722cad3df9881325b"
+      },
+      "39c3-2372": {
+        "count": 19,
+        "sha256": "a56a54d3055a51a3829974fba8c73b96fb02de339e262f8912d77daeebf80817",
+        "rank_dump_sha256": "7b196dd6bf573a3a996ab3dfcf8e0ead27fab2c9e09b83e475f5cc2b689406e2"
+      },
+      "39c3-1508": {
+        "count": 18,
+        "sha256": "3464b35a90f146ab339dbacbb7314b661cd3b2a4a1402928e4eb2def4fdf53cb",
+        "rank_dump_sha256": "64d5ccda91eae5073714da33135320a7bdd8cd9bb67982fa0c68d0a9c53565b9"
+      },
+      "coscup2020-python": {
+        "count": 42,
+        "sha256": "4d3407e0b25981db35981cbb6936cc744193297a897d7e0f014477db99bbe0cf",
+        "rank_dump_sha256": "ee01db2c8443ca397c32fdea79c1219d91ed7ce2b2606f2b149d8bb66038fb0d"
+      },
+      "enthusiasticon-shell": {
+        "count": 51,
+        "sha256": "f3330d24146873c0a659b768d13f2e676d63abf40b10a0d1710f5d8d7f83eaa9",
+        "rank_dump_sha256": "d4e6ca3ef54aedc054562b9e4b45c2923c1e69a6f0f400c55c8c0a1c6d328165"
+      },
+      "wikimania-wikipie": {
+        "count": 22,
+        "sha256": "6de670fc3d24184bbdca34bfaf072160054bb310d4e988a9879bd8f1077758cb",
+        "rank_dump_sha256": "5122e9391315e2f07d08e3c53d9f0bf914a91d6385a43b50d5c32eb104cedaa7"
+      },
+      "fosdem2026-synctest": {
+        "count": 51,
+        "sha256": "da1f6194ce9ca942ee4bb638bab2036d721702737caae3c5deb41603c9f3a5b3",
+        "rank_dump_sha256": "3344b143a2878701c7c9e4558ff7929c2ebc70a5082c1658da7f8d2fb2bc4888"
+      },
+      "pycontw2024-observability": {
+        "count": 118,
+        "sha256": "2e294d6956d98d0ff7526b0a94d47fcb6c3f119662f57bbd960fa3269e646791",
+        "rank_dump_sha256": "2032c17dc2374656fe0564c51e95e4ab59c2a8e97f5487dfdcf685147dd74ba2"
+      },
+      "coscup2022-govdata": {
+        "count": 61,
+        "sha256": "bbc203654d81c9ee0911d223c9074c48c8eb6e483b41858f5b155946fb1280ce",
+        "rank_dump_sha256": "4f352171217fdab33c515df62c8447892ee48238d9fc5268a1c0bfa111d04ba9"
+      },
+      "b01": {
+        "count": 107,
+        "sha256": "d5cd714eb0aa769696e6d89d82d68e40ea6fdc1913006858844678d914932fe3",
+        "rank_dump_sha256": "cdf17eca592a301ce0808208d8d640c2b389cc373f0d3353e12f463ef5e1f10b"
+      },
+      "b02": {
+        "count": 119,
+        "sha256": "1537311471e72f23bc603ce3c4a2d78751758b39d29d57d0289353f03353d9ab",
+        "rank_dump_sha256": "89907b8d12cb19b028f4b32b9ae73f0914de8e55b5c315a878e828a23039691d"
+      },
+      "b03": {
+        "count": 47,
+        "sha256": "5e26f0e10bc759fb7e508a6efc07b78c79d53c75dce2489db8d724f7711fb0f6",
+        "rank_dump_sha256": "de39cde0a0a92233108c0bc3c9bc4f3223eed98169a235e056464a4947b99cce"
+      },
+      "b04": {
+        "count": 56,
+        "sha256": "5e854a9cdce051812d6c3f7355af2e1303dc770d1f09004a0d6ed9631435606e",
+        "rank_dump_sha256": "fdd48d98713faa256147d1d2d84ac40623a8ce6d6ddd67209682780628da25bf"
+      },
+      "r02-a01": {
+        "count": 28,
+        "sha256": "258cd5e36ec650fba6616c14ae4aa94209d78d078753ca03aea4b4dc90a822bf",
+        "rank_dump_sha256": "95974c515e2fe21a1d15bc6f12e1b78008eb36e35c33e96a2ce91f6ccf00419e"
+      },
+      "r02-a02": {
+        "count": 22,
+        "sha256": "453dfed48ee1a34f6471e478df7b601ab172df1132eb760145d4b74a575854a7",
+        "rank_dump_sha256": "35968602172593cbf5005f2ad0109bca4970e29ecfe5c0f214036eb52bf580e0"
+      },
+      "r02-a03": {
+        "count": 46,
+        "sha256": "7aa88092d3fc54e991ded11e0961be5ffb77c5be571de00bf375424a5bb1d0a7",
+        "rank_dump_sha256": "f32930bfa4e1c4a381facc306de1ec9659ea129d25155707e18aea5a4dfbfdba"
+      },
+      "r02-a04": {
+        "count": 100,
+        "sha256": "9997c64b1925309cb2b898dd7a1ec4c5860093060c1259e35f11bce184180359",
+        "rank_dump_sha256": "185d549244810399a3f3c9457286c57258fbb0e523c1a375d1b8ae0010d9741f"
+      }
+    },
+    "docker": {
+      "39c3-1611": {
+        "count": 20,
+        "sha256": "b8f23405c8eb21f8214edb345ec87aeee31a412636931b9d90b32b63b3f263bb",
+        "rank_dump_sha256": "06b1689d0f2f687d711ea7b81753a991b38dc9de2d26c58f9e223c2c819f8195"
+      },
+      "39c3-2274": {
+        "count": 9,
+        "sha256": "ed0a3bc9852d884bd446f17f2153073b7e7c38039630b8f3921cf8e99a3eb677",
+        "rank_dump_sha256": "d05e4b6f4803a42873c8fef25a58fc95a776fec06ba895b370fc91b05c26e7a7"
+      },
+      "39c3-1317": {
+        "count": 16,
+        "sha256": "50aecbf6f95488c7a5ddf018daf1765486efa5920fcf5dd89c6f4456e7ff44bd",
+        "rank_dump_sha256": "17bfcb506890ed0fb5735282582c560dddc89ae61ecc7e0c6bd6f2c3d99f76eb"
+      },
+      "39c3-1989": {
+        "count": 5,
+        "sha256": "0df4f8cbdc228e90e8f26faf1d4a0bd11c5fed1b798c33ac70b4746b39b2bd69",
+        "rank_dump_sha256": "22634a7d56d4673d5a4014976ee78712786b29d30e436ed5c20db77caeec1362"
+      },
+      "39c3-1979": {
+        "count": 5,
+        "sha256": "a1831ffc0a0ec5e36a4b317fde826766d353a0701e6aab704a76d18c7974c2e8",
+        "rank_dump_sha256": "0cf55a04bcbc207b2da7066efe7759c59bd46eaa9cc47a9b86974dc42bb15c3f"
+      },
+      "39c3-2372": {
+        "count": 23,
+        "sha256": "cf57e0ce6caa4fea2a050ece3da7793cef5555c3349bca76c31a35879147ac67",
+        "rank_dump_sha256": "a7281ec78dd9beb2d0c0e6c876e0da6b9593cc5d9161bca60348051c685ccfc7"
+      },
+      "39c3-1508": {
+        "count": 21,
+        "sha256": "cce4ab5a1e9239231b9939a8a78891209ef312fcf688b179e4aaefa83ab2bcdd",
+        "rank_dump_sha256": "ae79a1a07d3e1943130a6ba95fd503108199c2dfa9d36a2604878b6d20af6c43"
+      },
+      "coscup2020-python": {
+        "count": 40,
+        "sha256": "5f7b511053fd447963fd7b11250c62dc9f8b9dc89a7a61c226d6acca04ec9281",
+        "rank_dump_sha256": "7ca218f92424bab25c39137617a68e890b3bd4fff4d139818ceceae1e6894f8a"
+      },
+      "enthusiasticon-shell": {
+        "count": 54,
+        "sha256": "5610cb1b95fe05e21cbe32b2164443b75baa80d593bc4eb1bbfe91631311201d",
+        "rank_dump_sha256": "d35e048e0d2dc168ccd5867f763fe4708374c8d1e63084ec08202d1c0c41e14a"
+      },
+      "wikimania-wikipie": {
+        "count": 23,
+        "sha256": "8ab332378579ba3894d6d749101ee770561ebb8b9b3c32fe2b70e9ce0a91c626",
+        "rank_dump_sha256": "ba894b6085e516e842f46bcc9d86ac363eeebafe98678b69abfb355c105b40f4"
+      },
+      "fosdem2026-synctest": {
+        "count": 51,
+        "sha256": "dc14141018ee5473ac118af637ce7a70a51362c3413286fbb0da65b4294078f6",
+        "rank_dump_sha256": "4bbb1f7ebc8dd823608691b4dac3d7eb0789a56b5a690f79452d427355ea403b"
+      },
+      "pycontw2024-observability": {
+        "count": 127,
+        "sha256": "a0f55cdf7db7c34a95c302b5072f026a13dd989743b73be7bf9b2d5a8f1246ba",
+        "rank_dump_sha256": "db7f9e07d5fe565c048fbe74c3295317ff9345ef96407365507fdc4514e90183"
+      },
+      "coscup2022-govdata": {
+        "count": 64,
+        "sha256": "e485f1839f197ab9a4ef9615875bcb55c02027940df989d886c8786709970f9d",
+        "rank_dump_sha256": "1db7d7834290331661492c1ca5f0d8fe3d3fc135412ec23691d33c973d5c89a7"
+      },
+      "b01": {
+        "count": 115,
+        "sha256": "4c6e645b2a97c58c781ab4f73c366821dd565ad61baa6809b32c5f5e8dae5ad7",
+        "rank_dump_sha256": "3355753c4cbdf81975dc9c715811c13a7aab9cff8d6ffe3182b2f9e0e6a1bc5c"
+      },
+      "b02": {
+        "count": 121,
+        "sha256": "d4a2470187054553dc06b3667469984786f16ac5d42f4c0958af14509ba106e5",
+        "rank_dump_sha256": "0a268d1dbbcfff09e80f6c99f4027e4cc0b1afbf52e5483c244bf3a5266cf0f4"
+      },
+      "b03": {
+        "count": 50,
+        "sha256": "5e1effdc36a50f8eb8914cc819443ba12de84539f61dd1480e1d5519aebc2c8a",
+        "rank_dump_sha256": "ff5d2f97274e1e7fb99f2c1ff7e0c83f9803fa10aeed8eba69ffe51e78381e9f"
+      },
+      "b04": {
+        "count": 57,
+        "sha256": "66cc3a692e9e6331d51a4485f2bbdd18ac389ce548748206f7e9ef87bf7e836b",
+        "rank_dump_sha256": "88c1c0b6035923b44a96969c6053d21f4387dfa8673702b0bd15a822683b2fa2"
+      },
+      "r02-a01": {
+        "count": 26,
+        "sha256": "22508796545f71d612786e3b9f82cd0f0b5aeaa455e45381c9324865d91648eb",
+        "rank_dump_sha256": "926f702c9df37bdbdc3caae275567160c0c261b510cbed6a1b028c56901605da"
+      },
+      "r02-a02": {
+        "count": 28,
+        "sha256": "f8e42cdffdd02c14095c88c8bd2eaa3279d51869496d2d14fe386ecdeac8ded0",
+        "rank_dump_sha256": "557b6a217f52806820eb5ec65ed6e4758a1c2af8defb8cbe7e9520c895bbc5dc"
+      },
+      "r02-a03": {
+        "count": 48,
+        "sha256": "2819396ea58e7b93a1ce785ead526acb3dd6365f10e141ff53889d78b6c23a99",
+        "rank_dump_sha256": "452232f5e547f385789f705b20618caf2a0b6d690e12bf1c48f4e3074a53bd7d"
+      },
+      "r02-a04": {
+        "count": 100,
+        "sha256": "76b1b5982bfc2e0101cab604395a362ba1450c5d4de11b1c2e0b2c30c552ccea",
+        "rank_dump_sha256": "db733f911834fdabf92b757d11fb183abfb8a79de7c1303ddc7673f2841f4d1b"
+      }
+    }
+  }
+}
