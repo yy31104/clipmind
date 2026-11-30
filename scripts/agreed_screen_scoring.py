@@ -1,10 +1,5 @@
 """Score agreed and disputed source boundaries with one-second matches."""
 
-import numpy as np
-
-from scripts.cross_validate_screen_rank import training_targets
-
-
 TOLERANCE_SECONDS = 1.0
 
 
@@ -54,6 +49,10 @@ def score_run(run, selection_indices):
 
 
 def with_agreed_labels(run, label):
+    import numpy as np
+
+    from scripts.cross_validate_screen_rank import training_targets
+
     start, end = label["review_window_seconds"]
     if (start, end) != (run["start"], run["end"]):
         raise ValueError(f"Original scoring window differs for {run['case_id']}.")
