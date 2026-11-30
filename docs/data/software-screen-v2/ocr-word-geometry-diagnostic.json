@@ -1,0 +1,35 @@
+{
+  "split": "development",
+  "commit": "b48f2670247722a46654b81e0bb937e2c6c19df0",
+  "case": "r03-a03",
+  "method": "Run both engines on the already-retained frames. Select words by their own box centers in the existing source-label rectangles.",
+  "scope": "Two source regions where the correct phrase was in the full line OCR but its line center was outside the region.",
+  "mac": [
+    {
+      "timestamp_seconds": 857.6,
+      "reference_units": 19,
+      "line_box_errors": 19,
+      "word_box_errors": 0
+    },
+    {
+      "timestamp_seconds": 1236.2666666666667,
+      "reference_units": 20,
+      "line_box_errors": 20,
+      "word_box_errors": 0
+    }
+  ],
+  "docker": [
+    {
+      "timestamp_seconds": 857.6,
+      "reference_units": 19,
+      "line_box_errors": 19,
+      "word_box_errors": 0
+    },
+    {
+      "timestamp_seconds": 1236.2666666666667,
+      "reference_units": 20,
+      "line_box_errors": 20,
+      "word_box_errors": 0
+    }
+  ]
+}

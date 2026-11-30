@@ -1,0 +1,1107 @@
+{
+  "split": "development",
+  "method": "Leave one original recording out. Both backends leave together.",
+  "calibration": "One shared cutoff selected on exact breakpoints of the out-of-fold predictions.",
+  "baseline_policy": "Shipping rank decisions, including interaction adjustments.",
+  "candidate_policy": "Learned scores with the production spacing window and warning retention.",
+  "scope": "344 annotated changes per backend. The software annotation window is used where present.",
+  "gate": {
+    "recall_min": 0.88,
+    "precision_min": 0.55,
+    "precision_min_per_recording": 0.4,
+    "code_cer_max": 0.12
+  },
+  "extraction": {
+    "revision": "dad771a0fdd30cf6b1ac4554857b4283e47ab182",
+    "corpus_sha256": "0dac1647b0723f22e5541b3b736a93d442950e7a1bee8f87b0fb6fab07051e25",
+    "labels_sha256": "d805e40eb8de7043da0da44c7777c2064685d42f68895c8208bf204dedcacb77",
+    "runtime_fingerprint": "cfae51eab277fd298b74954e698fb06dcb7e43c83e8337599cd09e52003dc100",
+    "result_sha256": {
+      "mac": "9c345215f8727c2fb4471d66f88fedb437d61f297b21ed9094f97ad71d98f636",
+      "docker": "596acd8ca637eba4287371af168d35a7bc6f791788b48fc9dfdc474cad9c6f66"
+    }
+  },
+  "evaluation_commit": "a0f742ebcb325822258e12776f8fd1d688f39b9c",
+  "feature_recording_count": 8,
+  "features": [
+    {
+      "case_id": "software-gimp",
+      "backend": "mac",
+      "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+      "dump_sha256": "82bd03b792aa285ab2e713a5d2b51cbcbdc2263f7b345d1d9abbc742f18d5050"
+    },
+    {
+      "case_id": "software-live-kotlin",
+      "backend": "mac",
+      "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+      "dump_sha256": "e97d69eba6ff7f2eb85d3ff053d8abb9c31090bab92ef41478c828760cc9ee6d"
+    },
+    {
+      "case_id": "mucad-parametric-bricks",
+      "backend": "mac",
+      "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+      "dump_sha256": "38c58d617502a5f3802ec29059bca9b55639c363fb8790cccaeaa6b3f653772e"
+    },
+    {
+      "case_id": "ocdp-inkscape",
+      "backend": "mac",
+      "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+      "dump_sha256": "61a61f61c93ffec9d94899268a429c6bf7c449c363cc4ac34607951234df720c"
+    },
+    {
+      "case_id": "r03-a03",
+      "backend": "mac",
+      "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+      "dump_sha256": "76434ed262c441bce8516b730eabd1070737f1fb0d315a98660a618d252258d2"
+    },
+    {
+      "case_id": "derbeth-sunpinyin",
+      "backend": "mac",
+      "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+      "dump_sha256": "40fae74ffcda6060f350dda9fa75736b89639c3dba323bf015e9a4d7b0221169"
+    },
+    {
+      "case_id": "distrotube-calc-charts",
+      "backend": "mac",
+      "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+      "dump_sha256": "d1bdbc787cf494f5bc4e894aa72382e89381683b1d19087cb32177155be625bf"
+    },
+    {
+      "case_id": "howard-abrams-eshell",
+      "backend": "mac",
+      "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+      "dump_sha256": "7c98a025637d289449f69751ae7910c981af8e0f4aa6081379ab03caef974431"
+    },
+    {
+      "case_id": "software-gimp",
+      "backend": "docker",
+      "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+      "dump_sha256": "85f1a682eeb3298c3ef8b6ffa8e72f1d1139d14cb133680ad2cace81c9cd921e"
+    },
+    {
+      "case_id": "software-live-kotlin",
+      "backend": "docker",
+      "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+      "dump_sha256": "838c6ce90a1830586245026530c0212fbd538ddb40344a25bc3bb8e1d1da134b"
+    },
+    {
+      "case_id": "mucad-parametric-bricks",
+      "backend": "docker",
+      "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+      "dump_sha256": "11aa5499b39b16008f918185e7b38599bf61059b7777a685418b1071d313bc23"
+    },
+    {
+      "case_id": "ocdp-inkscape",
+      "backend": "docker",
+      "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+      "dump_sha256": "a639c52979a08c30eccb4ce1ad55453495072182ecbcba16592ce0d337ecf456"
+    },
+    {
+      "case_id": "r03-a03",
+      "backend": "docker",
+      "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+      "dump_sha256": "c7fc63f5ddd4ce97ad3497bb96cb083b54f5135b428affc40fbbc50957eae906"
+    },
+    {
+      "case_id": "derbeth-sunpinyin",
+      "backend": "docker",
+      "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+      "dump_sha256": "98b8079e5040374ab86ea29b191bd9bf124cac37050538005fd8336f9410267d"
+    },
+    {
+      "case_id": "distrotube-calc-charts",
+      "backend": "docker",
+      "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+      "dump_sha256": "15b20c647c572eef1278cf14459bd3d0f69e89e49b418f5c196252711b404c2f"
+    },
+    {
+      "case_id": "howard-abrams-eshell",
+      "backend": "docker",
+      "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+      "dump_sha256": "b16d8d0274d19225cd9c3704ca4e49d0b1dbbb58b35e1897c482bbf6195f0e70"
+    }
+  ],
+  "baseline": {
+    "cutoff": null,
+    "summary": {
+      "software/mac": {
+        "matched": 230,
+        "prediction_count": 513,
+        "reference_count": 344,
+        "recall": 0.6686046511627907,
+        "precision": 0.44834307992202727
+      },
+      "software/docker": {
+        "matched": 227,
+        "prediction_count": 504,
+        "reference_count": 344,
+        "recall": 0.6598837209302325,
+        "precision": 0.4503968253968254
+      }
+    },
+    "cases": [
+      {
+        "case_id": "software-gimp",
+        "backend": "mac",
+        "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+        "digest": "82bd03b792aa285ab2e713a5d2b51cbcbdc2263f7b345d1d9abbc742f18d5050",
+        "matched": 16,
+        "prediction_count": 26,
+        "reference_count": 19,
+        "recall": 0.8421052631578947,
+        "precision": 0.6153846153846154
+      },
+      {
+        "case_id": "software-live-kotlin",
+        "backend": "mac",
+        "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+        "digest": "e97d69eba6ff7f2eb85d3ff053d8abb9c31090bab92ef41478c828760cc9ee6d",
+        "matched": 63,
+        "prediction_count": 230,
+        "reference_count": 95,
+        "recall": 0.6631578947368421,
+        "precision": 0.27391304347826084
+      },
+      {
+        "case_id": "mucad-parametric-bricks",
+        "backend": "mac",
+        "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+        "digest": "38c58d617502a5f3802ec29059bca9b55639c363fb8790cccaeaa6b3f653772e",
+        "matched": 30,
+        "prediction_count": 51,
+        "reference_count": 61,
+        "recall": 0.4918032786885246,
+        "precision": 0.5882352941176471
+      },
+      {
+        "case_id": "ocdp-inkscape",
+        "backend": "mac",
+        "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+        "digest": "61a61f61c93ffec9d94899268a429c6bf7c449c363cc4ac34607951234df720c",
+        "matched": 45,
+        "prediction_count": 87,
+        "reference_count": 62,
+        "recall": 0.7258064516129032,
+        "precision": 0.5172413793103449
+      },
+      {
+        "case_id": "r03-a03",
+        "backend": "mac",
+        "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+        "digest": "76434ed262c441bce8516b730eabd1070737f1fb0d315a98660a618d252258d2",
+        "matched": 40,
+        "prediction_count": 69,
+        "reference_count": 47,
+        "recall": 0.851063829787234,
+        "precision": 0.5797101449275363
+      },
+      {
+        "case_id": "derbeth-sunpinyin",
+        "backend": "mac",
+        "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+        "digest": "40fae74ffcda6060f350dda9fa75736b89639c3dba323bf015e9a4d7b0221169",
+        "matched": 16,
+        "prediction_count": 20,
+        "reference_count": 32,
+        "recall": 0.5,
+        "precision": 0.8
+      },
+      {
+        "case_id": "distrotube-calc-charts",
+        "backend": "mac",
+        "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+        "digest": "d1bdbc787cf494f5bc4e894aa72382e89381683b1d19087cb32177155be625bf",
+        "matched": 10,
+        "prediction_count": 18,
+        "reference_count": 16,
+        "recall": 0.625,
+        "precision": 0.5555555555555556
+      },
+      {
+        "case_id": "howard-abrams-eshell",
+        "backend": "mac",
+        "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+        "digest": "7c98a025637d289449f69751ae7910c981af8e0f4aa6081379ab03caef974431",
+        "matched": 10,
+        "prediction_count": 12,
+        "reference_count": 12,
+        "recall": 0.8333333333333334,
+        "precision": 0.8333333333333334
+      },
+      {
+        "case_id": "software-gimp",
+        "backend": "docker",
+        "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+        "digest": "85f1a682eeb3298c3ef8b6ffa8e72f1d1139d14cb133680ad2cace81c9cd921e",
+        "matched": 16,
+        "prediction_count": 25,
+        "reference_count": 19,
+        "recall": 0.8421052631578947,
+        "precision": 0.64
+      },
+      {
+        "case_id": "software-live-kotlin",
+        "backend": "docker",
+        "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+        "digest": "838c6ce90a1830586245026530c0212fbd538ddb40344a25bc3bb8e1d1da134b",
+        "matched": 58,
+        "prediction_count": 206,
+        "reference_count": 95,
+        "recall": 0.6105263157894737,
+        "precision": 0.2815533980582524
+      },
+      {
+        "case_id": "mucad-parametric-bricks",
+        "backend": "docker",
+        "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+        "digest": "11aa5499b39b16008f918185e7b38599bf61059b7777a685418b1071d313bc23",
+        "matched": 28,
+        "prediction_count": 51,
+        "reference_count": 61,
+        "recall": 0.45901639344262296,
+        "precision": 0.5490196078431373
+      },
+      {
+        "case_id": "ocdp-inkscape",
+        "backend": "docker",
+        "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+        "digest": "a639c52979a08c30eccb4ce1ad55453495072182ecbcba16592ce0d337ecf456",
+        "matched": 43,
+        "prediction_count": 83,
+        "reference_count": 62,
+        "recall": 0.6935483870967742,
+        "precision": 0.5180722891566265
+      },
+      {
+        "case_id": "r03-a03",
+        "backend": "docker",
+        "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+        "digest": "c7fc63f5ddd4ce97ad3497bb96cb083b54f5135b428affc40fbbc50957eae906",
+        "matched": 41,
+        "prediction_count": 82,
+        "reference_count": 47,
+        "recall": 0.8723404255319149,
+        "precision": 0.5
+      },
+      {
+        "case_id": "derbeth-sunpinyin",
+        "backend": "docker",
+        "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+        "digest": "98b8079e5040374ab86ea29b191bd9bf124cac37050538005fd8336f9410267d",
+        "matched": 18,
+        "prediction_count": 22,
+        "reference_count": 32,
+        "recall": 0.5625,
+        "precision": 0.8181818181818182
+      },
+      {
+        "case_id": "distrotube-calc-charts",
+        "backend": "docker",
+        "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+        "digest": "15b20c647c572eef1278cf14459bd3d0f69e89e49b418f5c196252711b404c2f",
+        "matched": 12,
+        "prediction_count": 21,
+        "reference_count": 16,
+        "recall": 0.75,
+        "precision": 0.5714285714285714
+      },
+      {
+        "case_id": "howard-abrams-eshell",
+        "backend": "docker",
+        "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+        "digest": "b16d8d0274d19225cd9c3704ca4e49d0b1dbbb58b35e1897c482bbf6195f0e70",
+        "matched": 11,
+        "prediction_count": 14,
+        "reference_count": 12,
+        "recall": 0.9166666666666666,
+        "precision": 0.7857142857142857
+      }
+    ],
+    "minimum_software_precision": 0.27391304347826084
+  },
+  "ocr": {
+    "mac/software-gimp": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/software-live-kotlin": {
+      "reference_units": 467,
+      "errors": 157,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/mucad-parametric-bricks": {
+      "reference_units": 3150,
+      "errors": 102,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/ocdp-inkscape": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/r03-a03": {
+      "reference_units": 700,
+      "errors": 46,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/derbeth-sunpinyin": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "incomplete",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/distrotube-calc-charts": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "mac/howard-abrams-eshell": {
+      "reference_units": 252,
+      "errors": 50,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/software-gimp": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/software-live-kotlin": {
+      "reference_units": 467,
+      "errors": 160,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/mucad-parametric-bricks": {
+      "reference_units": 3150,
+      "errors": 125,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/ocdp-inkscape": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/r03-a03": {
+      "reference_units": 700,
+      "errors": 84,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/derbeth-sunpinyin": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "incomplete",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/distrotube-calc-charts": {
+      "reference_units": 0,
+      "errors": 0,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    },
+    "docker/howard-abrams-eshell": {
+      "reference_units": 252,
+      "errors": 80,
+      "status": "measured",
+      "failed_code_references": 0,
+      "failed_frame_calls": 0
+    }
+  },
+  "strategies": {
+    "logistic": {
+      "summary_sha256": "2b1d3617edf048b617a353660af743823ae996e92942aacd5191ed7a1dcc34d3",
+      "boundary_gate_passed": false,
+      "decision_points_checked": 2032,
+      "selected_global_cutoff_result": {
+        "cutoff": 0.3056597186188889,
+        "summary": {
+          "software/mac": {
+            "matched": 232,
+            "prediction_count": 514,
+            "reference_count": 344,
+            "recall": 0.6744186046511628,
+            "precision": 0.45136186770428016
+          },
+          "software/docker": {
+            "matched": 234,
+            "prediction_count": 559,
+            "reference_count": 344,
+            "recall": 0.6802325581395349,
+            "precision": 0.4186046511627907
+          }
+        },
+        "cases": [
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "mac",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "7c98a025637d289449f69751ae7910c981af8e0f4aa6081379ab03caef974431",
+            "matched": 9,
+            "prediction_count": 10,
+            "reference_count": 12,
+            "recall": 0.75,
+            "precision": 0.9
+          },
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "docker",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "b16d8d0274d19225cd9c3704ca4e49d0b1dbbb58b35e1897c482bbf6195f0e70",
+            "matched": 10,
+            "prediction_count": 11,
+            "reference_count": 12,
+            "recall": 0.8333333333333334,
+            "precision": 0.9090909090909091
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "mac",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "e97d69eba6ff7f2eb85d3ff053d8abb9c31090bab92ef41478c828760cc9ee6d",
+            "matched": 61,
+            "prediction_count": 207,
+            "reference_count": 95,
+            "recall": 0.6421052631578947,
+            "precision": 0.2946859903381642
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "docker",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "838c6ce90a1830586245026530c0212fbd538ddb40344a25bc3bb8e1d1da134b",
+            "matched": 61,
+            "prediction_count": 230,
+            "reference_count": 95,
+            "recall": 0.6421052631578947,
+            "precision": 0.26521739130434785
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "mac",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "d1bdbc787cf494f5bc4e894aa72382e89381683b1d19087cb32177155be625bf",
+            "matched": 15,
+            "prediction_count": 27,
+            "reference_count": 16,
+            "recall": 0.9375,
+            "precision": 0.5555555555555556
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "docker",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "15b20c647c572eef1278cf14459bd3d0f69e89e49b418f5c196252711b404c2f",
+            "matched": 16,
+            "prediction_count": 32,
+            "reference_count": 16,
+            "recall": 1.0,
+            "precision": 0.5
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "mac",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "76434ed262c441bce8516b730eabd1070737f1fb0d315a98660a618d252258d2",
+            "matched": 29,
+            "prediction_count": 74,
+            "reference_count": 47,
+            "recall": 0.6170212765957447,
+            "precision": 0.3918918918918919
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "docker",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "c7fc63f5ddd4ce97ad3497bb96cb083b54f5135b428affc40fbbc50957eae906",
+            "matched": 28,
+            "prediction_count": 87,
+            "reference_count": 47,
+            "recall": 0.5957446808510638,
+            "precision": 0.3218390804597701
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "mac",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "40fae74ffcda6060f350dda9fa75736b89639c3dba323bf015e9a4d7b0221169",
+            "matched": 28,
+            "prediction_count": 33,
+            "reference_count": 32,
+            "recall": 0.875,
+            "precision": 0.8484848484848485
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "docker",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "98b8079e5040374ab86ea29b191bd9bf124cac37050538005fd8336f9410267d",
+            "matched": 28,
+            "prediction_count": 33,
+            "reference_count": 32,
+            "recall": 0.875,
+            "precision": 0.8484848484848485
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "mac",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "82bd03b792aa285ab2e713a5d2b51cbcbdc2263f7b345d1d9abbc742f18d5050",
+            "matched": 16,
+            "prediction_count": 30,
+            "reference_count": 19,
+            "recall": 0.8421052631578947,
+            "precision": 0.5333333333333333
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "docker",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "85f1a682eeb3298c3ef8b6ffa8e72f1d1139d14cb133680ad2cace81c9cd921e",
+            "matched": 16,
+            "prediction_count": 29,
+            "reference_count": 19,
+            "recall": 0.8421052631578947,
+            "precision": 0.5517241379310345
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "mac",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "61a61f61c93ffec9d94899268a429c6bf7c449c363cc4ac34607951234df720c",
+            "matched": 43,
+            "prediction_count": 81,
+            "reference_count": 62,
+            "recall": 0.6935483870967742,
+            "precision": 0.5308641975308642
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "docker",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "a639c52979a08c30eccb4ce1ad55453495072182ecbcba16592ce0d337ecf456",
+            "matched": 48,
+            "prediction_count": 88,
+            "reference_count": 62,
+            "recall": 0.7741935483870968,
+            "precision": 0.5454545454545454
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "mac",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "38c58d617502a5f3802ec29059bca9b55639c363fb8790cccaeaa6b3f653772e",
+            "matched": 31,
+            "prediction_count": 52,
+            "reference_count": 61,
+            "recall": 0.5081967213114754,
+            "precision": 0.5961538461538461
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "docker",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "11aa5499b39b16008f918185e7b38599bf61059b7777a685418b1071d313bc23",
+            "matched": 27,
+            "prediction_count": 49,
+            "reference_count": 61,
+            "recall": 0.4426229508196721,
+            "precision": 0.5510204081632653
+          }
+        ],
+        "minimum_software_precision": 0.26521739130434785
+      },
+      "highest_shared_recall_with_precision_floors": {
+        "cutoff": 0.6764387915514091,
+        "summary": {
+          "software/mac": {
+            "matched": 135,
+            "prediction_count": 213,
+            "reference_count": 344,
+            "recall": 0.39244186046511625,
+            "precision": 0.6338028169014085
+          },
+          "software/docker": {
+            "matched": 142,
+            "prediction_count": 231,
+            "reference_count": 344,
+            "recall": 0.4127906976744186,
+            "precision": 0.6147186147186147
+          }
+        },
+        "minimum_software_precision": 0.4
+      }
+    },
+    "forest": {
+      "summary_sha256": "2714dcff2ecfa59ecfc47e1919ce3c931e5170dd3e3d215da317c6ac1149c3db",
+      "boundary_gate_passed": false,
+      "decision_points_checked": 2001,
+      "selected_global_cutoff_result": {
+        "cutoff": 0.35728538361869194,
+        "summary": {
+          "software/mac": {
+            "matched": 231,
+            "prediction_count": 540,
+            "reference_count": 344,
+            "recall": 0.6715116279069767,
+            "precision": 0.42777777777777776
+          },
+          "software/docker": {
+            "matched": 231,
+            "prediction_count": 524,
+            "reference_count": 344,
+            "recall": 0.6715116279069767,
+            "precision": 0.44083969465648853
+          }
+        },
+        "cases": [
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "mac",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "7c98a025637d289449f69751ae7910c981af8e0f4aa6081379ab03caef974431",
+            "matched": 12,
+            "prediction_count": 17,
+            "reference_count": 12,
+            "recall": 1.0,
+            "precision": 0.7058823529411765
+          },
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "docker",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "b16d8d0274d19225cd9c3704ca4e49d0b1dbbb58b35e1897c482bbf6195f0e70",
+            "matched": 11,
+            "prediction_count": 15,
+            "reference_count": 12,
+            "recall": 0.9166666666666666,
+            "precision": 0.7333333333333333
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "mac",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "e97d69eba6ff7f2eb85d3ff053d8abb9c31090bab92ef41478c828760cc9ee6d",
+            "matched": 65,
+            "prediction_count": 242,
+            "reference_count": 95,
+            "recall": 0.6842105263157895,
+            "precision": 0.26859504132231404
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "docker",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "838c6ce90a1830586245026530c0212fbd538ddb40344a25bc3bb8e1d1da134b",
+            "matched": 66,
+            "prediction_count": 238,
+            "reference_count": 95,
+            "recall": 0.6947368421052632,
+            "precision": 0.2773109243697479
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "mac",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "d1bdbc787cf494f5bc4e894aa72382e89381683b1d19087cb32177155be625bf",
+            "matched": 14,
+            "prediction_count": 24,
+            "reference_count": 16,
+            "recall": 0.875,
+            "precision": 0.5833333333333334
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "docker",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "15b20c647c572eef1278cf14459bd3d0f69e89e49b418f5c196252711b404c2f",
+            "matched": 14,
+            "prediction_count": 25,
+            "reference_count": 16,
+            "recall": 0.875,
+            "precision": 0.56
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "mac",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "76434ed262c441bce8516b730eabd1070737f1fb0d315a98660a618d252258d2",
+            "matched": 36,
+            "prediction_count": 85,
+            "reference_count": 47,
+            "recall": 0.7659574468085106,
+            "precision": 0.4235294117647059
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "docker",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "c7fc63f5ddd4ce97ad3497bb96cb083b54f5135b428affc40fbbc50957eae906",
+            "matched": 36,
+            "prediction_count": 73,
+            "reference_count": 47,
+            "recall": 0.7659574468085106,
+            "precision": 0.4931506849315068
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "mac",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "40fae74ffcda6060f350dda9fa75736b89639c3dba323bf015e9a4d7b0221169",
+            "matched": 24,
+            "prediction_count": 26,
+            "reference_count": 32,
+            "recall": 0.75,
+            "precision": 0.9230769230769231
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "docker",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "98b8079e5040374ab86ea29b191bd9bf124cac37050538005fd8336f9410267d",
+            "matched": 24,
+            "prediction_count": 26,
+            "reference_count": 32,
+            "recall": 0.75,
+            "precision": 0.9230769230769231
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "mac",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "82bd03b792aa285ab2e713a5d2b51cbcbdc2263f7b345d1d9abbc742f18d5050",
+            "matched": 15,
+            "prediction_count": 34,
+            "reference_count": 19,
+            "recall": 0.7894736842105263,
+            "precision": 0.4411764705882353
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "docker",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "85f1a682eeb3298c3ef8b6ffa8e72f1d1139d14cb133680ad2cace81c9cd921e",
+            "matched": 15,
+            "prediction_count": 32,
+            "reference_count": 19,
+            "recall": 0.7894736842105263,
+            "precision": 0.46875
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "mac",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "61a61f61c93ffec9d94899268a429c6bf7c449c363cc4ac34607951234df720c",
+            "matched": 40,
+            "prediction_count": 70,
+            "reference_count": 62,
+            "recall": 0.6451612903225806,
+            "precision": 0.5714285714285714
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "docker",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "a639c52979a08c30eccb4ce1ad55453495072182ecbcba16592ce0d337ecf456",
+            "matched": 39,
+            "prediction_count": 72,
+            "reference_count": 62,
+            "recall": 0.6290322580645161,
+            "precision": 0.5416666666666666
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "mac",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "38c58d617502a5f3802ec29059bca9b55639c363fb8790cccaeaa6b3f653772e",
+            "matched": 25,
+            "prediction_count": 42,
+            "reference_count": 61,
+            "recall": 0.4098360655737705,
+            "precision": 0.5952380952380952
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "docker",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "11aa5499b39b16008f918185e7b38599bf61059b7777a685418b1071d313bc23",
+            "matched": 26,
+            "prediction_count": 43,
+            "reference_count": 61,
+            "recall": 0.4262295081967213,
+            "precision": 0.6046511627906976
+          }
+        ],
+        "minimum_software_precision": 0.26859504132231404
+      },
+      "highest_shared_recall_with_precision_floors": {
+        "cutoff": 0.5360817443538451,
+        "summary": {
+          "software/mac": {
+            "matched": 131,
+            "prediction_count": 219,
+            "reference_count": 344,
+            "recall": 0.3808139534883721,
+            "precision": 0.5981735159817352
+          },
+          "software/docker": {
+            "matched": 120,
+            "prediction_count": 203,
+            "reference_count": 344,
+            "recall": 0.3488372093023256,
+            "precision": 0.5911330049261084
+          }
+        },
+        "minimum_software_precision": 0.4
+      }
+    },
+    "pairwise": {
+      "summary_sha256": "215e109bd4cac1ecf3b12648495b9947e398c2ab95bc56eab3e0e7cf523c66ea",
+      "boundary_gate_passed": false,
+      "decision_points_checked": 2028,
+      "selected_global_cutoff_result": {
+        "cutoff": 0.3326988454189746,
+        "summary": {
+          "software/mac": {
+            "matched": 231,
+            "prediction_count": 514,
+            "reference_count": 344,
+            "recall": 0.6715116279069767,
+            "precision": 0.4494163424124514
+          },
+          "software/docker": {
+            "matched": 238,
+            "prediction_count": 563,
+            "reference_count": 344,
+            "recall": 0.6918604651162791,
+            "precision": 0.4227353463587922
+          }
+        },
+        "cases": [
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "mac",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "7c98a025637d289449f69751ae7910c981af8e0f4aa6081379ab03caef974431",
+            "matched": 9,
+            "prediction_count": 10,
+            "reference_count": 12,
+            "recall": 0.75,
+            "precision": 0.9
+          },
+          {
+            "case_id": "howard-abrams-eshell",
+            "backend": "docker",
+            "recording": "0138277cd8480adbb8b7e344a3eac1a74535922340925280a07baf5ef678c2fc",
+            "digest": "b16d8d0274d19225cd9c3704ca4e49d0b1dbbb58b35e1897c482bbf6195f0e70",
+            "matched": 10,
+            "prediction_count": 11,
+            "reference_count": 12,
+            "recall": 0.8333333333333334,
+            "precision": 0.9090909090909091
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "mac",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "e97d69eba6ff7f2eb85d3ff053d8abb9c31090bab92ef41478c828760cc9ee6d",
+            "matched": 63,
+            "prediction_count": 224,
+            "reference_count": 95,
+            "recall": 0.6631578947368421,
+            "precision": 0.28125
+          },
+          {
+            "case_id": "software-live-kotlin",
+            "backend": "docker",
+            "recording": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+            "digest": "838c6ce90a1830586245026530c0212fbd538ddb40344a25bc3bb8e1d1da134b",
+            "matched": 67,
+            "prediction_count": 240,
+            "reference_count": 95,
+            "recall": 0.7052631578947368,
+            "precision": 0.2791666666666667
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "mac",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "d1bdbc787cf494f5bc4e894aa72382e89381683b1d19087cb32177155be625bf",
+            "matched": 15,
+            "prediction_count": 27,
+            "reference_count": 16,
+            "recall": 0.9375,
+            "precision": 0.5555555555555556
+          },
+          {
+            "case_id": "distrotube-calc-charts",
+            "backend": "docker",
+            "recording": "432024dda4b7a16514c30598b317db89508560ae49e70b66c0f7a75efa2017e8",
+            "digest": "15b20c647c572eef1278cf14459bd3d0f69e89e49b418f5c196252711b404c2f",
+            "matched": 16,
+            "prediction_count": 32,
+            "reference_count": 16,
+            "recall": 1.0,
+            "precision": 0.5
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "mac",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "76434ed262c441bce8516b730eabd1070737f1fb0d315a98660a618d252258d2",
+            "matched": 29,
+            "prediction_count": 66,
+            "reference_count": 47,
+            "recall": 0.6170212765957447,
+            "precision": 0.4393939393939394
+          },
+          {
+            "case_id": "r03-a03",
+            "backend": "docker",
+            "recording": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+            "digest": "c7fc63f5ddd4ce97ad3497bb96cb083b54f5135b428affc40fbbc50957eae906",
+            "matched": 29,
+            "prediction_count": 88,
+            "reference_count": 47,
+            "recall": 0.6170212765957447,
+            "precision": 0.32954545454545453
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "mac",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "40fae74ffcda6060f350dda9fa75736b89639c3dba323bf015e9a4d7b0221169",
+            "matched": 27,
+            "prediction_count": 32,
+            "reference_count": 32,
+            "recall": 0.84375,
+            "precision": 0.84375
+          },
+          {
+            "case_id": "derbeth-sunpinyin",
+            "backend": "docker",
+            "recording": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+            "digest": "98b8079e5040374ab86ea29b191bd9bf124cac37050538005fd8336f9410267d",
+            "matched": 27,
+            "prediction_count": 32,
+            "reference_count": 32,
+            "recall": 0.84375,
+            "precision": 0.84375
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "mac",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "82bd03b792aa285ab2e713a5d2b51cbcbdc2263f7b345d1d9abbc742f18d5050",
+            "matched": 16,
+            "prediction_count": 27,
+            "reference_count": 19,
+            "recall": 0.8421052631578947,
+            "precision": 0.5925925925925926
+          },
+          {
+            "case_id": "software-gimp",
+            "backend": "docker",
+            "recording": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+            "digest": "85f1a682eeb3298c3ef8b6ffa8e72f1d1139d14cb133680ad2cace81c9cd921e",
+            "matched": 15,
+            "prediction_count": 28,
+            "reference_count": 19,
+            "recall": 0.7894736842105263,
+            "precision": 0.5357142857142857
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "mac",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "61a61f61c93ffec9d94899268a429c6bf7c449c363cc4ac34607951234df720c",
+            "matched": 42,
+            "prediction_count": 78,
+            "reference_count": 62,
+            "recall": 0.6774193548387096,
+            "precision": 0.5384615384615384
+          },
+          {
+            "case_id": "ocdp-inkscape",
+            "backend": "docker",
+            "recording": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+            "digest": "a639c52979a08c30eccb4ce1ad55453495072182ecbcba16592ce0d337ecf456",
+            "matched": 46,
+            "prediction_count": 84,
+            "reference_count": 62,
+            "recall": 0.7419354838709677,
+            "precision": 0.5476190476190477
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "mac",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "38c58d617502a5f3802ec29059bca9b55639c363fb8790cccaeaa6b3f653772e",
+            "matched": 30,
+            "prediction_count": 50,
+            "reference_count": 61,
+            "recall": 0.4918032786885246,
+            "precision": 0.6
+          },
+          {
+            "case_id": "mucad-parametric-bricks",
+            "backend": "docker",
+            "recording": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+            "digest": "11aa5499b39b16008f918185e7b38599bf61059b7777a685418b1071d313bc23",
+            "matched": 28,
+            "prediction_count": 48,
+            "reference_count": 61,
+            "recall": 0.45901639344262296,
+            "precision": 0.5833333333333334
+          }
+        ],
+        "minimum_software_precision": 0.2791666666666667
+      },
+      "highest_shared_recall_with_precision_floors": {
+        "cutoff": 0.7680530382181,
+        "summary": {
+          "software/mac": {
+            "matched": 114,
+            "prediction_count": 176,
+            "reference_count": 344,
+            "recall": 0.3313953488372093,
+            "precision": 0.6477272727272727
+          },
+          "software/docker": {
+            "matched": 135,
+            "prediction_count": 208,
+            "reference_count": 344,
+            "recall": 0.39244186046511625,
+            "precision": 0.6490384615384616
+          }
+        },
+        "minimum_software_precision": 0.4
+      }
+    }
+  }
+}
