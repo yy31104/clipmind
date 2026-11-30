@@ -1,0 +1,678 @@
+{
+  "minimum_f1": 0.85,
+  "tolerance_seconds": 1,
+  "expected_recordings": 8,
+  "source_manifest_sha256": "ea7e4345da991df29490fee1e09e32f75d59becf8301dde379d6f9788e3918f7",
+  "annotation_rules_sha256": "166f4eb034576ddd926db822cbc30620af3af12032e00e3e9731358e1bcfb6d9",
+  "unpaired": [
+    "software-gimp",
+    "ocdp-inkscape",
+    "derbeth-sunpinyin",
+    "distrotube-calc-charts",
+    "howard-abrams-eshell"
+  ],
+  "cases": [
+    {
+      "case_id": "software-live-kotlin",
+      "pass_a_count": 43,
+      "pass_b_count": 46,
+      "pass_a_sha256": "856e80fabfae4250d384d0a0aefffe8b03e5931478573888eab6d067b2dc4520",
+      "pass_b_sha256": "0d5b554acdf3f321b0595a6bf06f48e931f6b859ce4efb8db411820e506aeb43",
+      "matched": 37,
+      "f1": 0.8314606741573034,
+      "pairs": [
+        [
+          262.2,
+          262.2
+        ],
+        [
+          275.62,
+          275.62
+        ],
+        [
+          286.42,
+          286.42
+        ],
+        [
+          298.02,
+          298.02
+        ],
+        [
+          353.7,
+          353.7
+        ],
+        [
+          375.26,
+          375.7
+        ],
+        [
+          383.86,
+          383.86
+        ],
+        [
+          451.38,
+          451.38
+        ],
+        [
+          452.04,
+          452.04
+        ],
+        [
+          457.2,
+          457.2
+        ],
+        [
+          462.7,
+          462.7
+        ],
+        [
+          468.26,
+          468.26
+        ],
+        [
+          541.3,
+          541.3
+        ],
+        [
+          570.82,
+          570.82
+        ],
+        [
+          642.98,
+          642.98
+        ],
+        [
+          667.12,
+          667.12
+        ],
+        [
+          689.38,
+          689.38
+        ],
+        [
+          698.3,
+          698.3
+        ],
+        [
+          834.68,
+          834.68
+        ],
+        [
+          836.1,
+          836.1
+        ],
+        [
+          901.76,
+          901.76
+        ],
+        [
+          903.76,
+          903.76
+        ],
+        [
+          944.22,
+          944.22
+        ],
+        [
+          981.1,
+          981.1
+        ],
+        [
+          989.26,
+          989.26
+        ],
+        [
+          1074.18,
+          1074.18
+        ],
+        [
+          1079.84,
+          1079.84
+        ],
+        [
+          1107.72,
+          1107.72
+        ],
+        [
+          1131.48,
+          1131.48
+        ],
+        [
+          1134.6,
+          1134.58
+        ],
+        [
+          1141.04,
+          1141.04
+        ],
+        [
+          1141.64,
+          1142.24
+        ],
+        [
+          1142.98,
+          1142.98
+        ],
+        [
+          1164.62,
+          1164.62
+        ],
+        [
+          1169.14,
+          1169.14
+        ],
+        [
+          1183.76,
+          1183.74
+        ],
+        [
+          1207.82,
+          1207.82
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 255.22,
+          "kind": "result",
+          "description": "The first OPENRNDR sketch window presents its black canvas over the IDE.",
+          "preceding_frame_seconds": 255.2,
+          "visible_frame_seconds": 255.22
+        },
+        {
+          "timestamp_seconds": 323.42,
+          "kind": "edit",
+          "description": "The circle\u2019s radius argument changes from fixed 250.0 to r, whose completed sine-based expression is visible above. The running circle then changes size.",
+          "preceding_frame_seconds": 323.4,
+          "visible_frame_seconds": 323.42
+        },
+        {
+          "timestamp_seconds": 337.12,
+          "kind": "result",
+          "description": "The Run console first shows BUILD SUCCESSFUL for the initial sketch task.",
+          "preceding_frame_seconds": 337.1,
+          "visible_frame_seconds": 337.12
+        },
+        {
+          "timestamp_seconds": 633.56,
+          "kind": "new_information",
+          "description": "An external viewer displays a yellow-orange tubular contour mesh.",
+          "preceding_frame_seconds": 633.54,
+          "visible_frame_seconds": 633.56
+        },
+        {
+          "timestamp_seconds": 769.8,
+          "kind": "new_information",
+          "description": "The IDE reveals a video-to-contour source workflow with findContours, a pink composition, and separate SVG and PNG save calls.",
+          "preceding_frame_seconds": 769.78,
+          "visible_frame_seconds": 769.8
+        },
+        {
+          "timestamp_seconds": 1053.56,
+          "kind": "edit",
+          "description": "The complete chained expression connects Perturb, ColorCorrection and CMYKHalftone.",
+          "preceding_frame_seconds": 1053.54,
+          "visible_frame_seconds": 1053.56
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 326.06,
+          "kind": "edit",
+          "description": "The radius completion menu closes with radius = r in the circle call and the complete definition r = 250.0 + sin(seconds) * 50.0 visible above it.",
+          "preceding_frame_seconds": 326.04,
+          "visible_frame_seconds": 326.06
+        },
+        {
+          "timestamp_seconds": 574.46,
+          "kind": "edit",
+          "description": "The completed img.destroy() replaces img.des in the existing-file branch, directly before the PNG buffer is replaced by loadImage.",
+          "preceding_frame_seconds": 574.44,
+          "visible_frame_seconds": 574.46
+        },
+        {
+          "timestamp_seconds": 621.74,
+          "kind": "new_information",
+          "description": "The 3D application displays the gold wire-like mesh on a purple background. The preceding frame still showed the IDE over the viewport.",
+          "preceding_frame_seconds": 621.72,
+          "visible_frame_seconds": 621.74
+        },
+        {
+          "timestamp_seconds": 754.14,
+          "kind": "new_information",
+          "description": "The IDE pane begins showing the selected SVG as XML, with its SVG header and a series of path elements. The prior pane was empty.",
+          "preceding_frame_seconds": 754.12,
+          "visible_frame_seconds": 754.14
+        },
+        {
+          "timestamp_seconds": 797.38,
+          "kind": "edit",
+          "description": "The font declaration gains a complete path under data/fonts/ for the Slackey TTF. The preceding loadFont call had an empty path.",
+          "preceding_frame_seconds": 797.36,
+          "visible_frame_seconds": 797.38
+        },
+        {
+          "timestamp_seconds": 1084.24,
+          "kind": "result",
+          "description": "The color field settles into an alternate high-contrast CMYK result, with clearly separated magenta, yellow and cyan marks on black. The earlier frame showed a finer and more continuous-looking field.",
+          "preceding_frame_seconds": 1083.36,
+          "visible_frame_seconds": 1084.24
+        },
+        {
+          "timestamp_seconds": 1108.0,
+          "kind": "result",
+          "description": "BUILD SUCCESSFUL in 35s first becomes readable in the P01 console below the screenshot message.",
+          "preceding_frame_seconds": 1107.98,
+          "visible_frame_seconds": 1108.0
+        },
+        {
+          "timestamp_seconds": 1113.34,
+          "kind": "new_information",
+          "description": "The P20_fonts_to_images Kotlin source becomes visible with font and render-target imports and the render-target setup.",
+          "preceding_frame_seconds": 1113.32,
+          "visible_frame_seconds": 1113.34
+        },
+        {
+          "timestamp_seconds": 1119.66,
+          "kind": "new_information",
+          "description": "The P22_svg_to_mesh source opens to its SVG processing body, including loading SVGs, finding shapes and preparing their contours.",
+          "preceding_frame_seconds": 1119.64,
+          "visible_frame_seconds": 1119.66
+        }
+      ]
+    },
+    {
+      "case_id": "mucad-parametric-bricks",
+      "pass_a_count": 45,
+      "pass_b_count": 33,
+      "pass_a_sha256": "ae155cd293bc74de7a87efe3eeabba71eab609b35cd7ba138e4c9c7bdc23df34",
+      "pass_b_sha256": "474c979d69a73fecea1985516a16ada586c7d345bd0f94eda28dfe37382a6cc8",
+      "matched": 32,
+      "f1": 0.8205128205128205,
+      "pairs": [
+        [
+          2.3,
+          2.733333333
+        ],
+        [
+          3.666667,
+          3.666666667
+        ],
+        [
+          7.433333,
+          7.433333333
+        ],
+        [
+          9.9,
+          9.9
+        ],
+        [
+          11.5,
+          11.5
+        ],
+        [
+          14.3,
+          14.3
+        ],
+        [
+          16.8,
+          16.8
+        ],
+        [
+          18.5,
+          18.7
+        ],
+        [
+          21.466667,
+          21.6
+        ],
+        [
+          31.266667,
+          31.266666667
+        ],
+        [
+          41.766667,
+          41.766666667
+        ],
+        [
+          49.7,
+          49.7
+        ],
+        [
+          62.4,
+          62.4
+        ],
+        [
+          65.2,
+          65.2
+        ],
+        [
+          87.666667,
+          87.666666667
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          113.933333,
+          113.933333333
+        ],
+        [
+          116.333333,
+          116.333333333
+        ],
+        [
+          136.5,
+          136.5
+        ],
+        [
+          156.4,
+          156.4
+        ],
+        [
+          161.966667,
+          161.966666667
+        ],
+        [
+          170.1,
+          170.1
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          207.766667,
+          207.766666667
+        ],
+        [
+          211.0,
+          211.0
+        ],
+        [
+          220.0,
+          220.0
+        ],
+        [
+          224.333333,
+          224.333333333
+        ],
+        [
+          229.933333,
+          230.0
+        ],
+        [
+          235.933333,
+          235.933333333
+        ],
+        [
+          236.166667,
+          236.166666667
+        ],
+        [
+          236.366667,
+          236.366666667
+        ],
+        [
+          237.666667,
+          237.7
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 26.4,
+          "kind": "failure",
+          "description": "The completed inset assignment fails resolution. The Diagnostics panel reads Unresolved symbol: buffer.",
+          "preceding_frame_seconds": 26.366667,
+          "visible_frame_seconds": 26.4
+        },
+        {
+          "timestamp_seconds": 29.533333,
+          "kind": "edit",
+          "description": "The editor completes the import of std::ops::buffer. The rectangle subtraction remains available for the next display statement.",
+          "preceding_frame_seconds": 29.5,
+          "visible_frame_seconds": 29.533333
+        },
+        {
+          "timestamp_seconds": 80.366667,
+          "kind": "edit",
+          "description": "The cap declaration completes, extruding the rectangular sketch by THICKNESS.",
+          "preceding_frame_seconds": 80.333333,
+          "visible_frame_seconds": 80.366667
+        },
+        {
+          "timestamp_seconds": 94.633333,
+          "kind": "edit",
+          "description": "The editor replaces the narrow buffer import with a complete std::ops wildcard import.",
+          "preceding_frame_seconds": 94.6,
+          "visible_frame_seconds": 94.633333
+        },
+        {
+          "timestamp_seconds": 108.466667,
+          "kind": "edit",
+          "description": "The four-argument stud distribution definition first evaluates successfully. The closed body remains the application's displayed shape.",
+          "preceding_frame_seconds": 108.433333,
+          "visible_frame_seconds": 108.466667
+        },
+        {
+          "timestamp_seconds": 125.666667,
+          "kind": "edit",
+          "description": "Both dimensions now use the configured column and row counts rather than literal counts.",
+          "preceding_frame_seconds": 125.633333,
+          "visible_frame_seconds": 125.666667
+        },
+        {
+          "timestamp_seconds": 129.8,
+          "kind": "edit",
+          "description": "The stud definition first evaluates with columns replacing the fixed second grid count.",
+          "preceding_frame_seconds": 129.766667,
+          "visible_frame_seconds": 129.8
+        },
+        {
+          "timestamp_seconds": 191.6,
+          "kind": "edit",
+          "description": "The base extrusion first uses the new base_height variable in place of the fixed constant.",
+          "preceding_frame_seconds": 191.566667,
+          "visible_frame_seconds": 191.6
+        },
+        {
+          "timestamp_seconds": 193.5,
+          "kind": "result",
+          "description": "The new height multiplier renders a taller brick with the same stud layout and footprint.",
+          "preceding_frame_seconds": 193.466667,
+          "visible_frame_seconds": 193.5
+        },
+        {
+          "timestamp_seconds": 214.633333,
+          "kind": "result",
+          "description": "The first range argument renders overlapping models with four different widths.",
+          "preceding_frame_seconds": 214.6,
+          "visible_frame_seconds": 214.633333
+        },
+        {
+          "timestamp_seconds": 216.033333,
+          "kind": "result",
+          "description": "Adding a range for the second size argument also varies model depth.",
+          "preceding_frame_seconds": 216,
+          "visible_frame_seconds": 216.033333
+        },
+        {
+          "timestamp_seconds": 218.933333,
+          "kind": "failure",
+          "description": "A completed two-extent distribute_grid call fails with a diagnostic that no initialization matches those arguments.",
+          "preceding_frame_seconds": 218.9,
+          "visible_frame_seconds": 218.933333
+        },
+        {
+          "timestamp_seconds": 225.833333,
+          "kind": "edit",
+          "description": "The source sets both distribution counts to eight for the full set of size and height variations.",
+          "preceding_frame_seconds": 225.8,
+          "visible_frame_seconds": 225.833333
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 227.066666667,
+          "kind": "result",
+          "description": "The full eight-by-eight arrangement of width, depth and height variants now fits on a grid spaced at 25 cm in both directions.",
+          "preceding_frame_seconds": 227.033333333,
+          "visible_frame_seconds": 227.066666667
+        }
+      ]
+    },
+    {
+      "case_id": "r03-a03",
+      "pass_a_count": 30,
+      "pass_b_count": 28,
+      "pass_a_sha256": "f184475e30825485b217693a07e47b3782e556ddb1b5e6f006806747339e817a",
+      "pass_b_sha256": "fbc40facb98753a3fcfe28a9047b76dd0db66f12667f419a51dc4758e5f456d2",
+      "matched": 27,
+      "f1": 0.9310344827586207,
+      "pairs": [
+        [
+          0.333333,
+          0.333333333
+        ],
+        [
+          120.066667,
+          120.066666667
+        ],
+        [
+          136.533333,
+          136.533333333
+        ],
+        [
+          151.266667,
+          151.266666667
+        ],
+        [
+          233.533333,
+          233.533333333
+        ],
+        [
+          243.866667,
+          243.866666667
+        ],
+        [
+          250.6,
+          250.6
+        ],
+        [
+          273.866667,
+          273.866666667
+        ],
+        [
+          279.2,
+          279.2
+        ],
+        [
+          303.533333,
+          303.533333333
+        ],
+        [
+          338.466667,
+          338.866666667
+        ],
+        [
+          371.4,
+          371.333333333
+        ],
+        [
+          453.0,
+          453.0
+        ],
+        [
+          511.4,
+          511.4
+        ],
+        [
+          597.8,
+          597.8
+        ],
+        [
+          626.066667,
+          626.066666667
+        ],
+        [
+          779.733333,
+          779.733333333
+        ],
+        [
+          787.6,
+          787.6
+        ],
+        [
+          838.466667,
+          838.466666667
+        ],
+        [
+          895.866667,
+          895.866666667
+        ],
+        [
+          915.0,
+          915.0
+        ],
+        [
+          1006.133333,
+          1006.133333333
+        ],
+        [
+          1041.466667,
+          1041.466666667
+        ],
+        [
+          1058.333333,
+          1058.4
+        ],
+        [
+          1089.933333,
+          1089.933333333
+        ],
+        [
+          1220.933333,
+          1220.933333333
+        ],
+        [
+          1231.4,
+          1231.4
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 332,
+          "kind": "new_information",
+          "description": "The package installation command reaches the sudo authentication prompt.",
+          "preceding_frame_seconds": 331.933333,
+          "visible_frame_seconds": 332
+        },
+        {
+          "timestamp_seconds": 761.866667,
+          "kind": "edit",
+          "description": "The makefile completes the dependency rule declaring hello as the target and hello.c as its prerequisite.",
+          "preceding_frame_seconds": 761.8,
+          "visible_frame_seconds": 761.866667
+        },
+        {
+          "timestamp_seconds": 1016.733333,
+          "kind": "result",
+          "description": "Emacs confirms the save of the revised hello.c containing the parameter loop.",
+          "preceding_frame_seconds": 1016.666667,
+          "visible_frame_seconds": 1016.733333
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 1033.133333333,
+          "kind": "result",
+          "description": "Emacs displays Wrote for the edited hello.c containing the argument loop.",
+          "preceding_frame_seconds": 1033.066666667,
+          "visible_frame_seconds": 1033.133333333
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "annotation_clarification_sha256": "e6cc6aef38dd80b241937d76a2ce914726decf3ea089c4882ce64e54619412de"
+}

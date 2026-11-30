@@ -1,0 +1,104 @@
+{
+  "case_id": "howard-abrams-eshell",
+  "input_sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+  "review_window_seconds": [
+    0,
+    127.0
+  ],
+  "coverage_method": "The whole window was sampled in full-screen panels every 3 seconds. Scene and targeted native terminal pixel changes located the slide and command outcomes and consecutive presentation frames were inspected in the relevant slide or terminal region. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      0,
+      127.0
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 12.35,
+      "kind": "result",
+      "description": "The Eshell REPL executes the parenthesized Lisp form (+ 1 2 3) and prints 6. The preceding terminal frame has the typed form and no output.",
+      "preceding_frame_seconds": 12.333,
+      "visible_frame_seconds": 12.35
+    },
+    {
+      "timestamp_seconds": 17.183,
+      "kind": "result",
+      "description": "The shell-style command + 1 2 3 produces a second 6 without parentheses, demonstrating the alternate command syntax. The preceding frame has only the typed shell-style expression.",
+      "preceding_frame_seconds": 17.167,
+      "visible_frame_seconds": 17.183
+    },
+    {
+      "timestamp_seconds": 20.783,
+      "kind": "new_information",
+      "description": "The slide changes from 'It’s a REPL' to 'It’s a Shell' and places ls -d /tmp beside the equivalent Lisp-style call.",
+      "preceding_frame_seconds": 20.767,
+      "visible_frame_seconds": 20.783
+    },
+    {
+      "timestamp_seconds": 42.117,
+      "kind": "new_information",
+      "description": "The 'Mix These Modes' slide compares Bash substitution with a brace-delimited Eshell command. The preceding frame is the previous shell example.",
+      "preceding_frame_seconds": 42.1,
+      "visible_frame_seconds": 42.117
+    },
+    {
+      "timestamp_seconds": 76.4,
+      "kind": "result",
+      "description": "The terminal first displays the executed setq afile banana.org command with output banana.org and a new prompt. The output region was blank before this frame.",
+      "preceding_frame_seconds": 76.383,
+      "visible_frame_seconds": 76.4
+    },
+    {
+      "timestamp_seconds": 88.817,
+      "kind": "result",
+      "description": "The completed setq all-org *.org command displays apple.org, banana.org and cantaloupe.org as a list. The preceding frame has the glob command with the caret at the end.",
+      "preceding_frame_seconds": 88.8,
+      "visible_frame_seconds": 88.817
+    },
+    {
+      "timestamp_seconds": 95.75,
+      "kind": "edit",
+      "description": "The setq others apple.org cantaloupe.org command is submitted, leaving the entered assignment in history and a fresh prompt. The preceding frame has the same command still editable with the caret at its end.",
+      "preceding_frame_seconds": 95.733,
+      "visible_frame_seconds": 95.75
+    },
+    {
+      "timestamp_seconds": 103.65,
+      "kind": "result",
+      "description": "The terminal prints apple.org in answer to echo $others. The preceding frame shows the typed echo command without an output line.",
+      "preceding_frame_seconds": 103.633,
+      "visible_frame_seconds": 103.65
+    },
+    {
+      "timestamp_seconds": 106.95,
+      "kind": "result",
+      "description": "The brace-delimited listify call used with setq some produces the two-element list containing apple.org and cantaloupe.org. The preceding frame only has earlier command history in the corresponding position.",
+      "preceding_frame_seconds": 106.933,
+      "visible_frame_seconds": 106.95
+    },
+    {
+      "timestamp_seconds": 110.233,
+      "kind": "result",
+      "description": "The entered cons afile others yields a dotted pair with the literal strings afile and others. The preceding frame shows the typed command with the caret still on it.",
+      "preceding_frame_seconds": 110.217,
+      "visible_frame_seconds": 110.233
+    },
+    {
+      "timestamp_seconds": 119.417,
+      "kind": "result",
+      "description": "The terminal first displays both case-insensitive search matches together: banana.org line 15 with 'Red' and apple.org line 21 with 'Red Delicious'. The preceding frame has the dispatched command without the match output.",
+      "preceding_frame_seconds": 119.4,
+      "visible_frame_seconds": 119.417
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 5.883,
+      "description": "An empty Eshell prompt opens beside the slide. This makes the terminal available but yields no worked result yet."
+    },
+    {
+      "timestamp_seconds": 42.117,
+      "description": "The transition displays a transcript write status near the bottom of the window. It is unclear whether the incidental save warrants a separate timeline event."
+    }
+  ]
+}

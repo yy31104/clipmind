@@ -1,0 +1,270 @@
+{
+  "case_id": "mucad-parametric-bricks",
+  "input_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+  "review_window_seconds": [
+    0.0,
+    240.36673177116668
+  ],
+  "coverage_method": "Clarified source-only protocol applied to the full study window. I reviewed six-second source overview stills and full-window editor, viewport, diagnostic and toolbar change cues. Adjacent native source frames and enlargements verified the completed statements, stable geometry, specific diagnostic and download states. The first pre-existing assembled brick is baseline. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      0.0,
+      240.36673177116668
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 2.733333333,
+      "kind": "result",
+      "description": "The editor retains only the header comments and the viewport clears the original brick to an empty grid.",
+      "preceding_frame_seconds": 2.7,
+      "visible_frame_seconds": 2.733333333
+    },
+    {
+      "timestamp_seconds": 3.666666667,
+      "kind": "edit",
+      "description": "The spacing declaration becomes a complete const SPACING = 8mm statement.",
+      "preceding_frame_seconds": 3.633333333,
+      "visible_frame_seconds": 3.666666667
+    },
+    {
+      "timestamp_seconds": 7.433333333,
+      "kind": "edit",
+      "description": "The wall thickness declaration becomes a complete const THICKNESS = 1.2mm statement.",
+      "preceding_frame_seconds": 7.4,
+      "visible_frame_seconds": 7.433333333
+    },
+    {
+      "timestamp_seconds": 9.9,
+      "kind": "edit",
+      "description": "The base height declaration becomes a complete const BASE_HEIGHT = 9.6mm statement.",
+      "preceding_frame_seconds": 9.866666667,
+      "visible_frame_seconds": 9.9
+    },
+    {
+      "timestamp_seconds": 11.5,
+      "kind": "edit",
+      "description": "The clearance declaration becomes a complete const TOLERANCE = 0.2mm statement.",
+      "preceding_frame_seconds": 11.466666667,
+      "visible_frame_seconds": 11.5
+    },
+    {
+      "timestamp_seconds": 14.3,
+      "kind": "edit",
+      "description": "The completed width statement computes four times SPACING minus TOLERANCE.",
+      "preceding_frame_seconds": 14.266666667,
+      "visible_frame_seconds": 14.3
+    },
+    {
+      "timestamp_seconds": 16.8,
+      "kind": "edit",
+      "description": "The completed height statement computes two times SPACING minus TOLERANCE.",
+      "preceding_frame_seconds": 16.766666667,
+      "visible_frame_seconds": 16.8
+    },
+    {
+      "timestamp_seconds": 18.7,
+      "kind": "result",
+      "description": "The viewport renders the filled two-dimensional rectangle from Rect(width, height) for the first time.",
+      "preceding_frame_seconds": 18.666666667,
+      "visible_frame_seconds": 18.7
+    },
+    {
+      "timestamp_seconds": 21.6,
+      "kind": "edit",
+      "description": "The rectangle expression becomes the reusable binding rect = Rect(width, height).",
+      "preceding_frame_seconds": 21.566666667,
+      "visible_frame_seconds": 21.6
+    },
+    {
+      "timestamp_seconds": 31.266666667,
+      "kind": "result",
+      "description": "The named frame renders as a hollow rectangular outline after the thickness offset is subtracted.",
+      "preceding_frame_seconds": 31.233333333,
+      "visible_frame_seconds": 31.266666667
+    },
+    {
+      "timestamp_seconds": 41.766666667,
+      "kind": "result",
+      "description": "A completed difference of two concentric circles renders a single annulus inside the rectangular frame.",
+      "preceding_frame_seconds": 41.733333333,
+      "visible_frame_seconds": 41.766666667
+    },
+    {
+      "timestamp_seconds": 49.7,
+      "kind": "result",
+      "description": "Three annuli now appear in a straight line within the frame after translating the ring by the spacing offsets.",
+      "preceding_frame_seconds": 49.666666667,
+      "visible_frame_seconds": 49.7
+    },
+    {
+      "timestamp_seconds": 62.4,
+      "kind": "result",
+      "description": "The combined outline and rings first render as an extruded base with upright walls and three hollow interior supports.",
+      "preceding_frame_seconds": 62.366666667,
+      "visible_frame_seconds": 62.4
+    },
+    {
+      "timestamp_seconds": 65.2,
+      "kind": "result",
+      "description": "The extrusion updates to BASE_HEIGHT minus THICKNESS. The base is lower and retains the same rectangular walls and three hollow supports.",
+      "preceding_frame_seconds": 65.166666667,
+      "visible_frame_seconds": 65.2
+    },
+    {
+      "timestamp_seconds": 87.666666667,
+      "kind": "result",
+      "description": "The extruded rectangular cap and the base are aligned vertically into a closed two-part brick body.",
+      "preceding_frame_seconds": 87.633333333,
+      "visible_frame_seconds": 87.666666667
+    },
+    {
+      "timestamp_seconds": 90.0,
+      "kind": "result",
+      "description": "The cap is visibly separated from the base after the align operation gets a 10 mm spacing argument.",
+      "preceding_frame_seconds": 89.966666667,
+      "visible_frame_seconds": 90.0
+    },
+    {
+      "timestamp_seconds": 113.933333333,
+      "kind": "result",
+      "description": "The brick receives eight raised circular studs in two rows of four. The preceding trial shows only four visible stud positions.",
+      "preceding_frame_seconds": 113.9,
+      "visible_frame_seconds": 113.933333333
+    },
+    {
+      "timestamp_seconds": 116.333333333,
+      "kind": "result",
+      "description": "The revised spacing produces three visibly separate levels for the eight studs, cap and hollow base.",
+      "preceding_frame_seconds": 116.3,
+      "visible_frame_seconds": 116.333333333
+    },
+    {
+      "timestamp_seconds": 136.5,
+      "kind": "result",
+      "description": "Changing rows to three expands the assembled brick and gives it a four-by-three grid of twelve top studs.",
+      "preceding_frame_seconds": 136.466666667,
+      "visible_frame_seconds": 136.5
+    },
+    {
+      "timestamp_seconds": 156.4,
+      "kind": "edit",
+      "description": "The completed array operation can multiply its input and distribute it using the row, column and spacing arguments. The compile diagnostic clears.",
+      "preceding_frame_seconds": 156.366666667,
+      "visible_frame_seconds": 156.4
+    },
+    {
+      "timestamp_seconds": 161.966666667,
+      "kind": "result",
+      "description": "The ring array updates the hollow underside from three internal rings to six rings in two rows.",
+      "preceding_frame_seconds": 161.933333333,
+      "visible_frame_seconds": 161.966666667
+    },
+    {
+      "timestamp_seconds": 170.1,
+      "kind": "edit",
+      "description": "The knobs use the reusable array operation in place of the overlapping multiply and grid calls. The excess discs disappear.",
+      "preceding_frame_seconds": 170.066666667,
+      "visible_frame_seconds": 170.1
+    },
+    {
+      "timestamp_seconds": 180.0,
+      "kind": "edit",
+      "description": "The array helper now uses the global SPACING value, and the calls use the row and column counts without passing a spacing argument.",
+      "preceding_frame_seconds": 179.966666667,
+      "visible_frame_seconds": 180.0
+    },
+    {
+      "timestamp_seconds": 207.766666667,
+      "kind": "failure",
+      "description": "The complete Brick(4, 2, BASE_HEIGHT) call reports that the Brick workbench cannot find initialization for those arguments. The signature still expects lengths for both counts.",
+      "preceding_frame_seconds": 207.733333333,
+      "visible_frame_seconds": 207.766666667
+    },
+    {
+      "timestamp_seconds": 211.0,
+      "kind": "result",
+      "description": "With both count types corrected to Integer, the reusable Brick part successfully renders the eight-stud instance.",
+      "preceding_frame_seconds": 210.966666667,
+      "visible_frame_seconds": 211.0
+    },
+    {
+      "timestamp_seconds": 220.0,
+      "kind": "result",
+      "description": "Four row counts and four column counts produce a four-by-four layout of distinct base-height bricks.",
+      "preceding_frame_seconds": 219.966666667,
+      "visible_frame_seconds": 220.0
+    },
+    {
+      "timestamp_seconds": 224.333333333,
+      "kind": "result",
+      "description": "The height range is applied and the brick set visibly gains multiple base heights.",
+      "preceding_frame_seconds": 224.3,
+      "visible_frame_seconds": 224.333333333
+    },
+    {
+      "timestamp_seconds": 227.066666667,
+      "kind": "result",
+      "description": "The full eight-by-eight arrangement of width, depth and height variants now fits on a grid spaced at 25 cm in both directions.",
+      "preceding_frame_seconds": 227.033333333,
+      "visible_frame_seconds": 227.066666667
+    },
+    {
+      "timestamp_seconds": 230.0,
+      "kind": "result",
+      "description": "The finished grid expands to the final 27 cm by 27 cm dimensions and retains the full assortment of brick sizes and heights.",
+      "preceding_frame_seconds": 229.966666667,
+      "visible_frame_seconds": 230.0
+    },
+    {
+      "timestamp_seconds": 235.933333333,
+      "kind": "new_information",
+      "description": "The Share panel generates and displays the QR code for the current model.",
+      "preceding_frame_seconds": 235.9,
+      "visible_frame_seconds": 235.933333333
+    },
+    {
+      "timestamp_seconds": 236.166666667,
+      "kind": "result",
+      "description": "The Share panel replaces Copy link with Copied.",
+      "preceding_frame_seconds": 236.133333333,
+      "visible_frame_seconds": 236.166666667
+    },
+    {
+      "timestamp_seconds": 236.366666667,
+      "kind": "result",
+      "description": "Browser Downloads visibly contains the exported brick.stl and an additional openable copy named brick(1).stl.",
+      "preceding_frame_seconds": 236.333333333,
+      "visible_frame_seconds": 236.366666667
+    },
+    {
+      "timestamp_seconds": 237.7,
+      "kind": "result",
+      "description": "Browser Downloads visibly marks the new brick-qr.png item completed.",
+      "preceding_frame_seconds": 237.666666667,
+      "visible_frame_seconds": 237.7
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 127.533333333,
+      "description": "The width, height and stud expressions are converted to named row and column dimensions across several edits. Exact onsets of the individual substitutions were not verified."
+    },
+    {
+      "timestamp_seconds": 169.066666667,
+      "description": "A temporary duplicate stud array occurs while removing the earlier grid chain. It is cleared by the completed replacement."
+    },
+    {
+      "timestamp_seconds": 187.066666667,
+      "description": "The column count briefly becomes five for about two tenths of a second before returning to four. This transient geometry is excluded."
+    },
+    {
+      "timestamp_seconds": 216.033333333,
+      "description": "The range-valued call renders overlapped bricks prior to the completed distribute_grid result. The inspection does not establish a separately usable layout."
+    },
+    {
+      "timestamp_seconds": 238.633333333,
+      "description": "The editor is visible again after sharing. No distinct save confirmation or new saved-source item was observed."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "case_id": "distrotube-calc-charts",
+  "input_sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+  "review_window_seconds": [
+    0,
+    110
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Inspected a full-window raster every 2 seconds and the final frame. Used frame-by-frame pixel changes in the worksheet and chart regions to locate candidates, then inspected adjacent source frames around all included onsets. A crossfade is already in progress when the extra data first becomes readable. Moving the wizard and revisiting the same vertical-column preview were excluded.",
+  "coverage_intervals": [
+    [
+      0,
+      110
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 4.517,
+      "kind": "edit",
+      "description": "Eight additional entries become readable in rows 6–13 of the Distro / 12 months table, from EdeavourOS 2021 through Linux Lite 663. The preceding source frame shows only the first faint trace of the transition over the empty rows.",
+      "preceding_frame_seconds": 4.5,
+      "visible_frame_seconds": 4.517
+    },
+    {
+      "timestamp_seconds": 27.95,
+      "kind": "result",
+      "description": "Calc renders the initial blue vertical-column chart from the selected distro rows. The preceding frame contains only spreadsheet gridlines in the plot area.",
+      "preceding_frame_seconds": 27.933,
+      "visible_frame_seconds": 27.95
+    },
+    {
+      "timestamp_seconds": 44.333,
+      "kind": "result",
+      "description": "The chart redraws as horizontal blue bars beside the distro labels. The preceding plot uses vertical columns.",
+      "preceding_frame_seconds": 44.317,
+      "visible_frame_seconds": 44.333
+    },
+    {
+      "timestamp_seconds": 53.767,
+      "kind": "result",
+      "description": "The wizard renders a multicolored pie chart. The preceding frame still shows the returned vertical-column chart.",
+      "preceding_frame_seconds": 53.75,
+      "visible_frame_seconds": 53.767
+    },
+    {
+      "timestamp_seconds": 68.5,
+      "kind": "result",
+      "description": "A filled blue area chart renders the declining series. The preceding frame shows the colored pie.",
+      "preceding_frame_seconds": 68.483,
+      "visible_frame_seconds": 68.5
+    },
+    {
+      "timestamp_seconds": 70.7,
+      "kind": "result",
+      "description": "The line chart's points-only style shows blue square markers on the categorical axes. The preceding frame shows the solid area.",
+      "preceding_frame_seconds": 70.683,
+      "visible_frame_seconds": 70.7
+    },
+    {
+      "timestamp_seconds": 74.667,
+      "kind": "result",
+      "description": "The 3D line style renders a broad blue descending ribbon with perspective gridlines. The preceding frame shows only square markers on a flat grid.",
+      "preceding_frame_seconds": 74.65,
+      "visible_frame_seconds": 74.667
+    },
+    {
+      "timestamp_seconds": 78.867,
+      "kind": "result",
+      "description": "The Bubble preview shows a diagonal series of blue circles of varying size on numeric axes. The preceding frame shows the 3D ribbon.",
+      "preceding_frame_seconds": 78.85,
+      "visible_frame_seconds": 78.867
+    },
+    {
+      "timestamp_seconds": 82.417,
+      "kind": "result",
+      "description": "The Net chart renders square data markers on radial spokes labeled by distro. The preceding frame shows the bubble plot.",
+      "preceding_frame_seconds": 82.4,
+      "visible_frame_seconds": 82.417
+    },
+    {
+      "timestamp_seconds": 86.75,
+      "kind": "result",
+      "description": "The Net chart connects the square markers with a blue line. The preceding radial chart shows the individual markers without connections.",
+      "preceding_frame_seconds": 86.733,
+      "visible_frame_seconds": 86.75
+    },
+    {
+      "timestamp_seconds": 88.983,
+      "kind": "result",
+      "description": "The Net chart becomes an outline with no marker squares. The preceding plot shows markers joined by the line.",
+      "preceding_frame_seconds": 88.967,
+      "visible_frame_seconds": 88.983
+    },
+    {
+      "timestamp_seconds": 90.617,
+      "kind": "result",
+      "description": "The Net chart displays a blue filled polygon. The preceding frame has the outline only.",
+      "preceding_frame_seconds": 90.6,
+      "visible_frame_seconds": 90.617
+    },
+    {
+      "timestamp_seconds": 100.85,
+      "kind": "edit",
+      "description": "The finished vertical-column chart remains in the worksheet with its complete legend when the chart wizard closes. The preceding frame still has visible remnants of the fading wizard.",
+      "preceding_frame_seconds": 100.833,
+      "visible_frame_seconds": 100.85
+    }
+  ],
+  "uncertain_events": []
+}

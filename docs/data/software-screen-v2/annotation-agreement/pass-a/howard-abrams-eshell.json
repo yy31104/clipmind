@@ -1,0 +1,95 @@
+{
+  "case_id": "howard-abrams-eshell",
+  "input_sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+  "review_window_seconds": [
+    0,
+    127
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Inspected raster samples every 2.5 seconds through the full window and a frame adjacent to its end. Checked framewise pixel changes in slide and terminal regions, then visually inspected adjacent source frames around each included onset. Two simultaneous visible changes at 42.117 seconds share a boundary.",
+  "coverage_intervals": [
+    [
+      0,
+      127
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 12.35,
+      "kind": "result",
+      "description": "Eshell evaluates `(+ 1 2 3)` to `6` and displays a fresh prompt. The preceding frame has the expression at the active prompt only.",
+      "preceding_frame_seconds": 12.333,
+      "visible_frame_seconds": 12.35
+    },
+    {
+      "timestamp_seconds": 17.183,
+      "kind": "result",
+      "description": "Eshell evaluates the shell-style `+ 1 2 3` to `6` at a new prompt. The preceding frame shows this second calculation awaiting submission.",
+      "preceding_frame_seconds": 17.167,
+      "visible_frame_seconds": 17.183
+    },
+    {
+      "timestamp_seconds": 20.783,
+      "kind": "new_information",
+      "description": "The “It’s a Shell” slide displays `ls -d /tmp` and `(ls \"-d\" \"/tmp\")` together. The preceding frame has the “It’s a REPL” slide.",
+      "preceding_frame_seconds": 20.767,
+      "visible_frame_seconds": 20.783
+    },
+    {
+      "timestamp_seconds": 42.117,
+      "kind": "new_information",
+      "description": "The “Mix These Modes” slide introduces the Bash `$(cat files.txt)` and Eshell `{ cat files.txt }` command forms. The same frame displays the confirmation that `transcript.org` was written and a reset shell prompt. The preceding frame has the earlier slide and two calculation results.",
+      "preceding_frame_seconds": 42.1,
+      "visible_frame_seconds": 42.117
+    },
+    {
+      "timestamp_seconds": 76.4,
+      "kind": "result",
+      "description": "The terminal prints `banana.org` after `setq afile banana.org` and shows a new prompt. The preceding frame contains no result for that command.",
+      "preceding_frame_seconds": 76.383,
+      "visible_frame_seconds": 76.4
+    },
+    {
+      "timestamp_seconds": 88.817,
+      "kind": "result",
+      "description": "`setq all-org *.org` prints a list of `apple.org`, `banana.org`, and `cantaloupe.org`. The preceding frame has the glob command at the active prompt without its result.",
+      "preceding_frame_seconds": 88.8,
+      "visible_frame_seconds": 88.817
+    },
+    {
+      "timestamp_seconds": 95.75,
+      "kind": "edit",
+      "description": "The terminal history gains the submitted `setq others apple.org cantaloupe.org` command and returns to a prompt with no printed result. The preceding frame has the command at its input caret.",
+      "preceding_frame_seconds": 95.733,
+      "visible_frame_seconds": 95.75
+    },
+    {
+      "timestamp_seconds": 103.65,
+      "kind": "result",
+      "description": "`echo $others` prints the single value `apple.org` and returns to the prompt. The preceding frame has only the pending echo command.",
+      "preceding_frame_seconds": 103.633,
+      "visible_frame_seconds": 103.65
+    },
+    {
+      "timestamp_seconds": 106.95,
+      "kind": "result",
+      "description": "`setq some { listify apple.org cantaloupe.org }` produces the two-item list `(\"apple.org\" \"cantaloupe.org\")`. The preceding frame has the earlier echo result and a fresh prompt.",
+      "preceding_frame_seconds": 106.933,
+      "visible_frame_seconds": 106.95
+    },
+    {
+      "timestamp_seconds": 110.233,
+      "kind": "result",
+      "description": "`cons afile others` prints the dotted pair `(\"afile\" . \"others\")`. The preceding frame shows the command at the input caret.",
+      "preceding_frame_seconds": 110.217,
+      "visible_frame_seconds": 110.233
+    },
+    {
+      "timestamp_seconds": 119.417,
+      "kind": "result",
+      "description": "The `rg` invocation prints a red-highlighted match at line 15 of `banana.org` and “Red Delicious” at line 21 of `apple.org`. The preceding frame shows the submitted command with no matches yet.",
+      "preceding_frame_seconds": 119.4,
+      "visible_frame_seconds": 119.417
+    }
+  ],
+  "uncertain_events": []
+}

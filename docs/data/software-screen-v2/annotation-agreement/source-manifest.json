@@ -1,0 +1,101 @@
+{
+  "split": "development",
+  "cases": [
+    {
+      "case_id": "software-gimp",
+      "source": "sources/software-gimp.mp4",
+      "input_sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+      "duration_seconds": 197.199,
+      "review_window_seconds": [
+        1.499,
+        192.499
+      ],
+      "video_first_pts": 1,
+      "native_time_base": "1/1000"
+    },
+    {
+      "case_id": "software-live-kotlin",
+      "source": "sources/software-live-kotlin.mp4",
+      "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+      "duration_seconds": 1366.122,
+      "review_window_seconds": [
+        237.68,
+        1228.76
+      ],
+      "video_first_pts": 256,
+      "native_time_base": "1/12800"
+    },
+    {
+      "case_id": "mucad-parametric-bricks",
+      "source": "sources/mucad-parametric-bricks.mp4",
+      "input_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+      "duration_seconds": 240.421016,
+      "review_window_seconds": [
+        0.0,
+        240.36673177116668
+      ],
+      "video_first_pts": 1014,
+      "native_time_base": "1/15360"
+    },
+    {
+      "case_id": "ocdp-inkscape",
+      "source": "sources/ocdp-inkscape.mp4",
+      "input_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+      "duration_seconds": 321.302,
+      "review_window_seconds": [
+        6.0,
+        321.20099999999996
+      ],
+      "video_first_pts": 7,
+      "native_time_base": "1/1000"
+    },
+    {
+      "case_id": "r03-a03",
+      "source": "sources/r03-a03.mp4",
+      "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+      "duration_seconds": 1242.133333,
+      "review_window_seconds": [
+        0,
+        1242.133333
+      ],
+      "video_first_pts": 0,
+      "native_time_base": "1/15"
+    },
+    {
+      "case_id": "derbeth-sunpinyin",
+      "source": "sources/derbeth-sunpinyin.mp4",
+      "input_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+      "duration_seconds": 83.384,
+      "review_window_seconds": [
+        0,
+        83.384
+      ],
+      "video_first_pts": 0,
+      "native_time_base": "1/1000"
+    },
+    {
+      "case_id": "distrotube-calc-charts",
+      "source": "sources/distrotube-calc-charts.mp4",
+      "input_sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+      "duration_seconds": 110.0,
+      "review_window_seconds": [
+        0,
+        110.0
+      ],
+      "video_first_pts": 0,
+      "native_time_base": "1/1000"
+    },
+    {
+      "case_id": "howard-abrams-eshell",
+      "source": "sources/howard-abrams-eshell.mp4",
+      "input_sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+      "duration_seconds": 127.011,
+      "review_window_seconds": [
+        0,
+        127.0
+      ],
+      "video_first_pts": 0,
+      "native_time_base": "1/1000"
+    }
+  ]
+}

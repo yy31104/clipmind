@@ -1,0 +1,361 @@
+{
+  "case_id": "software-live-kotlin",
+  "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+  "review_window_seconds": [
+    237.68,
+    1228.76
+  ],
+  "coverage_method": "Clarified source-only protocol applied across the full 237.68–1228.76 s window. Reviewed fresh 12-second scene overview stills and used source-derived full-window editor, console and viewport change cues to navigate. Inspected native source-frame pairs around proposed boundaries and retained the timed contact sheets. Visual review was sampled and targeted. The Kotlin editor at the opening of the window is baseline. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      237.68,
+      1228.76
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 262.2,
+      "kind": "result",
+      "description": "The running OPENRNDR preview changes from black to solid pink. The adjacent editor shows drawer.clear(ColorRGBa.PINK).",
+      "preceding_frame_seconds": 262.18,
+      "visible_frame_seconds": 262.2
+    },
+    {
+      "timestamp_seconds": 275.62,
+      "kind": "result",
+      "description": "A white filled circle first appears on the pink preview, visible above and below the IDE hint overlay.",
+      "preceding_frame_seconds": 275.6,
+      "visible_frame_seconds": 275.62
+    },
+    {
+      "timestamp_seconds": 286.42,
+      "kind": "result",
+      "description": "A clearly thicker black outline appears around the white circle after strokeWeight is set to 10.0.",
+      "preceding_frame_seconds": 286.4,
+      "visible_frame_seconds": 286.42
+    },
+    {
+      "timestamp_seconds": 298.02,
+      "kind": "result",
+      "description": "The circle's black outline becomes pale against the pink background. The editor shows WHITE.opacify(0.5).",
+      "preceding_frame_seconds": 298.0,
+      "visible_frame_seconds": 298.02
+    },
+    {
+      "timestamp_seconds": 326.06,
+      "kind": "edit",
+      "description": "The radius completion menu closes with radius = r in the circle call and the complete definition r = 250.0 + sin(seconds) * 50.0 visible above it.",
+      "preceding_frame_seconds": 326.04,
+      "visible_frame_seconds": 326.06
+    },
+    {
+      "timestamp_seconds": 353.7,
+      "kind": "edit",
+      "description": "The new P00_LGM editor changes from a short template abbreviation to the populated OPENRNDR import, main function, and nested configure, program and extend blocks.",
+      "preceding_frame_seconds": 353.68,
+      "visible_frame_seconds": 353.7
+    },
+    {
+      "timestamp_seconds": 375.7,
+      "kind": "edit",
+      "description": "The suggestion popup closes and the completed window.dropTexts.listen block is visible with println(it) in its body.",
+      "preceding_frame_seconds": 375.68,
+      "visible_frame_seconds": 375.7
+    },
+    {
+      "timestamp_seconds": 383.86,
+      "kind": "result",
+      "description": "The console first prints a file-drop event beneath the graphics startup lines. The new line contains coordinates and the beginning of a file path.",
+      "preceding_frame_seconds": 383.84,
+      "visible_frame_seconds": 383.86
+    },
+    {
+      "timestamp_seconds": 451.38,
+      "kind": "new_information",
+      "description": "The selected project PNG first loads into the IDE image pane and shows a dense white-line drawing on black.",
+      "preceding_frame_seconds": 451.36,
+      "visible_frame_seconds": 451.38
+    },
+    {
+      "timestamp_seconds": 452.04,
+      "kind": "new_information",
+      "description": "A different selected PNG finishes loading and reveals a different crop and arrangement of the white contour lines.",
+      "preceding_frame_seconds": 452.02,
+      "visible_frame_seconds": 452.04
+    },
+    {
+      "timestamp_seconds": 457.2,
+      "kind": "edit",
+      "description": "The image-loading assignment now contains the complete data/images/0.png path. The path was empty in the earlier frame.",
+      "preceding_frame_seconds": 457.18,
+      "visible_frame_seconds": 457.2
+    },
+    {
+      "timestamp_seconds": 462.7,
+      "kind": "edit",
+      "description": "The suggestion list disappears and the drawing block now shows the complete drawer.image(img) call using the loaded image.",
+      "preceding_frame_seconds": 462.68,
+      "visible_frame_seconds": 462.7
+    },
+    {
+      "timestamp_seconds": 468.26,
+      "kind": "failure",
+      "description": "The submitted P00_LGMKt.main run reports its named task FAILED and exposes java.lang.IllegalStateException. A later console view reveals that no graphical context had been set up.",
+      "preceding_frame_seconds": 468.24,
+      "visible_frame_seconds": 468.26
+    },
+    {
+      "timestamp_seconds": 541.3,
+      "kind": "edit",
+      "description": "The replacement P01 image buffer declaration now shows both braces of drawImage(64, 64) {}.",
+      "preceding_frame_seconds": 541.28,
+      "visible_frame_seconds": 541.3
+    },
+    {
+      "timestamp_seconds": 570.82,
+      "kind": "edit",
+      "description": "The drop handler's load call now reads img = loadImage(f.absolutePath) inside if (f.exists()). The prior frame still had the partially entered property.",
+      "preceding_frame_seconds": 570.8,
+      "visible_frame_seconds": 570.82
+    },
+    {
+      "timestamp_seconds": 574.46,
+      "kind": "edit",
+      "description": "The completed img.destroy() replaces img.des in the existing-file branch, directly before the PNG buffer is replaced by loadImage.",
+      "preceding_frame_seconds": 574.44,
+      "visible_frame_seconds": 574.46
+    },
+    {
+      "timestamp_seconds": 621.74,
+      "kind": "new_information",
+      "description": "The 3D application displays the gold wire-like mesh on a purple background. The preceding frame still showed the IDE over the viewport.",
+      "preceding_frame_seconds": 621.72,
+      "visible_frame_seconds": 621.74
+    },
+    {
+      "timestamp_seconds": 642.98,
+      "kind": "result",
+      "description": "The P01 window first displays a spotted green leaf image where its preview previously showed black.",
+      "preceding_frame_seconds": 642.96,
+      "visible_frame_seconds": 642.98
+    },
+    {
+      "timestamp_seconds": 667.12,
+      "kind": "edit",
+      "description": "The extension call now contains the complete Camera2D() instance inside extend.",
+      "preceding_frame_seconds": 667.1,
+      "visible_frame_seconds": 667.12
+    },
+    {
+      "timestamp_seconds": 689.38,
+      "kind": "edit",
+      "description": "The screenshot extension changes from the bare class name to a complete Screenshots() instance passed to extend.",
+      "preceding_frame_seconds": 689.36,
+      "visible_frame_seconds": 689.38
+    },
+    {
+      "timestamp_seconds": 698.3,
+      "kind": "result",
+      "description": "The P01 log first displays a screenshot saved to message with a path under screenshots/.",
+      "preceding_frame_seconds": 698.28,
+      "visible_frame_seconds": 698.3
+    },
+    {
+      "timestamp_seconds": 754.14,
+      "kind": "new_information",
+      "description": "The IDE pane begins showing the selected SVG as XML, with its SVG header and a series of path elements. The prior pane was empty.",
+      "preceding_frame_seconds": 754.12,
+      "visible_frame_seconds": 754.14
+    },
+    {
+      "timestamp_seconds": 797.38,
+      "kind": "edit",
+      "description": "The font declaration gains a complete path under data/fonts/ for the Slackey TTF. The preceding loadFont call had an empty path.",
+      "preceding_frame_seconds": 797.36,
+      "visible_frame_seconds": 797.38
+    },
+    {
+      "timestamp_seconds": 834.68,
+      "kind": "result",
+      "description": "Large white LGM2026 lettering appears near the bottom of the previously unlettered preview.",
+      "preceding_frame_seconds": 834.66,
+      "visible_frame_seconds": 834.68
+    },
+    {
+      "timestamp_seconds": 836.1,
+      "kind": "result",
+      "description": "An orange ring-pattern image appears behind the lower white LGM2026 lettering, replacing the black background.",
+      "preceding_frame_seconds": 836.08,
+      "visible_frame_seconds": 836.1
+    },
+    {
+      "timestamp_seconds": 901.76,
+      "kind": "result",
+      "description": "The rerun displays white LGM2026 lettering centered on black after the writer alignment and AFTER_DRAW code became readable.",
+      "preceding_frame_seconds": 901.74,
+      "visible_frame_seconds": 901.76
+    },
+    {
+      "timestamp_seconds": 903.76,
+      "kind": "result",
+      "description": "The spotted green leaf image fills the background under the centered white title, which remains in the same position.",
+      "preceding_frame_seconds": 903.74,
+      "visible_frame_seconds": 903.76
+    },
+    {
+      "timestamp_seconds": 944.22,
+      "kind": "result",
+      "description": "An orange, visibly warped image appears behind the centered title in the post-processing run. The large white lettering stays sharp.",
+      "preceding_frame_seconds": 944.2,
+      "visible_frame_seconds": 944.22
+    },
+    {
+      "timestamp_seconds": 981.1,
+      "kind": "failure",
+      "description": "The submitted P01 compile first shows a red diagnostic at P01.kt:21:9 stating that it cannot infer type parameter T and to specify it explicitly.",
+      "preceding_frame_seconds": 981.08,
+      "visible_frame_seconds": 981.1
+    },
+    {
+      "timestamp_seconds": 989.26,
+      "kind": "result",
+      "description": "The corrected P01 run opens a gray sidebar labeled Perturb beside the centered title. The preceding frame still shows the code and build steps.",
+      "preceding_frame_seconds": 989.24,
+      "visible_frame_seconds": 989.26
+    },
+    {
+      "timestamp_seconds": 1074.18,
+      "kind": "result",
+      "description": "The rerun first shows Perturb, Color correction and CMYK halftone sections together beside a stippled dark preview and the white title.",
+      "preceding_frame_seconds": 1074.16,
+      "visible_frame_seconds": 1074.18
+    },
+    {
+      "timestamp_seconds": 1079.84,
+      "kind": "result",
+      "description": "The filtered image becomes visible as a pink and green field behind the stationary white title, replacing the mostly uniform stippled background.",
+      "preceding_frame_seconds": 1079.82,
+      "visible_frame_seconds": 1079.84
+    },
+    {
+      "timestamp_seconds": 1084.24,
+      "kind": "result",
+      "description": "The color field settles into an alternate high-contrast CMYK result, with clearly separated magenta, yellow and cyan marks on black. The earlier frame showed a finer and more continuous-looking field.",
+      "preceding_frame_seconds": 1083.36,
+      "visible_frame_seconds": 1084.24
+    },
+    {
+      "timestamp_seconds": 1107.72,
+      "kind": "result",
+      "description": "After the halftone composition, the P01 console shows a fresh screenshot saved to entry in screenshots/.",
+      "preceding_frame_seconds": 1107.7,
+      "visible_frame_seconds": 1107.72
+    },
+    {
+      "timestamp_seconds": 1108.0,
+      "kind": "result",
+      "description": "BUILD SUCCESSFUL in 35s first becomes readable in the P01 console below the screenshot message.",
+      "preceding_frame_seconds": 1107.98,
+      "visible_frame_seconds": 1108.0
+    },
+    {
+      "timestamp_seconds": 1113.34,
+      "kind": "new_information",
+      "description": "The P20_fonts_to_images Kotlin source becomes visible with font and render-target imports and the render-target setup.",
+      "preceding_frame_seconds": 1113.32,
+      "visible_frame_seconds": 1113.34
+    },
+    {
+      "timestamp_seconds": 1119.66,
+      "kind": "new_information",
+      "description": "The P22_svg_to_mesh source opens to its SVG processing body, including loading SVGs, finding shapes and preparing their contours.",
+      "preceding_frame_seconds": 1119.64,
+      "visible_frame_seconds": 1119.66
+    },
+    {
+      "timestamp_seconds": 1131.48,
+      "kind": "result",
+      "description": "The P20 fonts-to-images run first displays a narrow white LGM2026 wordmark on black.",
+      "preceding_frame_seconds": 1131.46,
+      "visible_frame_seconds": 1131.48
+    },
+    {
+      "timestamp_seconds": 1134.58,
+      "kind": "result",
+      "description": "The P20 console first reveals BUILD SUCCESSFUL in 4s after running the fonts-to-images source.",
+      "preceding_frame_seconds": 1134.56,
+      "visible_frame_seconds": 1134.58
+    },
+    {
+      "timestamp_seconds": 1141.04,
+      "kind": "result",
+      "description": "A selected PNG in the image folder first displays the geometric block version of the white LGM2026 wordmark.",
+      "preceding_frame_seconds": 1141.02,
+      "visible_frame_seconds": 1141.04
+    },
+    {
+      "timestamp_seconds": 1142.24,
+      "kind": "result",
+      "description": "The next selected PNG first shows a condensed LGM2026 image in its file preview. This makes the narrow rendition available as an image file as well as the earlier live preview.",
+      "preceding_frame_seconds": 1142.22,
+      "visible_frame_seconds": 1142.24
+    },
+    {
+      "timestamp_seconds": 1142.98,
+      "kind": "result",
+      "description": "Another PNG finishes loading and shows a rounded, right-slanted LGM2026 image.",
+      "preceding_frame_seconds": 1142.96,
+      "visible_frame_seconds": 1142.98
+    },
+    {
+      "timestamp_seconds": 1164.62,
+      "kind": "result",
+      "description": "The P21 images-to-SVG run renders a pink canvas with three diagonal lines of outline lettering.",
+      "preceding_frame_seconds": 1164.6,
+      "visible_frame_seconds": 1164.62
+    },
+    {
+      "timestamp_seconds": 1169.14,
+      "kind": "result",
+      "description": "The P21 console first clearly displays BUILD SUCCESSFUL in 6s after the outlined pink preview.",
+      "preceding_frame_seconds": 1169.12,
+      "visible_frame_seconds": 1169.14
+    },
+    {
+      "timestamp_seconds": 1183.74,
+      "kind": "failure",
+      "description": "The SVG-to-mesh attempt's console explicitly names P22_svg_to_meshKt.main as the failed task and shows the Java process returning a nonzero result. The red build-failed status appeared earlier in the same attempt.",
+      "preceding_frame_seconds": 1183.72,
+      "visible_frame_seconds": 1183.74
+    },
+    {
+      "timestamp_seconds": 1207.82,
+      "kind": "result",
+      "description": "The P25 mesh-to-images run first displays a white branching contour rendering on a black stage.",
+      "preceding_frame_seconds": 1207.8,
+      "visible_frame_seconds": 1207.82
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 606.76,
+      "description": "The P00 exception message becomes fully readable on a second viewing of the same failure. Kept its original named exception and failed task as one boundary."
+    },
+    {
+      "timestamp_seconds": 646.22,
+      "description": "A later P01 console view shows a warning about probing image null. Its first appearance and whether it belongs to a separate completed drop attempt are unclear."
+    },
+    {
+      "timestamp_seconds": 996.6,
+      "description": "The expanded Perturb controls accompany changes to the orange distortion. This frame is within parameter manipulation, and a separate settled alternate from this pass of the controls is unclear."
+    },
+    {
+      "timestamp_seconds": 1053.56,
+      "description": "The three filter definitions and chained expression precede the same combined rendered effect. The chain is grouped with its visible run outcome."
+    },
+    {
+      "timestamp_seconds": 1107.72,
+      "description": "The P01 log also says it is saving parameters. The independently confirmed new artifact in this frame is the screenshot, while the parameter-file completion is unclear."
+    }
+  ]
+}

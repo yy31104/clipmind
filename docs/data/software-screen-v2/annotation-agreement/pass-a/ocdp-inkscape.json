@@ -1,0 +1,170 @@
+{
+  "case_id": "ocdp-inkscape",
+  "input_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+  "review_window_seconds": [
+    6,
+    321.20099999999996
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Inspected the full window in 4-second samples, the near-final confirmation state, region-focused source frame differences, and consecutive candidate frames for edits and upload status changes. Commit colors use the last intended, persistent fill in each typing sequence. Instructional subtitle overlays were used only as context.",
+  "coverage_intervals": [
+    [
+      6,
+      321.20099999999996
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 19.3,
+      "kind": "new_information",
+      "description": "The browser opens a standalone view of the original blue, purple, and pink SVG, exposing the direct SVG resource. The preceding frame shows its embedded preview and file-information page.",
+      "preceding_frame_seconds": 19.267,
+      "visible_frame_seconds": 19.3
+    },
+    {
+      "timestamp_seconds": 50.667,
+      "kind": "result",
+      "description": "Inkscape displays the complete uncropped jersey SVG in the named document, with the `pattern` and `baselayer` entries present. The preceding source frame only displays an early strip of the SVG during redraw.",
+      "preceding_frame_seconds": 50.633,
+      "visible_frame_seconds": 50.667
+    },
+    {
+      "timestamp_seconds": 57.967,
+      "kind": "new_information",
+      "description": "Fill and Stroke shows the existing purple sleeve fill in an editable color wheel and channel controls. The preceding frame has the open layer hierarchy but no fill controls for a selected object.",
+      "preceding_frame_seconds": 57.933,
+      "visible_frame_seconds": 57.967
+    },
+    {
+      "timestamp_seconds": 74.333,
+      "kind": "edit",
+      "description": "The sleeve at image left settles into the committed red fill. The preceding frame shows the temporary cyan preview while its color is being entered.",
+      "preceding_frame_seconds": 74.3,
+      "visible_frame_seconds": 74.333
+    },
+    {
+      "timestamp_seconds": 89.667,
+      "kind": "edit",
+      "description": "The other sleeve becomes the same red, completing a matching pair. The preceding frame shows that sleeve's temporary cyan preview.",
+      "preceding_frame_seconds": 89.633,
+      "visible_frame_seconds": 89.667
+    },
+    {
+      "timestamp_seconds": 110.433,
+      "kind": "edit",
+      "description": "Both cuffs change together to red to match the sleeves. The preceding frame shows the cuffs in the temporary light-colored entry state.",
+      "preceding_frame_seconds": 110.4,
+      "visible_frame_seconds": 110.433
+    },
+    {
+      "timestamp_seconds": 117.033,
+      "kind": "new_information",
+      "description": "Expanding `pattern` reveals `outline`, `button`, and `vast` in Layers and Objects, including the existing lock icons on the outline and button. The preceding frame has the group collapsed.",
+      "preceding_frame_seconds": 117,
+      "visible_frame_seconds": 117.033
+    },
+    {
+      "timestamp_seconds": 131.667,
+      "kind": "new_information",
+      "description": "Expanding `dot 3` reveals six separate path entries for the six circles. The previous panel shows just the collapsed `dot 3` group.",
+      "preceding_frame_seconds": 131.633,
+      "visible_frame_seconds": 131.667
+    },
+    {
+      "timestamp_seconds": 141.7,
+      "kind": "edit",
+      "description": "All six selected circles change together to the committed red fill. The preceding source frame shows the cyan interim fill over the blue torso.",
+      "preceding_frame_seconds": 141.667,
+      "visible_frame_seconds": 141.7
+    },
+    {
+      "timestamp_seconds": 170.6,
+      "kind": "edit",
+      "description": "The torso, collar, and hem turn white together, leaving the red sleeves, cuffs, and six circles visible. The preceding frame keeps those base parts cyan-blue.",
+      "preceding_frame_seconds": 170.567,
+      "visible_frame_seconds": 170.6
+    },
+    {
+      "timestamp_seconds": 207.8,
+      "kind": "result",
+      "description": "The Inkscape title changes to the saved `Owner_Kato_Kouzaburou.svg` and loses the unsaved indicator as the save dialog dismisses. The preceding title still shows the modified original name.",
+      "preceding_frame_seconds": 207.767,
+      "visible_frame_seconds": 207.8
+    },
+    {
+      "timestamp_seconds": 227.867,
+      "kind": "result",
+      "description": "The Wikimedia Commons wizard changes the renamed SVG from uploading to uploaded and makes Continue available. The preceding frame shows an in-progress status.",
+      "preceding_frame_seconds": 227.833,
+      "visible_frame_seconds": 227.867
+    },
+    {
+      "timestamp_seconds": 236.267,
+      "kind": "new_information",
+      "description": "The wizard opens the licensing step for the uploaded jersey, with its thumbnail and ownership questions. The preceding frame shows the finished transfer card with Continue.",
+      "preceding_frame_seconds": 236.233,
+      "visible_frame_seconds": 236.267
+    },
+    {
+      "timestamp_seconds": 236.367,
+      "kind": "edit",
+      "description": "The first ownership radio option becomes selected. The preceding frame shows the first control with an unfilled center.",
+      "preceding_frame_seconds": 236.333,
+      "visible_frame_seconds": 236.367
+    },
+    {
+      "timestamp_seconds": 241.2,
+      "kind": "edit",
+      "description": "The first originality option becomes visibly selected, with Creative Commons CC0 Waiver still selected below. The preceding frame shows the originality control before the selection indicator fills.",
+      "preceding_frame_seconds": 241.167,
+      "visible_frame_seconds": 241.2
+    },
+    {
+      "timestamp_seconds": 245.2,
+      "kind": "new_information",
+      "description": "The description step opens with the filled title `Owner Kato Kouzaburou` and new Japanese caption and creation-date fields. The preceding frame still shows the licensing choices.",
+      "preceding_frame_seconds": 245.167,
+      "visible_frame_seconds": 245.2
+    },
+    {
+      "timestamp_seconds": 273.8,
+      "kind": "edit",
+      "description": "The Japanese caption is committed to the file-description form when the IME popup closes. The preceding frame shows the conversion candidates beneath the caption.",
+      "preceding_frame_seconds": 273.767,
+      "visible_frame_seconds": 273.8
+    },
+    {
+      "timestamp_seconds": 286.9,
+      "kind": "edit",
+      "description": "`Horse racing colours of Japanese persons` appears as an accepted category token. The preceding frame shows it only as a suggestion beneath the typed search.",
+      "preceding_frame_seconds": 286.867,
+      "visible_frame_seconds": 286.9
+    },
+    {
+      "timestamp_seconds": 304,
+      "kind": "failure",
+      "description": "Publishing is blocked by the visible validation message “Date of creation is required.” The preceding frame shows the Publish button pressed with an empty date field.",
+      "preceding_frame_seconds": 303.967,
+      "visible_frame_seconds": 304
+    },
+    {
+      "timestamp_seconds": 310.233,
+      "kind": "edit",
+      "description": "The creation date `2024-12-10` is accepted and the red missing-date warning clears. The preceding frame shows the date text with the warning still visible.",
+      "preceding_frame_seconds": 310.2,
+      "visible_frame_seconds": 310.233
+    },
+    {
+      "timestamp_seconds": 315.533,
+      "kind": "result",
+      "description": "The uploaded `Owner_Kato_Kouzaburou.svg` receives a green publication check and completion text. The preceding frame still shows the in-progress structured-data spinner. The confirmation page follows with reusable wiki markup and the file URL.",
+      "preceding_frame_seconds": 315.5,
+      "visible_frame_seconds": 315.533
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 25.167,
+      "description": "The browser's save dialog closes. This view supplies no independent download-completion status, and opening the source SVG successfully in Inkscape is included at 50.667 seconds."
+    }
+  ]
+}

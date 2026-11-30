@@ -1,0 +1,134 @@
+{
+  "case_id": "ocdp-inkscape",
+  "input_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+  "pass_a_sha256": "237e8b3533dcd9207eacb561aecde8203f747567dea222eb04ab56aeb58e1d7a",
+  "pass_b_sha256": "1da8c04c9626d45f406fa6e7ea3832056ec21e3481cc26889f1e619d47db8eff",
+  "decisions": [
+    {
+      "a": 19.3,
+      "b": null,
+      "keep": "a",
+      "reason": "The address bar begins navigating in the preceding frame while the Commons article is still visible. The SVG then loads as a standalone resource available for saving and editing."
+    },
+    {
+      "a": 50.667,
+      "b": 50.667,
+      "keep": "b",
+      "reason": "The complete editable blue jersey with purple sleeves and six pink circles appears in Inkscape, after the preceding partial collar redraw."
+    },
+    {
+      "a": 57.967,
+      "b": 57.967,
+      "keep": "a",
+      "reason": "The selected sleeve makes its current purple fill and edit controls visible. The preceding Fill and Stroke pane was empty."
+    },
+    {
+      "a": 74.333,
+      "b": 74.333,
+      "keep": "a",
+      "reason": "The canvas-left sleeve reaches the persistent red fill after the transient cyan entry state."
+    },
+    {
+      "a": 89.667,
+      "b": 89.667,
+      "keep": "a",
+      "reason": "The canvas-right sleeve reaches the persistent red fill while both cuffs are still purple."
+    },
+    {
+      "a": 110.433,
+      "b": 110.433,
+      "keep": "a",
+      "reason": "Both previously light cuffs turn red together, matching the two sleeves."
+    },
+    {
+      "a": 117.033,
+      "b": null,
+      "keep": "a",
+      "reason": "Expanding the pattern group exposes the outline, button, vast, and existing lock states. Those underlying object properties were hidden in the preceding collapsed view."
+    },
+    {
+      "a": 131.667,
+      "b": null,
+      "keep": "a",
+      "reason": "The dot 3 group opens to six individually addressable paths. The previous Layers and Objects panel shows the collapsed group only."
+    },
+    {
+      "a": 141.7,
+      "b": 141.7,
+      "keep": "a",
+      "reason": "The six chest circles become visibly red after the previous intermediate fill blends into the cyan body."
+    },
+    {
+      "a": 170.6,
+      "b": 170.6,
+      "keep": "a",
+      "reason": "The selected torso, collar and hem become white in one edit while the red elements remain."
+    },
+    {
+      "a": 207.8,
+      "b": 207.8,
+      "keep": "a",
+      "reason": "The saved filename becomes visible in the Inkscape title as the save dialog dismisses, confirming the renamed local SVG."
+    },
+    {
+      "a": 227.867,
+      "b": 227.867,
+      "keep": "b",
+      "reason": "The transfer status changes to uploaded and enables Continue. The green check and thumbnail appear afterward in the same completed transfer."
+    },
+    {
+      "a": 236.267,
+      "b": 236.267,
+      "keep": "a",
+      "reason": "The licensing form first shows its ownership declarations and thumbnail after the transfer card. Choosing a declaration in the next frames changes the form."
+    },
+    {
+      "a": 236.367,
+      "b": 236.333,
+      "keep": "b",
+      "reason": "The first ownership radio changes from the thin outline at 236.300 to the visibly filled blue selection at 236.333. The selected state persists through the next frame."
+    },
+    {
+      "a": 241.2,
+      "b": 241.2,
+      "keep": "b",
+      "reason": "The originality declaration becomes selected and the form still shows Creative Commons CC0 Waiver as the chosen license."
+    },
+    {
+      "a": 245.2,
+      "b": 245.2,
+      "keep": "a",
+      "reason": "Advancing shows the description form with the carried-over title and new caption and date inputs."
+    },
+    {
+      "a": 273.8,
+      "b": 273.8,
+      "keep": "a",
+      "reason": "The Japanese caption remains in the form after the IME candidates disappear. This frame exposes the committed content."
+    },
+    {
+      "a": 286.9,
+      "b": 286.9,
+      "keep": "b",
+      "reason": "The category becomes a chip in the form where it had previously appeared only as a search suggestion."
+    },
+    {
+      "a": 304,
+      "b": 304.0,
+      "keep": "b",
+      "reason": "The form displays the explicit missing-date failure after the publish attempt. The preceding view shows no validation message."
+    },
+    {
+      "a": 310.233,
+      "b": 309.333,
+      "keep": "b",
+      "reason": "The calendar closes and the selected date appears in the field at 309.333. The validation warning clearing at 310.233 confirms the same committed date."
+    },
+    {
+      "a": 315.533,
+      "b": 315.533,
+      "keep": "a",
+      "reason": "The publication spinner switches to a green completion check. The subsequent confirmation view describes the same published SVG."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "case_id": "r03-a03",
+  "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+  "pass_a_sha256": "b7cc04d9853cd274491be76386cc275b9ac06f38e53a85d48a9091c7cfa51646",
+  "pass_b_sha256": "ef54ba25813cef4daad07f3cf96681b6bb648904a79c52aa4248aa0b6a13d49c",
+  "decisions": [
+    {
+      "a": 0.333333,
+      "b": 0.333333333,
+      "keep": "b",
+      "reason": "The recording terminal no longer masks the C course title, introduction and lesson list. The preceding frame still obscures them."
+    },
+    {
+      "a": 112.133333,
+      "b": null,
+      "keep": null,
+      "reason": "The new terminal completes startup and shows an empty home prompt. This is setup for the examples, with no new command outcome or settings information."
+    },
+    {
+      "a": 120.066667,
+      "b": 120.066666667,
+      "keep": "b",
+      "reason": "The shortcuts dialog first shows the actual New Tab and New Window bindings. The preceding frame has the menu item only."
+    },
+    {
+      "a": 136.533333,
+      "b": 151.266666667,
+      "keep": "a",
+      "reason": "The missing-command message and suggested packages first appear after was jetzt. The B row names this failure at the later frame that adds the first pwd result."
+    },
+    {
+      "a": 151.266667,
+      "b": 160.2,
+      "keep": "a",
+      "reason": "The first pwd prints the home directory here. The B marker occurs when the viewer deselects the already-visible path and adds no new output."
+    },
+    {
+      "a": 233.533333,
+      "b": 233.533333333,
+      "keep": "b",
+      "reason": "The submitted cd returns a fresh prompt ending in ckurs, confirming the changed working directory."
+    },
+    {
+      "a": 243.866667,
+      "b": 241.6,
+      "keep": "a",
+      "reason": "The second pwd prints the absolute course path. The earlier B marker only clears a selection from the existing prompt."
+    },
+    {
+      "a": 250.6,
+      "b": 243.866666667,
+      "keep": "a",
+      "reason": "The first ls emits the five existing course entries here. The B row names that listing at the earlier frame that actually adds the second pwd result."
+    },
+    {
+      "a": 272.2,
+      "b": 272.2,
+      "keep": "a",
+      "reason": "The mkdir command completes and returns a fresh prompt. The subsequent listing independently adds the updated inventory."
+    },
+    {
+      "a": 273.866667,
+      "b": 273.866666667,
+      "keep": "b",
+      "reason": "The next listing exposes lesson2 alongside the previous directories for the first time."
+    },
+    {
+      "a": 279.2,
+      "b": 279.2,
+      "keep": "b",
+      "reason": "The prompt now ends in lesson2 after the completed cd, confirming entry into the new directory."
+    },
+    {
+      "a": 282.333333,
+      "b": 282.333333333,
+      "keep": "b",
+      "reason": "The command history gains ls and immediately shows another prompt without entries, supplying evidence that the new directory is empty."
+    },
+    {
+      "a": 303.533333,
+      "b": 303.533333333,
+      "keep": "b",
+      "reason": "The shell responds to the unavailable Emacs command with candidate install packages and an installation hint."
+    },
+    {
+      "a": 338.866667,
+      "b": 338.866666667,
+      "keep": "b",
+      "reason": "Installation output finishes and the lesson2 prompt returns. The preceding native frame still shows package setup."
+    },
+    {
+      "a": 371.4,
+      "b": 371.4,
+      "keep": "a",
+      "reason": "Emacs displays a new C-mode hello.c buffer in place of the startup scratch buffer. The filename and mode identify the new editable artifact."
+    },
+    {
+      "a": 378.8,
+      "b": null,
+      "keep": "a",
+      "reason": "The completed example sentence is readable through at least 385.333 seconds before the buffer is cleared. Its role as an editor demonstration is inferred from the visible sequence."
+    },
+    {
+      "a": 453,
+      "b": 453.0,
+      "keep": "a",
+      "reason": "The closing angle bracket completes the stdio.h include directive."
+    },
+    {
+      "a": 503.6,
+      "b": 503.6,
+      "keep": "a",
+      "reason": "The complete main declaration and its opening brace form a readable code line. The later return and closed body give the stub a distinct result."
+    },
+    {
+      "a": 511.4,
+      "b": 511.4,
+      "keep": "a",
+      "reason": "The closing brace completes the minimal main body with its return statement."
+    },
+    {
+      "a": 597.8,
+      "b": 597.8,
+      "keep": "a",
+      "reason": "The executable-name printf has its final semicolon and a readable argv[0] argument."
+    },
+    {
+      "a": 626.066667,
+      "b": 626.066666667,
+      "keep": "b",
+      "reason": "The minibuffer confirms the hello.c write and the mode line loses the modified marker."
+    },
+    {
+      "a": 753.2,
+      "b": 753.2,
+      "keep": "a",
+      "reason": "The new makefile buffer is open in GNUmakefile mode. The preceding native frame is still the file-entry prompt."
+    },
+    {
+      "a": 761.866667,
+      "b": 761.866666667,
+      "keep": "b",
+      "reason": "The additional c completes the hello.c dependency in the make target line."
+    },
+    {
+      "a": 779.733333,
+      "b": 779.733333333,
+      "keep": "b",
+      "reason": "The recipe gains the final character of its hello output name, leaving a complete compile command."
+    },
+    {
+      "a": 787.6,
+      "b": 787.6,
+      "keep": "a",
+      "reason": "The minibuffer reports that the makefile has been written and clears the modified state."
+    },
+    {
+      "a": 793.2,
+      "b": 793.2,
+      "keep": "a",
+      "reason": "The buffer list exposes the named makefile and hello.c together with their file sizes and editing modes."
+    },
+    {
+      "a": 838.466667,
+      "b": 838.466666667,
+      "keep": "b",
+      "reason": "Emacs exposes the make and gcc output with the finished compilation and exit zero on the first build."
+    },
+    {
+      "a": 895.866667,
+      "b": 895.866666667,
+      "keep": "b",
+      "reason": "The first invocation prints the greeting and executable name in the Emacs minibuffer."
+    },
+    {
+      "a": 915,
+      "b": 915.0,
+      "keep": "a",
+      "reason": "The semicolon makes the loop index declaration int i; complete."
+    },
+    {
+      "a": 945.4,
+      "b": 944.0,
+      "keep": "b",
+      "reason": "The opening brace completes the loop header and first reveals the full line directing the iteration. The soon-following empty body closure completes the same scaffold without new loop logic."
+    },
+    {
+      "a": 1006.133333,
+      "b": 1006.133333333,
+      "keep": "b",
+      "reason": "The semicolon completes the new loop printf, which uses the argument index and argv[i]."
+    },
+    {
+      "a": 1016.733333,
+      "b": 1033.133333333,
+      "keep": "a",
+      "reason": "The revised hello.c write message and cleared modified indicator first appear at 1016.733333. The later B frame replaces that existing message with the next shell-command prompt."
+    },
+    {
+      "a": 1041.466667,
+      "b": 1041.466666667,
+      "keep": "b",
+      "reason": "The deletion command receives an explicit success-with-no-output status. Its preceding frame still shows the submitted rm input."
+    },
+    {
+      "a": 1058.4,
+      "b": 1058.4,
+      "keep": "a",
+      "reason": "The revised build changes from running to Compilation finished and exit zero."
+    },
+    {
+      "a": 1089.933333,
+      "b": 1089.933333333,
+      "keep": "b",
+      "reason": "The rebuilt program responds to the invocation with all three arguments printed separately in Emacs."
+    },
+    {
+      "a": 1220.933333,
+      "b": 1220.933333333,
+      "keep": "b",
+      "reason": "The standalone terminal lists the built executable, source, backup and makefile together after ls."
+    },
+    {
+      "a": 1231.4,
+      "b": 1231.4,
+      "keep": "a",
+      "reason": "The direct standalone invocation prints its greeting and the new two-argument example, mit and parametern."
+    }
+  ],
+  "temporal_pairs_with_different_outcome": [
+    {
+      "a": 151.266667,
+      "b": 151.266666667,
+      "reason": "Both positions map to the same native frame. A labels the first pwd output visible there. B labels the distinct missing-command failure, whose output began at 136.533333 seconds."
+    },
+    {
+      "a": 243.866667,
+      "b": 243.866666667,
+      "reason": "Both positions map to the same native frame. A labels the second pwd output visible there. B labels the distinct first ls listing, whose output began at 250.600 seconds."
+    }
+  ]
+}

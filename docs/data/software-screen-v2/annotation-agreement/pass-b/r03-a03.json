@@ -1,0 +1,276 @@
+{
+  "case_id": "r03-a03",
+  "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+  "review_window_seconds": [
+    0,
+    1242.133333
+  ],
+  "coverage_method": "The whole source window was visually sampled at approximately 12-second intervals. Scene changes and full-window terminal-region differences were checked for other candidates, with targeted editor and status-pane differences through the editing and build interval. Candidate outcomes use neighboring native presentation frames. The source has sparse presentation frames in static areas, so adjacent before and after frames sometimes differ by several seconds. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      0,
+      1242.133333
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 0.333333333,
+      "kind": "new_information",
+      "description": "The terminal overlay disappears and exposes the Wikiversity C crash course title, introduction and lesson table of contents. The preceding frame obscures most of that page.",
+      "preceding_frame_seconds": 0.266666667,
+      "visible_frame_seconds": 0.333333333
+    },
+    {
+      "timestamp_seconds": 120.066666667,
+      "kind": "new_information",
+      "description": "The terminal Keyboard Shortcuts dialog exposes the current shortcut bindings, including New Tab and New Window. The preceding frame shows only the highlighted menu entry.",
+      "preceding_frame_seconds": 120.0,
+      "visible_frame_seconds": 120.066666667
+    },
+    {
+      "timestamp_seconds": 151.266666667,
+      "kind": "failure",
+      "description": "The shell rejects 'was jetzt' as a missing command and lists suggested packages. The preceding frame shows the submitted text without the error output.",
+      "preceding_frame_seconds": 150.733333333,
+      "visible_frame_seconds": 151.266666667
+    },
+    {
+      "timestamp_seconds": 160.2,
+      "kind": "result",
+      "description": "The first pwd prints the user's home directory. The preceding frame shows pwd at its prompt with no output.",
+      "preceding_frame_seconds": 160.133333333,
+      "visible_frame_seconds": 160.2
+    },
+    {
+      "timestamp_seconds": 233.533333333,
+      "kind": "result",
+      "description": "Changing to the course directory succeeds, as shown by the new prompt ending in data/lehre/dsa/computer/ckurs. The preceding frame has the typed cd command and the home prompt.",
+      "preceding_frame_seconds": 232.4,
+      "visible_frame_seconds": 233.533333333
+    },
+    {
+      "timestamp_seconds": 241.6,
+      "kind": "result",
+      "description": "A second pwd prints the absolute path of the course directory, confirming the working location. The preceding frame has the command awaiting submission.",
+      "preceding_frame_seconds": 241.466666667,
+      "visible_frame_seconds": 241.6
+    },
+    {
+      "timestamp_seconds": 243.866666667,
+      "kind": "result",
+      "description": "The first ls prints lesson1, lesson4, mooc, test and tmp. The preceding frame has the typed ls with no listing below it.",
+      "preceding_frame_seconds": 243.8,
+      "visible_frame_seconds": 243.866666667
+    },
+    {
+      "timestamp_seconds": 272.2,
+      "kind": "edit",
+      "description": "The terminal accepts mkdir lesson2, recording the completed command and returning to the prompt. The preceding frame has the command at the editable prompt.",
+      "preceding_frame_seconds": 271.866666667,
+      "visible_frame_seconds": 272.2
+    },
+    {
+      "timestamp_seconds": 273.866666667,
+      "kind": "result",
+      "description": "The next ls lists lesson2 alongside the original directories, confirming creation. The preceding frame has the old listing and the new ls command only.",
+      "preceding_frame_seconds": 273.8,
+      "visible_frame_seconds": 273.866666667
+    },
+    {
+      "timestamp_seconds": 279.2,
+      "kind": "result",
+      "description": "The prompt changes into the newly created lesson2 directory. The preceding frame has cd lesson2 at its old course-directory prompt.",
+      "preceding_frame_seconds": 278.666666667,
+      "visible_frame_seconds": 279.2
+    },
+    {
+      "timestamp_seconds": 282.333333333,
+      "kind": "result",
+      "description": "Running ls inside lesson2 returns immediately to a new prompt with no listed files, showing that the new directory is empty.",
+      "preceding_frame_seconds": 282.266666667,
+      "visible_frame_seconds": 282.333333333
+    },
+    {
+      "timestamp_seconds": 303.533333333,
+      "kind": "failure",
+      "description": "Running emacs fails because it is unavailable. The terminal names emacs23 among the installable packages and displays an apt-get suggestion.",
+      "preceding_frame_seconds": 303.466666667,
+      "visible_frame_seconds": 303.533333333
+    },
+    {
+      "timestamp_seconds": 338.866666667,
+      "kind": "result",
+      "description": "The emacs23 package setup finishes after the installation output and the lesson2 shell prompt returns. The preceding frame still ends with the package setup output.",
+      "preceding_frame_seconds": 338.8,
+      "visible_frame_seconds": 338.866666667
+    },
+    {
+      "timestamp_seconds": 371.4,
+      "kind": "result",
+      "description": "Emacs shows hello.c in C mode and identifies it as a new file. The preceding frame has the startup scratch buffer, even though its minibuffer already says New file.",
+      "preceding_frame_seconds": 371.333333333,
+      "visible_frame_seconds": 371.4
+    },
+    {
+      "timestamp_seconds": 453.0,
+      "kind": "edit",
+      "description": "The top line of hello.c completes as #include <stdio.h>. The closing angle bracket was absent in the preceding frame.",
+      "preceding_frame_seconds": 452.866666667,
+      "visible_frame_seconds": 453.0
+    },
+    {
+      "timestamp_seconds": 503.6,
+      "kind": "edit",
+      "description": "The complete main declaration with argc, argv and the opening brace is visible. The preceding frame shows the signature without the opening body brace.",
+      "preceding_frame_seconds": 503.533333333,
+      "visible_frame_seconds": 503.6
+    },
+    {
+      "timestamp_seconds": 511.4,
+      "kind": "edit",
+      "description": "Adding the closing brace leaves a complete minimal main body with return 0;. The preceding frame holds the caret on an empty line after return.",
+      "preceding_frame_seconds": 510.933333333,
+      "visible_frame_seconds": 511.4
+    },
+    {
+      "timestamp_seconds": 597.8,
+      "kind": "edit",
+      "description": "The first printf completes with its closing semicolon and passes argv[0] into the program-name message. The preceding frame lacks the terminator.",
+      "preceding_frame_seconds": 597.733333333,
+      "visible_frame_seconds": 597.8
+    },
+    {
+      "timestamp_seconds": 626.066666667,
+      "kind": "result",
+      "description": "Emacs reports that it wrote lesson2/hello.c and clears the modified-buffer indicators. The preceding frame has the unsaved buffer and no write status.",
+      "preceding_frame_seconds": 623.333333333,
+      "visible_frame_seconds": 626.066666667
+    },
+    {
+      "timestamp_seconds": 753.2,
+      "kind": "result",
+      "description": "A new empty makefile buffer opens in GNUmakefile mode. The preceding frame shows the file name being entered in the Find File minibuffer.",
+      "preceding_frame_seconds": 751.866666667,
+      "visible_frame_seconds": 753.2
+    },
+    {
+      "timestamp_seconds": 761.866666667,
+      "kind": "edit",
+      "description": "The makefile target declaration completes as hello:hello.c. The preceding frame ends the prerequisite at hello.",
+      "preceding_frame_seconds": 761.8,
+      "visible_frame_seconds": 761.866666667
+    },
+    {
+      "timestamp_seconds": 779.733333333,
+      "kind": "edit",
+      "description": "The indented compile recipe completes as gcc hello.c -o hello, making the two-line target usable. The preceding frame ends the output name at 'hell'.",
+      "preceding_frame_seconds": 779.6,
+      "visible_frame_seconds": 779.733333333
+    },
+    {
+      "timestamp_seconds": 787.6,
+      "kind": "result",
+      "description": "Emacs reports that the makefile was written to the lesson2 folder, where it can drive compilation.",
+      "preceding_frame_seconds": 786.866666667,
+      "visible_frame_seconds": 787.6
+    },
+    {
+      "timestamp_seconds": 793.2,
+      "kind": "new_information",
+      "description": "The buffer list reveals both the saved makefile and hello.c with their sizes and modes. The preceding frame shows the makefile alone.",
+      "preceding_frame_seconds": 792.733333333,
+      "visible_frame_seconds": 793.2
+    },
+    {
+      "timestamp_seconds": 838.466666667,
+      "kind": "result",
+      "description": "Compilation prints gcc hello.c -o hello and finishes with exit 0. The preceding frame has the make -k invocation prompt and no compilation results.",
+      "preceding_frame_seconds": 837.266666667,
+      "visible_frame_seconds": 838.466666667
+    },
+    {
+      "timestamp_seconds": 895.866666667,
+      "kind": "result",
+      "description": "The first ./hello execution prints a greeting identifying the running file as ./hello. The preceding frame shows the typed shell command in the minibuffer.",
+      "preceding_frame_seconds": 892.666666667,
+      "visible_frame_seconds": 895.866666667
+    },
+    {
+      "timestamp_seconds": 915.0,
+      "kind": "edit",
+      "description": "The new integer loop index declaration int i; finishes in hello.c. The preceding frame shows the declaration without a semicolon.",
+      "preceding_frame_seconds": 914.666666667,
+      "visible_frame_seconds": 915.0
+    },
+    {
+      "timestamp_seconds": 944.0,
+      "kind": "edit",
+      "description": "The loop header completes with an opening brace after for(i=1;i<argc;i++). The preceding frame has a closed header but no opening loop body.",
+      "preceding_frame_seconds": 943.933333333,
+      "visible_frame_seconds": 944.0
+    },
+    {
+      "timestamp_seconds": 1006.133333333,
+      "kind": "edit",
+      "description": "The printf inside the loop gains its terminating semicolon. It now formats the argument index and argv[i] value as one output line.",
+      "preceding_frame_seconds": 1005.6,
+      "visible_frame_seconds": 1006.133333333
+    },
+    {
+      "timestamp_seconds": 1033.133333333,
+      "kind": "result",
+      "description": "The edited hello.c is saved again. Emacs reports the write and removes the modified-buffer indicators.",
+      "preceding_frame_seconds": 1033.066666667,
+      "visible_frame_seconds": 1033.133333333
+    },
+    {
+      "timestamp_seconds": 1041.466666667,
+      "kind": "result",
+      "description": "The submitted rm hello returns the Emacs shell status 'Shell command succeeded with no output'. The preceding frame shows the typed removal command.",
+      "preceding_frame_seconds": 1041.4,
+      "visible_frame_seconds": 1041.466666667
+    },
+    {
+      "timestamp_seconds": 1058.4,
+      "kind": "result",
+      "description": "The second build of the revised program reports Compilation finished and exit 0. The preceding frame says Compiling.",
+      "preceding_frame_seconds": 1058.333333333,
+      "visible_frame_seconds": 1058.4
+    },
+    {
+      "timestamp_seconds": 1089.933333333,
+      "kind": "result",
+      "description": "Running ./hello with 'das sind parameter' prints all three arguments on separately numbered lines, along with the program-name greeting. The preceding frame shows the submitted command without output.",
+      "preceding_frame_seconds": 1089.866666667,
+      "visible_frame_seconds": 1089.933333333
+    },
+    {
+      "timestamp_seconds": 1220.933333333,
+      "kind": "result",
+      "description": "An ls in the standalone terminal lists the compiled hello executable together with hello.c, its backup, and makefile. The preceding frame has the typed ls and no listing.",
+      "preceding_frame_seconds": 1220.866666667,
+      "visible_frame_seconds": 1220.933333333
+    },
+    {
+      "timestamp_seconds": 1231.4,
+      "kind": "result",
+      "description": "Running ./hello mit parametern from the standalone shell prints the greeting, argument 1 mit, and argument 2 parametern. The preceding frame contains only the entered command.",
+      "preceding_frame_seconds": 1231.2,
+      "visible_frame_seconds": 1231.4
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 0.0,
+      "description": "The source begins with existing capture-hotkey BadAccess messages. Their first appearance precedes the study window."
+    },
+    {
+      "timestamp_seconds": 378.8,
+      "description": "A full scratch sentence is written and later erased before the C program starts. It may serve as an Emacs typing demonstration but is absent from the working code."
+    },
+    {
+      "timestamp_seconds": 509.066666667,
+      "description": "The return statement gains its semicolon before the function closes. Recorded with the completed minimal function."
+    }
+  ]
+}

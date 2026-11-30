@@ -1,0 +1,80 @@
+{
+  "case_id": "software-gimp",
+  "input_sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+  "review_window_seconds": [
+    1.499,
+    192.499
+  ],
+  "coverage_method": "The whole study window was inspected in 5-second overview samples and source scene-change panels. Candidate canvas changes were checked against full-window pixel differences, with adjacent presentation frames and closer native crops of the canvas, layer dock and resize dialog. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      1.499,
+      192.499
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 11.424,
+      "kind": "new_information",
+      "description": "The alternate 1275 × 2100 scanned-page tab first reveals both black-and-white photographs inside a much larger white page border. The preceding view shows the tighter and darker 942 × 1363 image.",
+      "preceding_frame_seconds": 11.394,
+      "visible_frame_seconds": 11.424
+    },
+    {
+      "timestamp_seconds": 44.727,
+      "kind": "result",
+      "description": "The new portrait image settles as a fully white canvas with a background layer. Its preceding presented frame has only a white top band with transparency checkerboard below during creation.",
+      "preceding_frame_seconds": 44.667,
+      "visible_frame_seconds": 44.727
+    },
+    {
+      "timestamp_seconds": 70.455,
+      "kind": "edit",
+      "description": "The selected content is cleared from the larger original page. The preceding frame still shows a strip of the cycling photo and its caption along the bottom of the selection while the canvas redraws.",
+      "preceding_frame_seconds": 70.364,
+      "visible_frame_seconds": 70.455
+    },
+    {
+      "timestamp_seconds": 86.758,
+      "kind": "edit",
+      "description": "The two-photograph cutout appears on the white working image and the Layers dock shows a floating pasted layer above the background. The canvas was blank in the preceding visible frame.",
+      "preceding_frame_seconds": 86.727,
+      "visible_frame_seconds": 86.758
+    },
+    {
+      "timestamp_seconds": 94.152,
+      "kind": "new_information",
+      "description": "A closing warning on the other untitled image reports unsaved changes and offers Save As, discard or cancel. The preceding frame has the same overlay at lower contrast during its reveal.",
+      "preceding_frame_seconds": 94.121,
+      "visible_frame_seconds": 94.152
+    },
+    {
+      "timestamp_seconds": 152.303,
+      "kind": "new_information",
+      "description": "The Scale Layer dialog reveals the floating image layer's original width and height of 926 × 1392 pixels and Cubic interpolation. The preceding frame shows the photographs and no dimensions dialog.",
+      "preceding_frame_seconds": 152.273,
+      "visible_frame_seconds": 152.303
+    },
+    {
+      "timestamp_seconds": 188.455,
+      "kind": "result",
+      "description": "The full photograph layer finishes redrawing after scale. Both the upper building photo and lower cycling photo now use the revised size, leaving an even white inset around the layer. The dialog's final applied values were 907 × 1363. The preceding image still shows the previous lower region while rendering.",
+      "preceding_frame_seconds": 188.424,
+      "visible_frame_seconds": 188.455
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 84.394,
+      "description": "A floating background copy appears above the white background on the other untitled canvas, leaving the visible image white. The duplicate document is later discarded, so the copy itself has limited use as timeline evidence."
+    },
+    {
+      "timestamp_seconds": 95.545,
+      "description": "The unsaved duplicate is discarded and the already-seen pasted image returns. The lasting removal of the other tab may be relevant, although it adds no new visual result to the working image."
+    },
+    {
+      "timestamp_seconds": 187.424,
+      "description": "As Scale is applied, the dimension fields update to 907 × 1363 before the final canvas render. Counted with that render as one outcome."
+    }
+  ]
+}

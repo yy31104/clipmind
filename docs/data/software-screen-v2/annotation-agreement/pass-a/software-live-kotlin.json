@@ -1,0 +1,362 @@
+{
+  "case_id": "software-live-kotlin",
+  "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+  "review_window_seconds": [
+    237.68,
+    1228.76
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Source-only visual overview sampled every 6 seconds from 237.68 seconds through the last complete sample at 1227.68 seconds, with the 1228.76-second end frame independently checked. Source image differences guided native comparisons near selected editor, terminal, application, and exported artifact boundaries. Small source text and quick events between samples were inspected selectively. The uncertainty intervals identify candidates and limits not resolved to an exact native onset.",
+  "coverage_intervals": [
+    [
+      237.68,
+      1228.76
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 255.22,
+      "kind": "result",
+      "description": "The first OPENRNDR window fills with a black canvas after the configured 800 by 800 live-code sketch starts.",
+      "preceding_frame_seconds": 255.2,
+      "visible_frame_seconds": 255.22
+    },
+    {
+      "timestamp_seconds": 262.2,
+      "kind": "result",
+      "description": "The live canvas switches from black to solid pink with drawer.clear(ColorRGBa.PINK) visible in the editor.",
+      "preceding_frame_seconds": 262.18,
+      "visible_frame_seconds": 262.2
+    },
+    {
+      "timestamp_seconds": 275.62,
+      "kind": "result",
+      "description": "The first centered white circle appears on pink after the call uses a floating-point radius of 250.0.",
+      "preceding_frame_seconds": 275.6,
+      "visible_frame_seconds": 275.62
+    },
+    {
+      "timestamp_seconds": 286.42,
+      "kind": "result",
+      "description": "The circle gains a thick black outline after drawer.strokeWeight is set to 10.0.",
+      "preceding_frame_seconds": 286.4,
+      "visible_frame_seconds": 286.42
+    },
+    {
+      "timestamp_seconds": 298.02,
+      "kind": "result",
+      "description": "The black outline changes to a pale white outline after the stroke is set to WHITE at 0.5 opacity.",
+      "preceding_frame_seconds": 298,
+      "visible_frame_seconds": 298.02
+    },
+    {
+      "timestamp_seconds": 337.12,
+      "kind": "result",
+      "description": "Gradle reports BUILD SUCCESSFUL after the first live-coding exercise ends.",
+      "preceding_frame_seconds": 337.1,
+      "visible_frame_seconds": 337.12
+    },
+    {
+      "timestamp_seconds": 353.7,
+      "kind": "edit",
+      "description": "The `ora` editor template expands to the runnable OPENRNDR application, configure, program, and extend scaffold in the new Kotlin file.",
+      "preceding_frame_seconds": 353.68,
+      "visible_frame_seconds": 353.7
+    },
+    {
+      "timestamp_seconds": 375.26,
+      "kind": "edit",
+      "description": "The drop-text listener gains the complete println(it) statement to log received drop events.",
+      "preceding_frame_seconds": 375.24,
+      "visible_frame_seconds": 375.26
+    },
+    {
+      "timestamp_seconds": 383.86,
+      "kind": "result",
+      "description": "The console logs the dropped text event, with pointer coordinates and a filesystem path under the project data directory.",
+      "preceding_frame_seconds": 383.84,
+      "visible_frame_seconds": 383.86
+    },
+    {
+      "timestamp_seconds": 451.38,
+      "kind": "new_information",
+      "description": "The IDE preview first displays the project's 1.png as a dense white contour drawing on black.",
+      "preceding_frame_seconds": 451.36,
+      "visible_frame_seconds": 451.38
+    },
+    {
+      "timestamp_seconds": 452.04,
+      "kind": "new_information",
+      "description": "The project preview switches to the different white contour artwork in 0.png.",
+      "preceding_frame_seconds": 452.02,
+      "visible_frame_seconds": 452.04
+    },
+    {
+      "timestamp_seconds": 457.2,
+      "kind": "edit",
+      "description": "The editor finishes the image load statement with the project path data/images/0.png.",
+      "preceding_frame_seconds": 457.18,
+      "visible_frame_seconds": 457.2
+    },
+    {
+      "timestamp_seconds": 462.7,
+      "kind": "edit",
+      "description": "The drawing callback gains the complete drawer.image(img) call.",
+      "preceding_frame_seconds": 462.68,
+      "visible_frame_seconds": 462.7
+    },
+    {
+      "timestamp_seconds": 468.26,
+      "kind": "failure",
+      "description": "The image-loading sketch fails during startup. Gradle first shows the failed main task and an IllegalStateException. Later, the same exception is readable as 'No graphical context has been set up yet.'",
+      "preceding_frame_seconds": 468.24,
+      "visible_frame_seconds": 468.26
+    },
+    {
+      "timestamp_seconds": 541.3,
+      "kind": "edit",
+      "description": "The image buffer is initialized inside program with a complete drawImage(64, 64) call and an empty drawing block.",
+      "preceding_frame_seconds": 541.28,
+      "visible_frame_seconds": 541.3
+    },
+    {
+      "timestamp_seconds": 633.56,
+      "kind": "new_information",
+      "description": "The mesh viewer first reveals the yellow-orange tubular contour model on a purple 3D background.",
+      "preceding_frame_seconds": 633.54,
+      "visible_frame_seconds": 633.56
+    },
+    {
+      "timestamp_seconds": 642.98,
+      "kind": "result",
+      "description": "Dropping an image into the black canvas produces a close-up of a green leaf with pale spots.",
+      "preceding_frame_seconds": 642.96,
+      "visible_frame_seconds": 642.98
+    },
+    {
+      "timestamp_seconds": 646.22,
+      "kind": "new_information",
+      "description": "The IDE console exposes the image-driver warning 'Failed to probe image null' after the successful leaf preview closes.",
+      "preceding_frame_seconds": 646.2,
+      "visible_frame_seconds": 646.22
+    },
+    {
+      "timestamp_seconds": 667.12,
+      "kind": "edit",
+      "description": "The code completes extend(Camera2D()), installing the camera extension before the image drawing callback.",
+      "preceding_frame_seconds": 667.1,
+      "visible_frame_seconds": 667.12
+    },
+    {
+      "timestamp_seconds": 689.38,
+      "kind": "edit",
+      "description": "The code completes extend(Screenshots()) to enable screenshot capture.",
+      "preceding_frame_seconds": 689.36,
+      "visible_frame_seconds": 689.38
+    },
+    {
+      "timestamp_seconds": 698.3,
+      "kind": "result",
+      "description": "The console after the leaf preview shows 'screenshot saved to' and a PNG path under screenshots/.",
+      "preceding_frame_seconds": 698.28,
+      "visible_frame_seconds": 698.3
+    },
+    {
+      "timestamp_seconds": 834.68,
+      "kind": "result",
+      "description": "A large white LGM2026 wordmark first appears along the bottom of the black app canvas after drawer.fontMap is assigned.",
+      "preceding_frame_seconds": 834.66,
+      "visible_frame_seconds": 834.68
+    },
+    {
+      "timestamp_seconds": 836.1,
+      "kind": "result",
+      "description": "The app draws the orange image with glowing rings behind the white LGM2026 wordmark.",
+      "preceding_frame_seconds": 836.08,
+      "visible_frame_seconds": 836.1
+    },
+    {
+      "timestamp_seconds": 903.76,
+      "kind": "result",
+      "description": "The rewritten AFTER_DRAW text stage renders LGM2026 centered horizontally and vertically against black, replacing the earlier bottom-aligned layout.",
+      "preceding_frame_seconds": 903.74,
+      "visible_frame_seconds": 903.76
+    },
+    {
+      "timestamp_seconds": 904.96,
+      "kind": "result",
+      "description": "The green leaf image appears underneath the new centered LGM2026 overlay, which remains horizontal while Camera2D moves the image.",
+      "preceding_frame_seconds": 904.94,
+      "visible_frame_seconds": 904.96
+    },
+    {
+      "timestamp_seconds": 944.22,
+      "kind": "result",
+      "description": "The canvas first shows a strongly warped orange image behind the centered LGM2026 text after the Perturb post-processing pass.",
+      "preceding_frame_seconds": 944.2,
+      "visible_frame_seconds": 944.22
+    },
+    {
+      "timestamp_seconds": 981.1,
+      "kind": "failure",
+      "description": "The GUI integration fails Kotlin compilation with 'Cannot infer type for type parameter T. Specify it explicitly.'",
+      "preceding_frame_seconds": 981.08,
+      "visible_frame_seconds": 981.1
+    },
+    {
+      "timestamp_seconds": 989.26,
+      "kind": "result",
+      "description": "The running sketch displays a left-hand GUI strip beside the centered wordmark after being registered as an extension.",
+      "preceding_frame_seconds": 989.24,
+      "visible_frame_seconds": 989.26
+    },
+    {
+      "timestamp_seconds": 1053.56,
+      "kind": "edit",
+      "description": "The expression completes the filter chain joining Perturb, ColorCorrection and CMYKHalftone in that order.",
+      "preceding_frame_seconds": 1053.54,
+      "visible_frame_seconds": 1053.56
+    },
+    {
+      "timestamp_seconds": 1074.18,
+      "kind": "result",
+      "description": "With the new filter chain, the rendered canvas shows a fine dark screen pattern under the wordmark, with three effect groups visible on the left.",
+      "preceding_frame_seconds": 1074.16,
+      "visible_frame_seconds": 1074.18
+    },
+    {
+      "timestamp_seconds": 1079.84,
+      "kind": "result",
+      "description": "A marbled pink, green and yellow image appears under the wordmark in the color-correction and halftone run.",
+      "preceding_frame_seconds": 1079.82,
+      "visible_frame_seconds": 1079.84
+    },
+    {
+      "timestamp_seconds": 1083.38,
+      "kind": "result",
+      "description": "Adjusting the halftone controls first makes the colored screen dots visibly coarser behind the white title.",
+      "preceding_frame_seconds": 1083.36,
+      "visible_frame_seconds": 1083.38
+    },
+    {
+      "timestamp_seconds": 1107.72,
+      "kind": "result",
+      "description": "After the halftone preview closes, the console first exposes the parameter-saving message and a separate newly saved screenshot path.",
+      "preceding_frame_seconds": 1107.7,
+      "visible_frame_seconds": 1107.72
+    },
+    {
+      "timestamp_seconds": 1113.34,
+      "kind": "new_information",
+      "description": "The font-to-image script first reveals its rendering imports and renderTarget setup in the editor.",
+      "preceding_frame_seconds": 1113.32,
+      "visible_frame_seconds": 1113.34
+    },
+    {
+      "timestamp_seconds": 1131.48,
+      "kind": "result",
+      "description": "The font-to-image program displays a thin white LGM2026 set in a different face on black.",
+      "preceding_frame_seconds": 1131.46,
+      "visible_frame_seconds": 1131.48
+    },
+    {
+      "timestamp_seconds": 1141.04,
+      "kind": "new_information",
+      "description": "An exported font PNG opens in the IDE and displays the wordmark in a geometric white face on black.",
+      "preceding_frame_seconds": 1141.02,
+      "visible_frame_seconds": 1141.04
+    },
+    {
+      "timestamp_seconds": 1164.62,
+      "kind": "result",
+      "description": "The images-to-SVG sketch produces a pink canvas with an outlined, diagonally arranged sentence about human psychology.",
+      "preceding_frame_seconds": 1164.6,
+      "visible_frame_seconds": 1164.62
+    },
+    {
+      "timestamp_seconds": 1181.88,
+      "kind": "failure",
+      "description": "The SVG-to-mesh run reports BUILD FAILED. The expanded console later shows the main task's Java process exited unsuccessfully.",
+      "preceding_frame_seconds": 1181.86,
+      "visible_frame_seconds": 1181.88
+    },
+    {
+      "timestamp_seconds": 1207.82,
+      "kind": "result",
+      "description": "The mesh-rendering program opens a black canvas with a large white overlapping contour drawing.",
+      "preceding_frame_seconds": 1207.8,
+      "visible_frame_seconds": 1207.82
+    }
+  ],
+  "uncertain_events": [
+    {
+      "interval_seconds": [
+        237.68,
+        248
+      ],
+      "description": "Initial editor and projected desktop text is small. The start provides context for the first run. Individual build preparation lines were reviewed selectively."
+    },
+    {
+      "interval_seconds": [
+        312,
+        327
+      ],
+      "description": "The sinusoidal radius equation and application of its variable become visible. The beginning of the first rendered pulse was difficult to isolate from the editor popups and the repositioned window at source resolution."
+    },
+    {
+      "interval_seconds": [
+        388,
+        449
+      ],
+      "description": "Several candidate image initialization expressions and IDE suggestions were visible before the completed load statement. This interval was inspected with overview samples and selected editor crops."
+    },
+    {
+      "interval_seconds": [
+        536,
+        575
+      ],
+      "description": "The File conversion, existence guard, image cleanup, and reload statements are visible at native scale. Some single-letter edit onsets are between the targeted samples. The new buffer initialization and successful image rendering are established."
+    },
+    {
+      "interval_seconds": [
+        575,
+        609
+      ],
+      "description": "A retry exposes the same graphical-context exception in more detail. The failure with that cause is counted at its earlier occurrence."
+    },
+    {
+      "interval_seconds": [
+        719,
+        833
+      ],
+      "description": "Effect creation, font loading, text source edits, and several existing project asset and code views are visible. Some exact edit onsets and type names were difficult to establish from the source. Verified distinct rendered outcomes are included."
+    },
+    {
+      "interval_seconds": [
+        856,
+        944
+      ],
+      "description": "The AFTER_DRAW writer and post-processing code is readable in selected frames. The render changes are bound exactly. Individual expression completion frames were not established for every edit."
+    },
+    {
+      "interval_seconds": [
+        990,
+        1003
+      ],
+      "description": "The GUI controls appear and the orange image is adjusted several times. The functional GUI's arrival is counted. Individual slider changes were difficult to identify as settled outcomes."
+    },
+    {
+      "interval_seconds": [
+        1141,
+        1159
+      ],
+      "description": "The editor previews several generated typeface PNGs. A directly paired first distinct PNG is included. Native onset was not resolved for each additional preview."
+    },
+    {
+      "interval_seconds": [
+        1168,
+        1208
+      ],
+      "description": "The adjacent SVG and mesh scripts and additional build output were reviewed. The distinct observed failure and final contour result are included. A few console messages are clipped at the recording edge."
+    }
+  ]
+}

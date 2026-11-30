@@ -1,0 +1,107 @@
+{
+  "case_id": "derbeth-sunpinyin",
+  "input_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+  "review_window_seconds": [
+    0,
+    83.384
+  ],
+  "coverage_method": "The whole study window was sampled every 3 seconds at full view and every 1 second at native resolution in the document area. Native neighboring frames were inspected at text changes found by full-window frame differences in that area. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      0,
+      83.384
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 1.6,
+      "kind": "edit",
+      "description": "The Roman-letter baseline example completes as 'shi' in the document. The preceding frame reads 'sh'.",
+      "preceding_frame_seconds": 1.583,
+      "visible_frame_seconds": 1.6
+    },
+    {
+      "timestamp_seconds": 10.8,
+      "kind": "edit",
+      "description": "The previously blank second line below 'shi' gains the committed character 是 while the SunPinyin list begins to fade.",
+      "preceding_frame_seconds": 10.783,
+      "visible_frame_seconds": 10.8
+    },
+    {
+      "timestamp_seconds": 19.383,
+      "kind": "edit",
+      "description": "The separate-character example commits 十 in the document. The preceding frame only shows 'shi' and its candidates in the IME popup.",
+      "preceding_frame_seconds": 19.367,
+      "visible_frame_seconds": 19.383
+    },
+    {
+      "timestamp_seconds": 22.533,
+      "kind": "edit",
+      "description": "The separate-character example adds 二 to the existing 十, giving 十二 on one line. Previously 二 appeared only in the 'er' candidate list.",
+      "preceding_frame_seconds": 22.517,
+      "visible_frame_seconds": 22.533
+    },
+    {
+      "timestamp_seconds": 28.05,
+      "kind": "edit",
+      "description": "The entire 十二 appears on the second line in one action. The preceding frame has a blank second line and 十二 selected in the 'shi er' popup.",
+      "preceding_frame_seconds": 28.033,
+      "visible_frame_seconds": 28.05
+    },
+    {
+      "timestamp_seconds": 33.35,
+      "kind": "edit",
+      "description": "The third line gains the committed word 事情. Previously 'shi qing' was in the IME popup and the line was blank.",
+      "preceding_frame_seconds": 33.333,
+      "visible_frame_seconds": 33.35
+    },
+    {
+      "timestamp_seconds": 40.033,
+      "kind": "edit",
+      "description": "The cleared document gains 对不起 as a single phrase. The preceding frame shows it only as the first 'dui bu qi' candidate.",
+      "preceding_frame_seconds": 40.017,
+      "visible_frame_seconds": 40.033
+    },
+    {
+      "timestamp_seconds": 48.533,
+      "kind": "edit",
+      "description": "The committed phrase 路上 becomes legible on the first line as the 'lu shang' popup fades. The popup still overlaps the lower stroke of 上 in the preceding frame.",
+      "preceding_frame_seconds": 48.517,
+      "visible_frame_seconds": 48.533
+    },
+    {
+      "timestamp_seconds": 65.167,
+      "kind": "edit",
+      "description": "The second line gains 绿茶 below 路上 after the 'lv cha' candidate is committed. The preceding frame shows an empty second line and 绿茶 inside the IME popup.",
+      "preceding_frame_seconds": 65.15,
+      "visible_frame_seconds": 65.167
+    },
+    {
+      "timestamp_seconds": 70.35,
+      "kind": "edit",
+      "description": "The new punctuation example places 对。 in the document from the 'dui .' candidate. The preceding frame shows the punctuated text only inside the IME list.",
+      "preceding_frame_seconds": 70.333,
+      "visible_frame_seconds": 70.35
+    },
+    {
+      "timestamp_seconds": 73.217,
+      "kind": "edit",
+      "description": "A separate Chinese full stop completes the second 对。 on the first line, alongside the first punctuated example. The second 对 has no punctuation in the preceding frame.",
+      "preceding_frame_seconds": 73.2,
+      "visible_frame_seconds": 73.217
+    },
+    {
+      "timestamp_seconds": 78.067,
+      "kind": "edit",
+      "description": "The second line adds a narrow ASCII period to 对, visibly contrasting with the round Chinese full stops in the first line. The preceding frame shows 对 alone on the second line.",
+      "preceding_frame_seconds": 78.05,
+      "visible_frame_seconds": 78.067
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 79.933,
+      "description": "The ASCII-punctuated fragment is duplicated on the same line after selection. This might be a distinct copy-and-paste demonstration, but the result repeats the just-shown input example."
+    }
+  ]
+}

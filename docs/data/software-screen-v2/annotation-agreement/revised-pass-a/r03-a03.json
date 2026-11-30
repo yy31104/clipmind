@@ -1,0 +1,278 @@
+{
+  "case_id": "r03-a03",
+  "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+  "review_window_seconds": [
+    0,
+    1242.133333
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Reviewed the original study window under rules.md and rules-clarified.md. Viewed a visual source sweep every 5 seconds from 0 to 1240 and the terminal native frame at 1242.066667. Compared selected native frames around readable command output, state changes, and edits. The ra through rk sheets and their clock indexes preserve these checks. The source has gaps between some successive presented frames.",
+  "coverage_intervals": [
+    [
+      0,
+      1242.133333
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 0.333333,
+      "kind": "new_information",
+      "description": "The browser first exposes the C course landing page and its lesson outline after the recording console is cleared from view.",
+      "preceding_frame_seconds": 0.266667,
+      "visible_frame_seconds": 0.333333
+    },
+    {
+      "timestamp_seconds": 120.066667,
+      "kind": "new_information",
+      "description": "Keyboard Shortcuts shows that menu access keys are disabled while the separate F10 menu shortcut is enabled.",
+      "preceding_frame_seconds": 120,
+      "visible_frame_seconds": 120.066667
+    },
+    {
+      "timestamp_seconds": 136.533333,
+      "kind": "failure",
+      "description": "The attempted was jetzt command produces a command-not-found diagnostic and suggested packages.",
+      "preceding_frame_seconds": 136.466667,
+      "visible_frame_seconds": 136.533333
+    },
+    {
+      "timestamp_seconds": 151.266667,
+      "kind": "result",
+      "description": "The first pwd command prints the home directory path.",
+      "preceding_frame_seconds": 150.733333,
+      "visible_frame_seconds": 151.266667
+    },
+    {
+      "timestamp_seconds": 233.533333,
+      "kind": "result",
+      "description": "After cd, the terminal prompt first shows the course directory as the current working directory.",
+      "preceding_frame_seconds": 232.4,
+      "visible_frame_seconds": 233.533333
+    },
+    {
+      "timestamp_seconds": 243.866667,
+      "kind": "result",
+      "description": "The second pwd command displays the full absolute path to the course directory.",
+      "preceding_frame_seconds": 243.8,
+      "visible_frame_seconds": 243.866667
+    },
+    {
+      "timestamp_seconds": 250.6,
+      "kind": "result",
+      "description": "The initial course-directory ls prints lesson1, lesson4, mooc, test, and tmp.",
+      "preceding_frame_seconds": 250.333333,
+      "visible_frame_seconds": 250.6
+    },
+    {
+      "timestamp_seconds": 273.866667,
+      "kind": "result",
+      "description": "The refreshed listing explicitly shows the new lesson2 directory after mkdir.",
+      "preceding_frame_seconds": 273.8,
+      "visible_frame_seconds": 273.866667
+    },
+    {
+      "timestamp_seconds": 279.2,
+      "kind": "result",
+      "description": "The prompt first shows the newly entered lesson2 directory.",
+      "preceding_frame_seconds": 278.666667,
+      "visible_frame_seconds": 279.2
+    },
+    {
+      "timestamp_seconds": 303.533333,
+      "kind": "failure",
+      "description": "Launching emacs reports that the program is missing and lists installable alternatives including emacs23.",
+      "preceding_frame_seconds": 303.466667,
+      "visible_frame_seconds": 303.533333
+    },
+    {
+      "timestamp_seconds": 332,
+      "kind": "new_information",
+      "description": "The package installation command reaches the sudo authentication prompt.",
+      "preceding_frame_seconds": 331.933333,
+      "visible_frame_seconds": 332
+    },
+    {
+      "timestamp_seconds": 338.466667,
+      "kind": "result",
+      "description": "The Emacs installation output first shows its last generated startup file. The shell prompt returns immediately afterward.",
+      "preceding_frame_seconds": 337.933333,
+      "visible_frame_seconds": 338.466667
+    },
+    {
+      "timestamp_seconds": 371.4,
+      "kind": "result",
+      "description": "The installed terminal Emacs opens a buffer named hello.c and marks it as a new file.",
+      "preceding_frame_seconds": 371.333333,
+      "visible_frame_seconds": 371.4
+    },
+    {
+      "timestamp_seconds": 453,
+      "kind": "edit",
+      "description": "The first usable C directive is completed with the closing bracket on #include <stdio.h>.",
+      "preceding_frame_seconds": 452.866667,
+      "visible_frame_seconds": 453
+    },
+    {
+      "timestamp_seconds": 511.4,
+      "kind": "edit",
+      "description": "The closing brace completes main with argc, argv and a return code of zero.",
+      "preceding_frame_seconds": 510.933333,
+      "visible_frame_seconds": 511.4
+    },
+    {
+      "timestamp_seconds": 597.8,
+      "kind": "edit",
+      "description": "The complete printf statement adds a greeting that formats argv[0] as the executable name.",
+      "preceding_frame_seconds": 597.733333,
+      "visible_frame_seconds": 597.8
+    },
+    {
+      "timestamp_seconds": 626.066667,
+      "kind": "result",
+      "description": "Emacs displays Wrote followed by the path to lesson2/hello.c after the first source save.",
+      "preceding_frame_seconds": 623.333333,
+      "visible_frame_seconds": 626.066667
+    },
+    {
+      "timestamp_seconds": 761.866667,
+      "kind": "edit",
+      "description": "The makefile completes the dependency rule declaring hello as the target and hello.c as its prerequisite.",
+      "preceding_frame_seconds": 761.8,
+      "visible_frame_seconds": 761.866667
+    },
+    {
+      "timestamp_seconds": 779.733333,
+      "kind": "edit",
+      "description": "The indented make recipe completes gcc hello.c -o hello, producing the intended output name.",
+      "preceding_frame_seconds": 779.6,
+      "visible_frame_seconds": 779.733333
+    },
+    {
+      "timestamp_seconds": 787.6,
+      "kind": "result",
+      "description": "Emacs displays Wrote followed by the path to the lesson2 makefile.",
+      "preceding_frame_seconds": 786.866667,
+      "visible_frame_seconds": 787.6
+    },
+    {
+      "timestamp_seconds": 838.466667,
+      "kind": "result",
+      "description": "The compilation buffer first reports Compilation finished with exit 0 for the build that runs gcc hello.c -o hello.",
+      "preceding_frame_seconds": 837.266667,
+      "visible_frame_seconds": 838.466667
+    },
+    {
+      "timestamp_seconds": 895.866667,
+      "kind": "result",
+      "description": "The first ./hello invocation prints a greeting and identifies its own executable name.",
+      "preceding_frame_seconds": 892.666667,
+      "visible_frame_seconds": 895.866667
+    },
+    {
+      "timestamp_seconds": 915,
+      "kind": "edit",
+      "description": "The C source adds the complete int i declaration for the argument loop.",
+      "preceding_frame_seconds": 914.666667,
+      "visible_frame_seconds": 915
+    },
+    {
+      "timestamp_seconds": 1006.133333,
+      "kind": "edit",
+      "description": "The parameter loop is complete after the printf statement ends with the semicolon. It prints each argument number and argv[i].",
+      "preceding_frame_seconds": 1005.6,
+      "visible_frame_seconds": 1006.133333
+    },
+    {
+      "timestamp_seconds": 1016.733333,
+      "kind": "result",
+      "description": "Emacs confirms the save of the revised hello.c containing the parameter loop.",
+      "preceding_frame_seconds": 1016.666667,
+      "visible_frame_seconds": 1016.733333
+    },
+    {
+      "timestamp_seconds": 1041.466667,
+      "kind": "result",
+      "description": "The minibuffer shows Shell command succeeded with no output immediately after rm hello.",
+      "preceding_frame_seconds": 1041.4,
+      "visible_frame_seconds": 1041.466667
+    },
+    {
+      "timestamp_seconds": 1058.333333,
+      "kind": "result",
+      "description": "The updated source build finishes, and the new compilation panel status is exit 0.",
+      "preceding_frame_seconds": 1058.266667,
+      "visible_frame_seconds": 1058.333333
+    },
+    {
+      "timestamp_seconds": 1089.933333,
+      "kind": "result",
+      "description": "The first run of the revised program prints three numbered arguments: das, sind, and parameter.",
+      "preceding_frame_seconds": 1089.866667,
+      "visible_frame_seconds": 1089.933333
+    },
+    {
+      "timestamp_seconds": 1220.933333,
+      "kind": "result",
+      "description": "After returning to the terminal, ls lists the executable, hello.c, the backup hello.c~, and makefile.",
+      "preceding_frame_seconds": 1220.866667,
+      "visible_frame_seconds": 1220.933333
+    },
+    {
+      "timestamp_seconds": 1231.4,
+      "kind": "result",
+      "description": "The shell run with new inputs prints the greeting and two numbered arguments, mit and parametern.",
+      "preceding_frame_seconds": 1231.2,
+      "visible_frame_seconds": 1231.4
+    }
+  ],
+  "uncertain_events": [
+    {
+      "interval_seconds": [
+        0,
+        0.333333
+      ],
+      "description": "Recorder startup warnings are already present on the first source frame. Their onset precedes the visible course walkthrough."
+    },
+    {
+      "interval_seconds": [
+        120.066667,
+        125
+      ],
+      "description": "The shortcuts dialog reveals existing values. No before/after checkbox change was visible."
+    },
+    {
+      "interval_seconds": [
+        272.2,
+        282.333333
+      ],
+      "description": "mkdir itself returns a prompt and is confirmed by the later listing. The first ls inside lesson2 also returns without entries. The verified directory creation is counted once."
+    },
+    {
+      "interval_seconds": [
+        378.8,
+        390.066667
+      ],
+      "description": "A complete demonstration sentence is visible in the new buffer and then erased before the C code. It is unclear whether to treat it as an independent usable edit."
+    },
+    {
+      "interval_seconds": [
+        437,
+        445
+      ],
+      "description": "A transient auto-saving notice appears while the sample buffer is empty. The actual save of the C source has a distinct file-write confirmation later."
+    },
+    {
+      "interval_seconds": [
+        944,
+        1006.133333
+      ],
+      "description": "The loop exists briefly with an empty body while the parameter output is built. Only the usable loop with its completed body is counted."
+    },
+    {
+      "interval_seconds": [
+        1241.4,
+        1242.133333
+      ],
+      "description": "The recording console returns and repeats startup text from the opening frame."
+    }
+  ]
+}

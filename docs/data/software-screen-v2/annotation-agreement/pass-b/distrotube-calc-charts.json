@@ -1,0 +1,122 @@
+{
+  "case_id": "distrotube-calc-charts",
+  "input_sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+  "review_window_seconds": [
+    0,
+    110.0
+  ],
+  "coverage_method": "The whole window was inspected in 3-second overview samples and through full-window scene changes, native table and plot differences, dense review of the early table reveal and wizard closure, and half-second checks of preview changes around 68–82.5 seconds. Candidate onset times use neighboring native presentation frames. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      0,
+      110.0
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 4.517,
+      "kind": "result",
+      "description": "Eight additional distribution and 12-month count rows appear as one crossfaded reveal, filling rows 6–13. The preceding frame has only a very faint first trace of those rows and the two initial rows remain the readable table.",
+      "preceding_frame_seconds": 4.5,
+      "visible_frame_seconds": 4.517
+    },
+    {
+      "timestamp_seconds": 27.95,
+      "kind": "result",
+      "description": "The selected distribution data first renders as a vertical column chart with the Column B legend. The preceding frame shows the empty spreadsheet area where the chart appears.",
+      "preceding_frame_seconds": 27.933,
+      "visible_frame_seconds": 27.95
+    },
+    {
+      "timestamp_seconds": 44.333,
+      "kind": "result",
+      "description": "The preview redraws as horizontal bars with distro names along the vertical axis. The preceding frame highlights Bar in the wizard while still showing the previous vertical chart.",
+      "preceding_frame_seconds": 44.317,
+      "visible_frame_seconds": 44.333
+    },
+    {
+      "timestamp_seconds": 53.767,
+      "kind": "result",
+      "description": "The preview becomes a pie chart with ten colored wedges. The preceding frame has Pie selected but the plot still shows vertical columns.",
+      "preceding_frame_seconds": 53.75,
+      "visible_frame_seconds": 53.767
+    },
+    {
+      "timestamp_seconds": 68.5,
+      "kind": "result",
+      "description": "A filled blue area chart replaces the pie as the Area preview renders. The preceding frame has Area chosen while the visible graph is the pie.",
+      "preceding_frame_seconds": 68.483,
+      "visible_frame_seconds": 68.5
+    },
+    {
+      "timestamp_seconds": 70.7,
+      "kind": "result",
+      "description": "Line mode renders the values as individual blue square markers with no connecting lines. The preceding frame still shows the area fill.",
+      "preceding_frame_seconds": 70.683,
+      "visible_frame_seconds": 70.7
+    },
+    {
+      "timestamp_seconds": 74.667,
+      "kind": "result",
+      "description": "The 3D Lines variant replaces the individual markers with a wide blue ribbon and perspective axes.",
+      "preceding_frame_seconds": 74.65,
+      "visible_frame_seconds": 74.667
+    },
+    {
+      "timestamp_seconds": 78.867,
+      "kind": "result",
+      "description": "The graph becomes a Bubble preview with blue circles of varying size along a rising diagonal. The preceding frame still shows the 3D blue ribbon.",
+      "preceding_frame_seconds": 78.85,
+      "visible_frame_seconds": 78.867
+    },
+    {
+      "timestamp_seconds": 82.417,
+      "kind": "result",
+      "description": "The Net Points Only preview renders a radial grid and separate square markers. The preceding frame still shows the row of bubbles.",
+      "preceding_frame_seconds": 82.4,
+      "visible_frame_seconds": 82.417
+    },
+    {
+      "timestamp_seconds": 86.75,
+      "kind": "result",
+      "description": "Net Points and Lines joins the radar markers with a blue outline while retaining the square markers. The preceding frame shows only separate points.",
+      "preceding_frame_seconds": 86.733,
+      "visible_frame_seconds": 86.75
+    },
+    {
+      "timestamp_seconds": 88.983,
+      "kind": "result",
+      "description": "The radial chart redraws as a blue outline with no square markers. The preceding frame still has markers on the outline.",
+      "preceding_frame_seconds": 88.967,
+      "visible_frame_seconds": 88.983
+    },
+    {
+      "timestamp_seconds": 90.617,
+      "kind": "result",
+      "description": "The Net Filled variant renders the interior of the radar outline in blue. Previously the background showed through the unfilled outline.",
+      "preceding_frame_seconds": 90.6,
+      "visible_frame_seconds": 90.617
+    },
+    {
+      "timestamp_seconds": 100.85,
+      "kind": "result",
+      "description": "The chart wizard disappears after Finish and the embedded column chart remains in the spreadsheet with all ten bars and the Column B legend. The preceding frame retains a faint overlay from the wizard.",
+      "preceding_frame_seconds": 100.833,
+      "visible_frame_seconds": 100.85
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 13.917,
+      "description": "A highlighted data range also produces Calc status statistics. Selection display is central, and the values may be incidental to preparing the chart."
+    },
+    {
+      "timestamp_seconds": 50.567,
+      "description": "A return to the default column preview repeats the earlier chart result."
+    },
+    {
+      "timestamp_seconds": 97.65,
+      "description": "A second return to the default column preview repeats the earlier chart. The later wizard closure is recorded as the final committed result."
+    }
+  ]
+}

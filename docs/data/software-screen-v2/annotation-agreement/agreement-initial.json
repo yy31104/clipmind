@@ -1,0 +1,1239 @@
+{
+  "minimum_f1": 0.85,
+  "tolerance_seconds": 1,
+  "expected_recordings": 8,
+  "source_manifest_sha256": "ea7e4345da991df29490fee1e09e32f75d59becf8301dde379d6f9788e3918f7",
+  "annotation_rules_sha256": "166f4eb034576ddd926db822cbc30620af3af12032e00e3e9731358e1bcfb6d9",
+  "unpaired": [],
+  "cases": [
+    {
+      "case_id": "software-gimp",
+      "pass_a_count": 8,
+      "pass_b_count": 7,
+      "pass_a_sha256": "e18006f8e54639bd6bb2defa66d0c21cbddc5f3102a813310e33cbf875f318d2",
+      "pass_b_sha256": "2674f028668104f278292c6e0a6fcf32aacef3ebc81d8b90e2dccc657708218a",
+      "matched": 7,
+      "f1": 0.9333333333333333,
+      "pairs": [
+        [
+          11.424,
+          11.424
+        ],
+        [
+          44.727,
+          44.727
+        ],
+        [
+          70.455,
+          70.455
+        ],
+        [
+          86.758,
+          86.758
+        ],
+        [
+          94.152,
+          94.152
+        ],
+        [
+          152.303,
+          152.303
+        ],
+        [
+          187.606,
+          188.455
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 188.455,
+          "kind": "edit",
+          "description": "The two-image layer reaches its adjusted position on the white canvas, leaving an even top and side margin and showing the lower caption. The preceding frame shows the layer before its final visible placement.",
+          "preceding_frame_seconds": 188.424,
+          "visible_frame_seconds": 188.455
+        }
+      ],
+      "b_only": []
+    },
+    {
+      "case_id": "software-live-kotlin",
+      "pass_a_count": 39,
+      "pass_b_count": 63,
+      "pass_a_sha256": "c47b26c1cdaab575b52f65aad74081fa9930f1d3128a44dc979457a26d8c412a",
+      "pass_b_sha256": "83baf65d7c7adfe2624a906a8b18b2f56135f4bb13939603aeaeab70d324835a",
+      "matched": 32,
+      "f1": 0.6274509803921569,
+      "pairs": [
+        [
+          255.22,
+          255.22
+        ],
+        [
+          262.2,
+          262.2
+        ],
+        [
+          275.62,
+          275.62
+        ],
+        [
+          286.42,
+          286.42
+        ],
+        [
+          298.02,
+          298.02
+        ],
+        [
+          353.7,
+          354.0
+        ],
+        [
+          375.26,
+          375.7
+        ],
+        [
+          383.86,
+          383.86
+        ],
+        [
+          451.38,
+          451.38
+        ],
+        [
+          457.2,
+          458.0
+        ],
+        [
+          462.7,
+          462.64
+        ],
+        [
+          468.26,
+          468.26
+        ],
+        [
+          541.3,
+          542.0
+        ],
+        [
+          642.98,
+          642.98
+        ],
+        [
+          646.22,
+          646.22
+        ],
+        [
+          667.12,
+          668.02
+        ],
+        [
+          689.38,
+          690.34
+        ],
+        [
+          698.3,
+          698.3
+        ],
+        [
+          834.68,
+          834.06
+        ],
+        [
+          836.1,
+          836.1
+        ],
+        [
+          903.76,
+          903.76
+        ],
+        [
+          944.22,
+          944.22
+        ],
+        [
+          981.1,
+          980.44
+        ],
+        [
+          989.26,
+          989.26
+        ],
+        [
+          1053.56,
+          1053.56
+        ],
+        [
+          1074.18,
+          1074.18
+        ],
+        [
+          1079.84,
+          1079.84
+        ],
+        [
+          1107.72,
+          1107.72
+        ],
+        [
+          1131.48,
+          1131.48
+        ],
+        [
+          1141.04,
+          1141.04
+        ],
+        [
+          1164.62,
+          1164.62
+        ],
+        [
+          1207.82,
+          1207.82
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 337.12,
+          "kind": "result",
+          "description": "Gradle reports BUILD SUCCESSFUL after the first live-coding exercise ends.",
+          "preceding_frame_seconds": 337.1,
+          "visible_frame_seconds": 337.12
+        },
+        {
+          "timestamp_seconds": 452.04,
+          "kind": "new_information",
+          "description": "The project preview switches to the different white contour artwork in 0.png.",
+          "preceding_frame_seconds": 452.02,
+          "visible_frame_seconds": 452.04
+        },
+        {
+          "timestamp_seconds": 633.56,
+          "kind": "new_information",
+          "description": "The mesh viewer first reveals the yellow-orange tubular contour model on a purple 3D background.",
+          "preceding_frame_seconds": 633.54,
+          "visible_frame_seconds": 633.56
+        },
+        {
+          "timestamp_seconds": 904.96,
+          "kind": "result",
+          "description": "The green leaf image appears underneath the new centered LGM2026 overlay, which remains horizontal while Camera2D moves the image.",
+          "preceding_frame_seconds": 904.94,
+          "visible_frame_seconds": 904.96
+        },
+        {
+          "timestamp_seconds": 1083.38,
+          "kind": "result",
+          "description": "Adjusting the halftone controls first makes the colored screen dots visibly coarser behind the white title.",
+          "preceding_frame_seconds": 1083.36,
+          "visible_frame_seconds": 1083.38
+        },
+        {
+          "timestamp_seconds": 1113.34,
+          "kind": "new_information",
+          "description": "The font-to-image script first reveals its rendering imports and renderTarget setup in the editor.",
+          "preceding_frame_seconds": 1113.32,
+          "visible_frame_seconds": 1113.34
+        },
+        {
+          "timestamp_seconds": 1181.88,
+          "kind": "failure",
+          "description": "The SVG-to-mesh run reports BUILD FAILED. The expanded console later shows the main task's Java process exited unsuccessfully.",
+          "preceding_frame_seconds": 1181.86,
+          "visible_frame_seconds": 1181.88
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 314.72,
+          "kind": "edit",
+          "description": "The editor shows the completed time-driven radius expression val r = 250.0 + sin(seconds) * 50.0.",
+          "preceding_frame_seconds": 314.0,
+          "visible_frame_seconds": 314.72
+        },
+        {
+          "timestamp_seconds": 326.94,
+          "kind": "result",
+          "description": "The circle call uses r as its radius and the running white circle starts varying in size. Nearby frames show the same circle at visibly different sizes.",
+          "preceding_frame_seconds": 326.04,
+          "visible_frame_seconds": 326.94
+        },
+        {
+          "timestamp_seconds": 561.14,
+          "kind": "edit",
+          "description": "The drop handler now turns the first dropped text into a File and uses f.exists() as its guard.",
+          "preceding_frame_seconds": 560.22,
+          "visible_frame_seconds": 561.14
+        },
+        {
+          "timestamp_seconds": 571.04,
+          "kind": "edit",
+          "description": "The guarded drop handler replaces img with loadImage(f.absolutePath), resolving its previously incomplete argument.",
+          "preceding_frame_seconds": 570.8,
+          "visible_frame_seconds": 571.04
+        },
+        {
+          "timestamp_seconds": 571.6,
+          "kind": "edit",
+          "description": "The handler contains img.destroy() before replacing the image buffer and the revised code is launched.",
+          "preceding_frame_seconds": 571.5,
+          "visible_frame_seconds": 571.6
+        },
+        {
+          "timestamp_seconds": 577.48,
+          "kind": "failure",
+          "description": "The revised drop-handling attempt ends in a red BUILD FAILED result for P00_LGM.",
+          "preceding_frame_seconds": 577.46,
+          "visible_frame_seconds": 577.48
+        },
+        {
+          "timestamp_seconds": 609.0,
+          "kind": "new_information",
+          "description": "Scrolling the failed run's console exposes the specific cause, a java.lang.IllegalStateException saying No graphical context has been set up yet.",
+          "preceding_frame_seconds": 606.0,
+          "visible_frame_seconds": 609.0
+        },
+        {
+          "timestamp_seconds": 621.74,
+          "kind": "new_information",
+          "description": "A separate 3D viewer briefly shows a gold wire-like mesh over a blue background. The recording returns to this already-visible object near the end.",
+          "preceding_frame_seconds": 621.72,
+          "visible_frame_seconds": 621.74
+        },
+        {
+          "timestamp_seconds": 676.3,
+          "kind": "result",
+          "description": "The later run demonstrates the new camera control by rotating the leaf image away from its horizontal and vertical canvas axes, exposing black corners.",
+          "preceding_frame_seconds": 674.18,
+          "visible_frame_seconds": 676.3
+        },
+        {
+          "timestamp_seconds": 744.0,
+          "kind": "edit",
+          "description": "The editor shows a completed val fx1 = Perturb() declaration for the first image filter.",
+          "preceding_frame_seconds": 719.9,
+          "visible_frame_seconds": 744.0
+        },
+        {
+          "timestamp_seconds": 758.0,
+          "kind": "new_information",
+          "description": "The project reveals an SVG source in the editor with XML path elements for the vector artwork.",
+          "preceding_frame_seconds": 747.68,
+          "visible_frame_seconds": 758.0
+        },
+        {
+          "timestamp_seconds": 798.0,
+          "kind": "edit",
+          "description": "The typography setup now points loadFont to a font file in data/fonts and specifies a 400.0 size.",
+          "preceding_frame_seconds": 797.0,
+          "visible_frame_seconds": 798.0
+        },
+        {
+          "timestamp_seconds": 815.0,
+          "kind": "edit",
+          "description": "The render callback now contains the completed drawer.text call for LGM2026 with explicit x and y coordinates.",
+          "preceding_frame_seconds": 813.94,
+          "visible_frame_seconds": 815.0
+        },
+        {
+          "timestamp_seconds": 834.68,
+          "kind": "result",
+          "description": "The live preview first renders the large white LGM2026 title at the bottom of the black canvas.",
+          "preceding_frame_seconds": 834.66,
+          "visible_frame_seconds": 834.68
+        },
+        {
+          "timestamp_seconds": 896.86,
+          "kind": "edit",
+          "description": "The AFTER_DRAW extension now contains the writer block with both horizontalAlign and verticalAlign set to 0.5 and the LGM2026 text call.",
+          "preceding_frame_seconds": 896.76,
+          "visible_frame_seconds": 896.86
+        },
+        {
+          "timestamp_seconds": 939.76,
+          "kind": "edit",
+          "description": "The Post extension now contains a completed lambda that sends its input and output to fx1.apply.",
+          "preceding_frame_seconds": 939.04,
+          "visible_frame_seconds": 939.76
+        },
+        {
+          "timestamp_seconds": 967.0,
+          "kind": "edit",
+          "description": "The program declares GUI() and installs it as an extension.",
+          "preceding_frame_seconds": 959.06,
+          "visible_frame_seconds": 967.0
+        },
+        {
+          "timestamp_seconds": 996.6,
+          "kind": "result",
+          "description": "The expanded Perturb controls are visible as the first parameter adjustment changes the shape of the distorted orange contours behind the title.",
+          "preceding_frame_seconds": 996.58,
+          "visible_frame_seconds": 996.6
+        },
+        {
+          "timestamp_seconds": 1025.14,
+          "kind": "edit",
+          "description": "A second image filter is declared as ColorCorrection.",
+          "preceding_frame_seconds": 1020.34,
+          "visible_frame_seconds": 1025.14
+        },
+        {
+          "timestamp_seconds": 1045.32,
+          "kind": "edit",
+          "description": "A third image filter is declared as CMYKHalftone.",
+          "preceding_frame_seconds": 1027.08,
+          "visible_frame_seconds": 1045.32
+        },
+        {
+          "timestamp_seconds": 1067.68,
+          "kind": "edit",
+          "description": "The GUI registers the three filter objects so their controls can be displayed.",
+          "preceding_frame_seconds": 1063.74,
+          "visible_frame_seconds": 1067.68
+        },
+        {
+          "timestamp_seconds": 1072.26,
+          "kind": "edit",
+          "description": "The postprocessing callback now applies the composed fx chain to the rendered image.",
+          "preceding_frame_seconds": 1067.68,
+          "visible_frame_seconds": 1072.26
+        },
+        {
+          "timestamp_seconds": 1084.64,
+          "kind": "result",
+          "description": "The background becomes a high-contrast dotted halftone with cyan, magenta and yellow component marks on black. The white title remains visible.",
+          "preceding_frame_seconds": 1079.84,
+          "visible_frame_seconds": 1084.64
+        },
+        {
+          "timestamp_seconds": 1117.64,
+          "kind": "new_information",
+          "description": "A prewritten font-to-images program is now visible, with render target setup and a loop over the fonts folder.",
+          "preceding_frame_seconds": 1107.72,
+          "visible_frame_seconds": 1117.64
+        },
+        {
+          "timestamp_seconds": 1119.66,
+          "kind": "new_information",
+          "description": "A separate SVG-to-mesh program is visible. The shown source reads SVG paths and constructs mesh geometry.",
+          "preceding_frame_seconds": 1119.64,
+          "visible_frame_seconds": 1119.66
+        },
+        {
+          "timestamp_seconds": 1123.88,
+          "kind": "new_information",
+          "description": "The images-to-SVG example now shows prewritten Perturb settings and input image processing.",
+          "preceding_frame_seconds": 1121.32,
+          "visible_frame_seconds": 1123.88
+        },
+        {
+          "timestamp_seconds": 1134.58,
+          "kind": "result",
+          "description": "The font-to-images run reports BUILD SUCCESSFUL in the console.",
+          "preceding_frame_seconds": 1134.56,
+          "visible_frame_seconds": 1134.58
+        },
+        {
+          "timestamp_seconds": 1142.24,
+          "kind": "result",
+          "description": "The IDE loads a narrow-lettered LGM2026 PNG in its image preview, showing the corresponding raster file after the earlier live preview.",
+          "preceding_frame_seconds": 1142.22,
+          "visible_frame_seconds": 1142.24
+        },
+        {
+          "timestamp_seconds": 1143.1,
+          "kind": "result",
+          "description": "Another output PNG displays a rounder and heavier LGM2026 font treatment.",
+          "preceding_frame_seconds": 1142.92,
+          "visible_frame_seconds": 1143.1
+        },
+        {
+          "timestamp_seconds": 1169.16,
+          "kind": "result",
+          "description": "The images-to-SVG run reports BUILD SUCCESSFUL in the console once the pink preview closes.",
+          "preceding_frame_seconds": 1169.12,
+          "visible_frame_seconds": 1169.16
+        },
+        {
+          "timestamp_seconds": 1185.16,
+          "kind": "failure",
+          "description": "The SVG-to-mesh execution ends with a red failure for P22_svg_to_mesh and reports a nonzero Java exit.",
+          "preceding_frame_seconds": 1181.68,
+          "visible_frame_seconds": 1185.16
+        }
+      ]
+    },
+    {
+      "case_id": "mucad-parametric-bricks",
+      "pass_a_count": 40,
+      "pass_b_count": 44,
+      "pass_a_sha256": "4fe1d2d8c9230a86829547cc44bbeb9b82367d36b501578aafa04b17d763ce7d",
+      "pass_b_sha256": "38700e04f18ded19f81ab133aa3fe53088e0700e0eefbd0f272a144afadb79d6",
+      "matched": 34,
+      "f1": 0.8095238095238095,
+      "pairs": [
+        [
+          2.733333,
+          2.733333333
+        ],
+        [
+          3.666667,
+          3.666666667
+        ],
+        [
+          7.433333,
+          7.433333333
+        ],
+        [
+          9.9,
+          9.9
+        ],
+        [
+          11.5,
+          11.5
+        ],
+        [
+          16.8,
+          16.8
+        ],
+        [
+          18.7,
+          18.7
+        ],
+        [
+          26.4,
+          26.4
+        ],
+        [
+          31.266667,
+          31.266666667
+        ],
+        [
+          41.766667,
+          41.766666667
+        ],
+        [
+          49.7,
+          49.7
+        ],
+        [
+          62.4,
+          62.4
+        ],
+        [
+          65.2,
+          65.2
+        ],
+        [
+          80.633333,
+          80.633333333
+        ],
+        [
+          87.666667,
+          87.666666667
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          112.366667,
+          112.366666667
+        ],
+        [
+          113.933333,
+          113.933333333
+        ],
+        [
+          116.333333,
+          116.333333333
+        ],
+        [
+          129.8,
+          129.8
+        ],
+        [
+          136.5,
+          136.5
+        ],
+        [
+          156.4,
+          156.4
+        ],
+        [
+          161.966667,
+          161.966666667
+        ],
+        [
+          193.5,
+          192.633333333
+        ],
+        [
+          211.0,
+          211.0
+        ],
+        [
+          214.633333,
+          214.633333333
+        ],
+        [
+          216.033333,
+          216.033333333
+        ],
+        [
+          220.0,
+          220.0
+        ],
+        [
+          224.333333,
+          224.333333333
+        ],
+        [
+          226.633333,
+          226.033333333
+        ],
+        [
+          229.933333,
+          230.266666667
+        ],
+        [
+          235.933333,
+          235.933333333
+        ],
+        [
+          236.166667,
+          236.166666667
+        ],
+        [
+          236.366667,
+          236.366666667
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 14.3,
+          "kind": "edit",
+          "description": "The editor completes the brick width formula using four times SPACING minus TOLERANCE.",
+          "preceding_frame_seconds": 14.266667,
+          "visible_frame_seconds": 14.3
+        },
+        {
+          "timestamp_seconds": 78.766667,
+          "kind": "failure",
+          "description": "The evaluator reports 'Invalid operator: Workpiece(Sketch)' while the cap definition is being added.",
+          "preceding_frame_seconds": 78.733333,
+          "visible_frame_seconds": 78.766667
+        },
+        {
+          "timestamp_seconds": 107.766667,
+          "kind": "failure",
+          "description": "The completed distribute_grid call fails evaluation with 'cannot find initialization for those arguments'.",
+          "preceding_frame_seconds": 107.733333,
+          "visible_frame_seconds": 107.766667
+        },
+        {
+          "timestamp_seconds": 108.466667,
+          "kind": "edit",
+          "description": "The revised knob distribution statement evaluates successfully and the closed body returns.",
+          "preceding_frame_seconds": 108.433333,
+          "visible_frame_seconds": 108.466667
+        },
+        {
+          "timestamp_seconds": 170.1,
+          "kind": "edit",
+          "description": "The knob definition now uses the custom array directly with extrusion. The visibly overlaid excess knob shapes around the base disappear.",
+          "preceding_frame_seconds": 170.066667,
+          "visible_frame_seconds": 170.1
+        },
+        {
+          "timestamp_seconds": 180,
+          "kind": "edit",
+          "description": "The reusable array operation now uses SPACING internally and both call sites evaluate with two arguments.",
+          "preceding_frame_seconds": 179.966667,
+          "visible_frame_seconds": 180
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 21.9,
+          "kind": "edit",
+          "description": "The rectangle becomes a named rect assignment, retaining it for later operations and clearing the emitted rectangle from the preview. The preceding output is still a filled rectangle.",
+          "preceding_frame_seconds": 21.866666667,
+          "visible_frame_seconds": 21.9
+        },
+        {
+          "timestamp_seconds": 29.766666667,
+          "kind": "edit",
+          "description": "The std::ops::buffer import takes effect. The code shows the full import and the Diagnostics panel clears, leaving the frame assignment available for use.",
+          "preceding_frame_seconds": 29.733333333,
+          "visible_frame_seconds": 29.766666667
+        },
+        {
+          "timestamp_seconds": 169.066666667,
+          "kind": "result",
+          "description": "During the switch to the array helper for top studs, the compiled result spreads studs beyond the body. The new arrangement is visible outside the edges of the brick.",
+          "preceding_frame_seconds": 169.033333333,
+          "visible_frame_seconds": 169.066666667
+        },
+        {
+          "timestamp_seconds": 173.133333333,
+          "kind": "result",
+          "description": "With the spacing constant inside the helper and the two-argument stud array call, the preview shows twelve properly placed studs within the cap footprint again.",
+          "preceding_frame_seconds": 173.1,
+          "visible_frame_seconds": 173.133333333
+        },
+        {
+          "timestamp_seconds": 184.2,
+          "kind": "result",
+          "description": "Changing rows to 2 resizes both the brick body and the underside grid to three supports. The preceding preview has six underside rings on the larger body.",
+          "preceding_frame_seconds": 184.166666667,
+          "visible_frame_seconds": 184.2
+        },
+        {
+          "timestamp_seconds": 187.066666667,
+          "kind": "result",
+          "description": "Changing columns to 5 lengthens the 3-row base and its stud layout. The preceding frame has the shorter 4-column brick.",
+          "preceding_frame_seconds": 187.033333333,
+          "visible_frame_seconds": 187.066666667
+        },
+        {
+          "timestamp_seconds": 204.866666667,
+          "kind": "edit",
+          "description": "The geometry body is moved into the Brick part, replacing the empty parameterized part body. The renderer remains empty until the part is called.",
+          "preceding_frame_seconds": 204.8,
+          "visible_frame_seconds": 204.866666667
+        },
+        {
+          "timestamp_seconds": 207.766666667,
+          "kind": "failure",
+          "description": "The attempted Brick call produces the explicit evaluation error 'Workbench Brick cannot find initialization for those arguments'. The preceding error is only the unresolved partial identifier Bri.",
+          "preceding_frame_seconds": 207.733333333,
+          "visible_frame_seconds": 207.766666667
+        },
+        {
+          "timestamp_seconds": 226.633333333,
+          "kind": "result",
+          "description": "Expanding the grid spacing along one axis separates the crowded rows of generated bricks. The preceding render has visibly touching and overlapping rows.",
+          "preceding_frame_seconds": 226.6,
+          "visible_frame_seconds": 226.633333333
+        },
+        {
+          "timestamp_seconds": 237.666666667,
+          "kind": "result",
+          "description": "The browser download panel starts showing brick-qr.png as a completed 27.9 KB PNG, separate from the STL exports. The preceding frame has no readable PNG download item.",
+          "preceding_frame_seconds": 237.633333333,
+          "visible_frame_seconds": 237.666666667
+        }
+      ]
+    },
+    {
+      "case_id": "ocdp-inkscape",
+      "pass_a_count": 21,
+      "pass_b_count": 18,
+      "pass_a_sha256": "237e8b3533dcd9207eacb561aecde8203f747567dea222eb04ab56aeb58e1d7a",
+      "pass_b_sha256": "1da8c04c9626d45f406fa6e7ea3832056ec21e3481cc26889f1e619d47db8eff",
+      "matched": 18,
+      "f1": 0.9230769230769231,
+      "pairs": [
+        [
+          50.667,
+          50.667
+        ],
+        [
+          57.967,
+          57.967
+        ],
+        [
+          74.333,
+          74.333
+        ],
+        [
+          89.667,
+          89.667
+        ],
+        [
+          110.433,
+          110.433
+        ],
+        [
+          141.7,
+          141.7
+        ],
+        [
+          170.6,
+          170.6
+        ],
+        [
+          207.8,
+          207.8
+        ],
+        [
+          227.867,
+          227.867
+        ],
+        [
+          236.267,
+          236.267
+        ],
+        [
+          236.367,
+          236.333
+        ],
+        [
+          241.2,
+          241.2
+        ],
+        [
+          245.2,
+          245.2
+        ],
+        [
+          273.8,
+          273.8
+        ],
+        [
+          286.9,
+          286.9
+        ],
+        [
+          304.0,
+          304.0
+        ],
+        [
+          310.233,
+          309.333
+        ],
+        [
+          315.533,
+          315.533
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 19.3,
+          "kind": "new_information",
+          "description": "The browser opens a standalone view of the original blue, purple, and pink SVG, exposing the direct SVG resource. The preceding frame shows its embedded preview and file-information page.",
+          "preceding_frame_seconds": 19.267,
+          "visible_frame_seconds": 19.3
+        },
+        {
+          "timestamp_seconds": 117.033,
+          "kind": "new_information",
+          "description": "Expanding `pattern` reveals `outline`, `button`, and `vast` in Layers and Objects, including the existing lock icons on the outline and button. The preceding frame has the group collapsed.",
+          "preceding_frame_seconds": 117,
+          "visible_frame_seconds": 117.033
+        },
+        {
+          "timestamp_seconds": 131.667,
+          "kind": "new_information",
+          "description": "Expanding `dot 3` reveals six separate path entries for the six circles. The previous panel shows just the collapsed `dot 3` group.",
+          "preceding_frame_seconds": 131.633,
+          "visible_frame_seconds": 131.667
+        }
+      ],
+      "b_only": []
+    },
+    {
+      "case_id": "r03-a03",
+      "pass_a_count": 37,
+      "pass_b_count": 35,
+      "pass_a_sha256": "b7cc04d9853cd274491be76386cc275b9ac06f38e53a85d48a9091c7cfa51646",
+      "pass_b_sha256": "ef54ba25813cef4daad07f3cf96681b6bb648904a79c52aa4248aa0b6a13d49c",
+      "matched": 31,
+      "f1": 0.8611111111111112,
+      "pairs": [
+        [
+          0.333333,
+          0.333333333
+        ],
+        [
+          120.066667,
+          120.066666667
+        ],
+        [
+          151.266667,
+          151.266666667
+        ],
+        [
+          233.533333,
+          233.533333333
+        ],
+        [
+          243.866667,
+          243.866666667
+        ],
+        [
+          272.2,
+          272.2
+        ],
+        [
+          273.866667,
+          273.866666667
+        ],
+        [
+          279.2,
+          279.2
+        ],
+        [
+          282.333333,
+          282.333333333
+        ],
+        [
+          303.533333,
+          303.533333333
+        ],
+        [
+          338.866667,
+          338.866666667
+        ],
+        [
+          371.4,
+          371.4
+        ],
+        [
+          453.0,
+          453.0
+        ],
+        [
+          503.6,
+          503.6
+        ],
+        [
+          511.4,
+          511.4
+        ],
+        [
+          597.8,
+          597.8
+        ],
+        [
+          626.066667,
+          626.066666667
+        ],
+        [
+          753.2,
+          753.2
+        ],
+        [
+          761.866667,
+          761.866666667
+        ],
+        [
+          779.733333,
+          779.733333333
+        ],
+        [
+          787.6,
+          787.6
+        ],
+        [
+          793.2,
+          793.2
+        ],
+        [
+          838.466667,
+          838.466666667
+        ],
+        [
+          895.866667,
+          895.866666667
+        ],
+        [
+          915.0,
+          915.0
+        ],
+        [
+          1006.133333,
+          1006.133333333
+        ],
+        [
+          1041.466667,
+          1041.466666667
+        ],
+        [
+          1058.4,
+          1058.4
+        ],
+        [
+          1089.933333,
+          1089.933333333
+        ],
+        [
+          1220.933333,
+          1220.933333333
+        ],
+        [
+          1231.4,
+          1231.4
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 112.133333,
+          "kind": "result",
+          "description": "A fresh interactive terminal displays the home-directory shell prompt. The preceding terminal frame has a blank command area.",
+          "preceding_frame_seconds": 112.066667,
+          "visible_frame_seconds": 112.133333
+        },
+        {
+          "timestamp_seconds": 136.533333,
+          "kind": "failure",
+          "description": "Submitting `was jetzt` produces a `was: command not found` error and a list of suggested commands. The preceding frame shows the submitted command without an answer.",
+          "preceding_frame_seconds": 136.466667,
+          "visible_frame_seconds": 136.533333
+        },
+        {
+          "timestamp_seconds": 250.6,
+          "kind": "result",
+          "description": "`ls` lists `lesson1`, `lesson4`, `mooc`, `test`, and `tmp` in `ckurs`. The preceding frame shows the `ls` input.",
+          "preceding_frame_seconds": 250.333333,
+          "visible_frame_seconds": 250.6
+        },
+        {
+          "timestamp_seconds": 378.8,
+          "kind": "edit",
+          "description": "The example sentence `ich kann etwas schreiben.` is complete in the new editor buffer. The preceding frame lacks its final period.",
+          "preceding_frame_seconds": 378.4,
+          "visible_frame_seconds": 378.8
+        },
+        {
+          "timestamp_seconds": 945.4,
+          "kind": "edit",
+          "description": "The source has a closed `for(i=1;i<argc;i++){ ... }` loop skeleton. The preceding frame shows an open loop body.",
+          "preceding_frame_seconds": 945.2,
+          "visible_frame_seconds": 945.4
+        },
+        {
+          "timestamp_seconds": 1016.733333,
+          "kind": "result",
+          "description": "Emacs confirms that the revised `hello.c` was written. The preceding frame has the modified buffer without the write message.",
+          "preceding_frame_seconds": 1016.666667,
+          "visible_frame_seconds": 1016.733333
+        }
+      ],
+      "b_only": [
+        {
+          "timestamp_seconds": 160.2,
+          "kind": "result",
+          "description": "The first pwd prints the user's home directory. The preceding frame shows pwd at its prompt with no output.",
+          "preceding_frame_seconds": 160.133333333,
+          "visible_frame_seconds": 160.2
+        },
+        {
+          "timestamp_seconds": 241.6,
+          "kind": "result",
+          "description": "A second pwd prints the absolute path of the course directory, confirming the working location. The preceding frame has the command awaiting submission.",
+          "preceding_frame_seconds": 241.466666667,
+          "visible_frame_seconds": 241.6
+        },
+        {
+          "timestamp_seconds": 944.0,
+          "kind": "edit",
+          "description": "The loop header completes with an opening brace after for(i=1;i<argc;i++). The preceding frame has a closed header but no opening loop body.",
+          "preceding_frame_seconds": 943.933333333,
+          "visible_frame_seconds": 944.0
+        },
+        {
+          "timestamp_seconds": 1033.133333333,
+          "kind": "result",
+          "description": "The edited hello.c is saved again. Emacs reports the write and removes the modified-buffer indicators.",
+          "preceding_frame_seconds": 1033.066666667,
+          "visible_frame_seconds": 1033.133333333
+        }
+      ]
+    },
+    {
+      "case_id": "derbeth-sunpinyin",
+      "pass_a_count": 13,
+      "pass_b_count": 12,
+      "pass_a_sha256": "8a0064cf53693ca8413c02421c95d7098cd44649506fced8c165cb17837b553b",
+      "pass_b_sha256": "bf101b028c11abf21e9ea6e2c922f7f801a8df6f367e0b555cdc60912a84f5a6",
+      "matched": 12,
+      "f1": 0.96,
+      "pairs": [
+        [
+          1.6,
+          1.6
+        ],
+        [
+          10.8,
+          10.8
+        ],
+        [
+          19.383,
+          19.383
+        ],
+        [
+          22.533,
+          22.533
+        ],
+        [
+          28.05,
+          28.05
+        ],
+        [
+          33.35,
+          33.35
+        ],
+        [
+          40.033,
+          40.033
+        ],
+        [
+          48.45,
+          48.533
+        ],
+        [
+          65.167,
+          65.167
+        ],
+        [
+          70.35,
+          70.35
+        ],
+        [
+          73.217,
+          73.217
+        ],
+        [
+          78.067,
+          78.067
+        ]
+      ],
+      "a_only": [
+        {
+          "timestamp_seconds": 79.933,
+          "kind": "edit",
+          "description": "The second line becomes \u201c\u5bf9.\u5bf9.\u201d after the earlier text selection is released; the preceding frame contains the single \u201c\u5bf9.\u201d on that line.",
+          "preceding_frame_seconds": 79.917,
+          "visible_frame_seconds": 79.933
+        }
+      ],
+      "b_only": []
+    },
+    {
+      "case_id": "distrotube-calc-charts",
+      "pass_a_count": 13,
+      "pass_b_count": 13,
+      "pass_a_sha256": "20729c4c8b555fa9da8ab491c2aeda448f766821185a8ca221971fc59603426f",
+      "pass_b_sha256": "9bccf335e275eedad5e214d92c80179448f73e9143570cfe15d549ebec330070",
+      "matched": 13,
+      "f1": 1.0,
+      "pairs": [
+        [
+          4.517,
+          4.517
+        ],
+        [
+          27.95,
+          27.95
+        ],
+        [
+          44.333,
+          44.333
+        ],
+        [
+          53.767,
+          53.767
+        ],
+        [
+          68.5,
+          68.5
+        ],
+        [
+          70.7,
+          70.7
+        ],
+        [
+          74.667,
+          74.667
+        ],
+        [
+          78.867,
+          78.867
+        ],
+        [
+          82.417,
+          82.417
+        ],
+        [
+          86.75,
+          86.75
+        ],
+        [
+          88.983,
+          88.983
+        ],
+        [
+          90.617,
+          90.617
+        ],
+        [
+          100.85,
+          100.85
+        ]
+      ],
+      "a_only": [],
+      "b_only": []
+    },
+    {
+      "case_id": "howard-abrams-eshell",
+      "pass_a_count": 11,
+      "pass_b_count": 11,
+      "pass_a_sha256": "c45bcde0f69cc6d80e995f096422497264f6a4c78703f08d97d8fce564ad1fbf",
+      "pass_b_sha256": "1d427f28618feefdd841697f9286331d577fce9ebc870bc8eeabc64275693d51",
+      "matched": 11,
+      "f1": 1.0,
+      "pairs": [
+        [
+          12.35,
+          12.35
+        ],
+        [
+          17.183,
+          17.183
+        ],
+        [
+          20.783,
+          20.783
+        ],
+        [
+          42.117,
+          42.117
+        ],
+        [
+          76.4,
+          76.4
+        ],
+        [
+          88.817,
+          88.817
+        ],
+        [
+          95.75,
+          95.75
+        ],
+        [
+          103.65,
+          103.65
+        ],
+        [
+          106.95,
+          106.95
+        ],
+        [
+          110.233,
+          110.233
+        ],
+        [
+          119.417,
+          119.417
+        ]
+      ],
+      "a_only": [],
+      "b_only": []
+    }
+  ],
+  "passed": false
+}

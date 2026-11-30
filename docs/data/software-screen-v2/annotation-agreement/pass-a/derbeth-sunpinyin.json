@@ -1,0 +1,109 @@
+{
+  "case_id": "derbeth-sunpinyin",
+  "input_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+  "review_window_seconds": [
+    0,
+    83.384
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Inspected full-window raster samples every 2 seconds, the active text and candidate region every 0.4 seconds, the end through the last presented frame, and consecutive native crops at each event. Clock uses presentation time elapsed from the first frame. Text clearing between example groups restores the blank starting state and was treated as a reset.",
+  "coverage_intervals": [
+    [
+      0,
+      83.384
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 1.6,
+      "kind": "edit",
+      "description": "The first line reads “shi”; the preceding frame shows the partial “sh”.",
+      "preceding_frame_seconds": 1.583,
+      "visible_frame_seconds": 1.6
+    },
+    {
+      "timestamp_seconds": 10.8,
+      "kind": "edit",
+      "description": "“是” first appears in the document on the second line below “shi”; previously it is visible only in the SunPinyin candidate list.",
+      "preceding_frame_seconds": 10.783,
+      "visible_frame_seconds": 10.8
+    },
+    {
+      "timestamp_seconds": 19.383,
+      "kind": "edit",
+      "description": "“十” appears on the document’s first line after selection from the “shi” candidates; the line is blank in the preceding frame.",
+      "preceding_frame_seconds": 19.367,
+      "visible_frame_seconds": 19.383
+    },
+    {
+      "timestamp_seconds": 22.533,
+      "kind": "edit",
+      "description": "The “二” candidate is committed and the first line becomes “十二”; the preceding frame shows only “十” in the document.",
+      "preceding_frame_seconds": 22.517,
+      "visible_frame_seconds": 22.533
+    },
+    {
+      "timestamp_seconds": 28.05,
+      "kind": "edit",
+      "description": "A second “十二” appears on a separate line from the combined “shi er” composition; the preceding frame shows only the first line and a candidate popup.",
+      "preceding_frame_seconds": 28.033,
+      "visible_frame_seconds": 28.05
+    },
+    {
+      "timestamp_seconds": 33.35,
+      "kind": "edit",
+      "description": "“事情” is committed on a third line beneath the two “十二” examples; the preceding frame still shows the composition popup and a blank third line.",
+      "preceding_frame_seconds": 33.333,
+      "visible_frame_seconds": 33.35
+    },
+    {
+      "timestamp_seconds": 40.033,
+      "kind": "edit",
+      "description": "The first line now contains “对不起” in the document; the preceding frame shows only its candidate menu below the line.",
+      "preceding_frame_seconds": 40.017,
+      "visible_frame_seconds": 40.033
+    },
+    {
+      "timestamp_seconds": 48.45,
+      "kind": "edit",
+      "description": "“路上” appears in the document after “lu shang” composition; the first line is blank above the candidate list in the preceding frame.",
+      "preceding_frame_seconds": 48.433,
+      "visible_frame_seconds": 48.45
+    },
+    {
+      "timestamp_seconds": 65.167,
+      "kind": "edit",
+      "description": "“绿茶” appears on the next document line under “路上”; the preceding frame shows the “lv cha” candidate without committed text on that line.",
+      "preceding_frame_seconds": 65.15,
+      "visible_frame_seconds": 65.167
+    },
+    {
+      "timestamp_seconds": 70.35,
+      "kind": "edit",
+      "description": "The combined candidate is committed as “对。” on the first line; the preceding frame shows it only in the candidate popup.",
+      "preceding_frame_seconds": 70.333,
+      "visible_frame_seconds": 70.35
+    },
+    {
+      "timestamp_seconds": 73.217,
+      "kind": "edit",
+      "description": "The second example now ends with “。” and the line displays “对。 对。”; the preceding frame shows the second “对” without its full stop.",
+      "preceding_frame_seconds": 73.2,
+      "visible_frame_seconds": 73.217
+    },
+    {
+      "timestamp_seconds": 78.067,
+      "kind": "edit",
+      "description": "The second line becomes “对.” with an ASCII period; the preceding frame shows “对” followed by the caret.",
+      "preceding_frame_seconds": 78.05,
+      "visible_frame_seconds": 78.067
+    },
+    {
+      "timestamp_seconds": 79.933,
+      "kind": "edit",
+      "description": "The second line becomes “对.对.” after the earlier text selection is released; the preceding frame contains the single “对.” on that line.",
+      "preceding_frame_seconds": 79.917,
+      "visible_frame_seconds": 79.933
+    }
+  ],
+  "uncertain_events": []
+}

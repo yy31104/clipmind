@@ -1,0 +1,153 @@
+{
+  "case_id": "ocdp-inkscape",
+  "input_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+  "review_window_seconds": [
+    6.0,
+    321.20099999999996
+  ],
+  "coverage_method": "Reviewed the Commons reference, Inkscape recoloring and Commons submission across the full study window in five-second source stills. Narrower full-screen and native-region stills bracketed illustration, title and form changes. Pixel differences guided navigation. The opening file page is baseline. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      6.0,
+      321.20099999999996
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 50.667,
+      "kind": "result",
+      "description": "Inkscape displays the complete editable Owner_Yokoyama_Shuji.svg, with a cyan body, six pink circles and purple sleeves. The preceding canvas has only the start of the collar redraw.",
+      "preceding_frame_seconds": 50.633,
+      "visible_frame_seconds": 50.667
+    },
+    {
+      "timestamp_seconds": 57.967,
+      "kind": "new_information",
+      "description": "The chosen sleeve's Fill and Stroke pane populates with its purple fill and RGBA controls beside the expanded component hierarchy. The preceding fill pane is blank.",
+      "preceding_frame_seconds": 57.933,
+      "visible_frame_seconds": 57.967
+    },
+    {
+      "timestamp_seconds": 74.333,
+      "kind": "edit",
+      "description": "The sleeve on the left of the canvas reaches the final red fill, with the opposite sleeve and cuffs still purple.",
+      "preceding_frame_seconds": 74.3,
+      "visible_frame_seconds": 74.333
+    },
+    {
+      "timestamp_seconds": 89.667,
+      "kind": "edit",
+      "description": "The sleeve on the right of the canvas reaches the same red fill. Both sleeves are red and both cuffs remain purple.",
+      "preceding_frame_seconds": 89.633,
+      "visible_frame_seconds": 89.667
+    },
+    {
+      "timestamp_seconds": 110.433,
+      "kind": "edit",
+      "description": "The two cuffs now match the red sleeves. Both cuffs were white in the preceding color-entry frame.",
+      "preceding_frame_seconds": 110.4,
+      "visible_frame_seconds": 110.433
+    },
+    {
+      "timestamp_seconds": 141.7,
+      "kind": "edit",
+      "description": "All six chest circles become red together. The body remains cyan.",
+      "preceding_frame_seconds": 141.667,
+      "visible_frame_seconds": 141.7
+    },
+    {
+      "timestamp_seconds": 170.6,
+      "kind": "edit",
+      "description": "The body, hem and collar fill become white. The outline, red sleeves and six red circles remain visible.",
+      "preceding_frame_seconds": 170.567,
+      "visible_frame_seconds": 170.6
+    },
+    {
+      "timestamp_seconds": 207.8,
+      "kind": "result",
+      "description": "The Inkscape title changes from the unsaved original to Owner_Kato_Kouzaburou.svg as the save dialog dismisses.",
+      "preceding_frame_seconds": 207.767,
+      "visible_frame_seconds": 207.8
+    },
+    {
+      "timestamp_seconds": 227.867,
+      "kind": "result",
+      "description": "The Commons wizard switches Owner_Kato_Kouzaburou.svg from uploading to uploaded and enables Continue. The thumbnail and green check follow.",
+      "preceding_frame_seconds": 227.833,
+      "visible_frame_seconds": 227.867
+    },
+    {
+      "timestamp_seconds": 236.267,
+      "kind": "new_information",
+      "description": "The permissions step shows the uploaded jersey and the ownership declaration choices for licensing the upload.",
+      "preceding_frame_seconds": 236.233,
+      "visible_frame_seconds": 236.267
+    },
+    {
+      "timestamp_seconds": 236.333,
+      "kind": "edit",
+      "description": "The uploader selects the declaration that the file is their own work and that anyone may use it. The corresponding radio control fills blue.",
+      "preceding_frame_seconds": 236.3,
+      "visible_frame_seconds": 236.333
+    },
+    {
+      "timestamp_seconds": 241.2,
+      "kind": "edit",
+      "description": "The uploader selects the declaration that the work is entirely their own creation. The selected license on this form is Creative Commons CC0 Waiver.",
+      "preceding_frame_seconds": 241.167,
+      "visible_frame_seconds": 241.2
+    },
+    {
+      "timestamp_seconds": 245.2,
+      "kind": "result",
+      "description": "The completed rights step advances to the description form, which carries forward the title Owner Kato Kouzaburou and presents caption and date fields.",
+      "preceding_frame_seconds": 245.167,
+      "visible_frame_seconds": 245.2
+    },
+    {
+      "timestamp_seconds": 273.8,
+      "kind": "edit",
+      "description": "The Japanese caption identifying the image as a reference for Kato's racing silks is committed and the IME candidate list disappears. The description is set to match the caption.",
+      "preceding_frame_seconds": 273.767,
+      "visible_frame_seconds": 273.8
+    },
+    {
+      "timestamp_seconds": 286.9,
+      "kind": "edit",
+      "description": "The category Horse racing colours of Japanese persons is selected and appears as a removable category chip in place of the search text.",
+      "preceding_frame_seconds": 286.867,
+      "visible_frame_seconds": 286.9
+    },
+    {
+      "timestamp_seconds": 304.0,
+      "kind": "failure",
+      "description": "The submission highlights the empty date field with the message Date of creation is required.",
+      "preceding_frame_seconds": 303.967,
+      "visible_frame_seconds": 304.0
+    },
+    {
+      "timestamp_seconds": 309.333,
+      "kind": "edit",
+      "description": "The date picker commits 2024-12-10 to the creation date field. The validation warning subsequently clears.",
+      "preceding_frame_seconds": 309.3,
+      "visible_frame_seconds": 309.333
+    },
+    {
+      "timestamp_seconds": 315.533,
+      "kind": "result",
+      "description": "The Commons wizard changes from submission progress to a green check with a published confirmation for Owner_Kato_Kouzaburou.svg. The subsequent completion view supplies the link and sharing markup.",
+      "preceding_frame_seconds": 315.5,
+      "visible_frame_seconds": 315.533
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 25.167,
+      "description": "The browser Save As dialog closes after saving the template. The SVG is later available in Inkscape, though no distinct browser download confirmation was visible."
+    },
+    {
+      "timestamp_seconds": 124.7,
+      "description": "The tutorial calls out the lock icons and explains unlocking. The inspected frames do not establish a durable lock state change distinct from selecting layers and recoloring."
+    }
+  ]
+}

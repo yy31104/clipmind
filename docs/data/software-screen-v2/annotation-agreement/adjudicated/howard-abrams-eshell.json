@@ -1,0 +1,74 @@
+{
+  "case_id": "howard-abrams-eshell",
+  "input_sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+  "pass_a_sha256": "c45bcde0f69cc6d80e995f096422497264f6a4c78703f08d97d8fce564ad1fbf",
+  "pass_b_sha256": "1d427f28618feefdd841697f9286331d577fce9ebc870bc8eeabc64275693d51",
+  "decisions": [
+    {
+      "a": 12.35,
+      "b": 12.35,
+      "keep": "b",
+      "reason": "The parenthesized Lisp form first prints 6 and returns to a clean Eshell prompt."
+    },
+    {
+      "a": 17.183,
+      "b": 17.183,
+      "keep": "b",
+      "reason": "The alternate shell-style calculation produces its own 6, demonstrating different input syntax."
+    },
+    {
+      "a": 20.783,
+      "b": 20.783,
+      "keep": "a",
+      "reason": "The new slide provides the ls command and equivalent Lisp syntax side by side."
+    },
+    {
+      "a": 42.117,
+      "b": 42.117,
+      "keep": "a",
+      "reason": "The cut simultaneously exposes Bash and Eshell substitution examples, a reset prompt, and the transcript write status. One timestamp captures all three visible changes."
+    },
+    {
+      "a": 76.4,
+      "b": 76.4,
+      "keep": "a",
+      "reason": "The completed setq command first prints banana.org and returns to a prompt."
+    },
+    {
+      "a": 88.817,
+      "b": 88.817,
+      "keep": "a",
+      "reason": "The glob assignment first returns all three org filenames as a list."
+    },
+    {
+      "a": 95.75,
+      "b": 95.75,
+      "keep": "a",
+      "reason": "The other assignment is recorded in history and the terminal shows a new prompt. Its subsequent echo adds a distinct value readout."
+    },
+    {
+      "a": 103.65,
+      "b": 103.65,
+      "keep": "a",
+      "reason": "The echo command produces only apple.org, showing the stored value after the previous assignment."
+    },
+    {
+      "a": 106.95,
+      "b": 106.95,
+      "keep": "a",
+      "reason": "The nested listify assignment prints two filenames as a list after the earlier one-value echo."
+    },
+    {
+      "a": 110.233,
+      "b": 110.233,
+      "keep": "b",
+      "reason": "The cons invocation prints a dotted pair made from its two literal string arguments."
+    },
+    {
+      "a": 119.417,
+      "b": 119.417,
+      "keep": "b",
+      "reason": "Both search matches and their filename and line numbers first become visible together after submission."
+    }
+  ]
+}

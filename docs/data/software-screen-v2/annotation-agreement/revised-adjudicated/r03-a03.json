@@ -1,0 +1,189 @@
+{
+  "case_id": "r03-a03",
+  "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+  "pass_a_sha256": "f184475e30825485b217693a07e47b3782e556ddb1b5e6f006806747339e817a",
+  "pass_b_sha256": "fbc40facb98753a3fcfe28a9047b76dd0db66f12667f419a51dc4758e5f456d2",
+  "decisions": [
+    {
+      "a": 0.333333,
+      "b": 0.333333333,
+      "keep": "b",
+      "reason": "The course title, introduction, and lesson list are readable after the recorder console recedes."
+    },
+    {
+      "a": 120.066667,
+      "b": 120.066666667,
+      "keep": "b",
+      "reason": "The shortcuts dialog exposes the actual access-key settings and the File shortcut bindings. The preceding frame only shows the menu item."
+    },
+    {
+      "a": 136.533333,
+      "b": 136.533333333,
+      "keep": "b",
+      "reason": "The submitted was jetzt command receives the first command-not-found diagnostic and suggested commands."
+    },
+    {
+      "a": 151.266667,
+      "b": 151.266666667,
+      "keep": "b",
+      "reason": "The first pwd adds the home directory to the terminal after the typed command."
+    },
+    {
+      "a": 233.533333,
+      "b": 233.533333333,
+      "keep": "b",
+      "reason": "The completed cd changes the home prompt to a prompt ending in the course directory."
+    },
+    {
+      "a": 243.866667,
+      "b": 243.866666667,
+      "keep": "b",
+      "reason": "The second pwd adds the absolute course location to the terminal after submission."
+    },
+    {
+      "a": 250.6,
+      "b": 250.6,
+      "keep": "b",
+      "reason": "The first ls adds the course directory inventory with five entries."
+    },
+    {
+      "a": 273.866667,
+      "b": 273.866666667,
+      "keep": "b",
+      "reason": "The new listing first shows lesson2 alongside the other entries. The earlier mkdir returns silently and the listing gives the first confirmation of creation."
+    },
+    {
+      "a": 279.2,
+      "b": 279.2,
+      "keep": "a",
+      "reason": "The terminal prompt visibly changes to lesson2 after cd lesson2."
+    },
+    {
+      "a": 303.533333,
+      "b": 303.533333333,
+      "keep": "b",
+      "reason": "The unavailable emacs command displays the missing-program diagnostic and packages that can supply it."
+    },
+    {
+      "a": 332,
+      "b": null,
+      "keep": null,
+      "reason": "A sudo password request first appears after submitting the install command. It may help explain the install sequence, but it is an authentication prerequisite within the same action. The completed install supplies the countable result."
+    },
+    {
+      "a": 338.466667,
+      "b": 338.866666667,
+      "keep": "b",
+      "reason": "A records the last visible setup-file write at 338.466667 while the installation is still active. B records the return of the lesson2 shell prompt, the first confirmation that the installation has completed. These are stages of the same install."
+    },
+    {
+      "a": 371.4,
+      "b": 371.333333333,
+      "keep": "a",
+      "reason": "B first shows a generic New file message while the modeline still identifies the scratch buffer and Lisp Interaction mode. A first shows the actual named hello.c buffer and C mode. Both annotations refer to opening that file."
+    },
+    {
+      "a": 453,
+      "b": 453.0,
+      "keep": "b",
+      "reason": "The last angle bracket completes the standard I/O include directive."
+    },
+    {
+      "a": 511.4,
+      "b": 511.4,
+      "keep": "a",
+      "reason": "The closing brace completes the minimal main function with its return statement."
+    },
+    {
+      "a": 597.8,
+      "b": 597.8,
+      "keep": "a",
+      "reason": "The semicolon completes the greeting statement with argv[0] as its argument."
+    },
+    {
+      "a": 626.066667,
+      "b": 626.066666667,
+      "keep": "b",
+      "reason": "The minibuffer confirms the first hello.c write and the modification marker clears."
+    },
+    {
+      "a": 761.866667,
+      "b": null,
+      "keep": "a",
+      "reason": "Adding the final c completes the Makefile dependency declaration. The target and its source prerequisite are independently readable before the distinct recipe is added."
+    },
+    {
+      "a": 779.733333,
+      "b": 779.733333333,
+      "keep": "b",
+      "reason": "Completing the output name hello makes the separate compile recipe readable and usable."
+    },
+    {
+      "a": 787.6,
+      "b": 787.6,
+      "keep": "a",
+      "reason": "The minibuffer confirms the makefile write and the modification marker clears."
+    },
+    {
+      "a": 838.466667,
+      "b": 838.466666667,
+      "keep": "b",
+      "reason": "The first compilation exposes the compiler command, completion text, and exit zero after the compile prompt."
+    },
+    {
+      "a": 895.866667,
+      "b": 895.866666667,
+      "keep": "b",
+      "reason": "The first invocation prints its greeting and executable name in the Emacs minibuffer."
+    },
+    {
+      "a": 915,
+      "b": 915.0,
+      "keep": "b",
+      "reason": "The new int i declaration is complete once the semicolon appears."
+    },
+    {
+      "a": 1006.133333,
+      "b": 1006.133333333,
+      "keep": "b",
+      "reason": "The loop becomes usable for its intended output when the argument-printing statement gains its semicolon."
+    },
+    {
+      "a": 1016.733333,
+      "b": 1033.133333333,
+      "keep": "a",
+      "reason": "A first shows the revised hello.c write confirmation. At the B marker the already visible confirmation is replaced by the next empty shell-command prompt. The two annotations name the same save, and only A marks its onset."
+    },
+    {
+      "a": 1041.466667,
+      "b": 1041.466666667,
+      "keep": "b",
+      "reason": "The minibuffer replaces the rm command input with explicit success and no output."
+    },
+    {
+      "a": 1058.333333,
+      "b": 1058.4,
+      "keep": "b",
+      "reason": "A still displays run Compiling and the prior no-files-need-saving status. B first shows the completed second build with exit zero. The annotations name the same build."
+    },
+    {
+      "a": 1089.933333,
+      "b": 1089.933333333,
+      "keep": "b",
+      "reason": "The rebuilt program prints all three supplied arguments in numbered lines."
+    },
+    {
+      "a": 1220.933333,
+      "b": 1220.933333333,
+      "keep": "b",
+      "reason": "The shell ls adds the executable, source, backup and makefile to the terminal together."
+    },
+    {
+      "a": 1231.4,
+      "b": 1231.4,
+      "keep": "b",
+      "reason": "The standalone execution emits a greeting and two numbered lines for the new arguments."
+    }
+  ],
+  "temporal_pairs_with_different_outcome": []
+}

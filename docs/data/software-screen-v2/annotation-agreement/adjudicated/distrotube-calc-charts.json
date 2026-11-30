@@ -1,0 +1,86 @@
+{
+  "case_id": "distrotube-calc-charts",
+  "input_sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+  "pass_a_sha256": "20729c4c8b555fa9da8ab491c2aeda448f766821185a8ca221971fc59603426f",
+  "pass_b_sha256": "9bccf335e275eedad5e214d92c80179448f73e9143570cfe15d549ebec330070",
+  "decisions": [
+    {
+      "a": 4.517,
+      "b": 4.517,
+      "keep": "b",
+      "reason": "The crossfade makes eight more dataset rows readable in the native worksheet crop. The preceding frame gives only faint traces across those rows."
+    },
+    {
+      "a": 27.95,
+      "b": 27.95,
+      "keep": "b",
+      "reason": "The selected worksheet data first renders as a vertical column chart with a Column B legend. The previous plot area is empty."
+    },
+    {
+      "a": 44.333,
+      "b": 44.333,
+      "keep": "a",
+      "reason": "The plot redraws as horizontal blue bars with distro labels, replacing the vertical columns."
+    },
+    {
+      "a": 53.767,
+      "b": 53.767,
+      "keep": "b",
+      "reason": "The plotted data becomes ten colored pie wedges. In the preceding frame the wizard selection has changed, but the plot remains vertical."
+    },
+    {
+      "a": 68.5,
+      "b": 68.5,
+      "keep": "a",
+      "reason": "The rendered preview becomes a filled area chart after the colored pie."
+    },
+    {
+      "a": 70.7,
+      "b": 70.7,
+      "keep": "a",
+      "reason": "Separate blue marker squares replace the area fill in the points-only line chart."
+    },
+    {
+      "a": 74.667,
+      "b": 74.667,
+      "keep": "a",
+      "reason": "The perspective grid and wide descending ribbon first show the 3D line variant."
+    },
+    {
+      "a": 78.867,
+      "b": 78.867,
+      "keep": "b",
+      "reason": "The plot renders a diagonal of blue bubbles of different sizes, replacing the ribbon."
+    },
+    {
+      "a": 82.417,
+      "b": 82.417,
+      "keep": "a",
+      "reason": "A radial grid with separate square marks first shows the points-only Net chart."
+    },
+    {
+      "a": 86.75,
+      "b": 86.75,
+      "keep": "a",
+      "reason": "The Net chart gains a connecting line while retaining its square data markers."
+    },
+    {
+      "a": 88.983,
+      "b": 88.983,
+      "keep": "a",
+      "reason": "The Net variant now leaves the line outline with the marker squares removed."
+    },
+    {
+      "a": 90.617,
+      "b": 90.617,
+      "keep": "a",
+      "reason": "The Net outline becomes a filled polygon, exposing a distinct rendered preview."
+    },
+    {
+      "a": 100.85,
+      "b": 100.85,
+      "keep": "b",
+      "reason": "Finish leaves a complete embedded column chart after the fading wizard disappears. The earlier return to the column preview repeats its initial appearance."
+    }
+  ]
+}

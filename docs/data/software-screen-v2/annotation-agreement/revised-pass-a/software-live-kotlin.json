@@ -1,0 +1,355 @@
+{
+  "case_id": "software-live-kotlin",
+  "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+  "review_window_seconds": [
+    237.68,
+    1228.76
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Fresh source-only revised review using rules.md and rules-clarified.md. The entire study window was sampled from 237.68 s to 1224.68 s at seven-second intervals, with a separately inspected end frame at 1228.76 s. Additional native 50 fps frame pairs and console, editor and canvas crops were inspected around candidate changes. This was a sampled review with targeted checks, and small editor text and changes shorter than the overview interval could have been missed.",
+  "coverage_intervals": [
+    [
+      237.68,
+      1228.76
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 255.22,
+      "kind": "result",
+      "description": "The first OPENRNDR sketch window presents its black canvas over the IDE.",
+      "preceding_frame_seconds": 255.2,
+      "visible_frame_seconds": 255.22
+    },
+    {
+      "timestamp_seconds": 262.2,
+      "kind": "result",
+      "description": "The running sketch clears to pink in place of black.",
+      "preceding_frame_seconds": 262.18,
+      "visible_frame_seconds": 262.2
+    },
+    {
+      "timestamp_seconds": 275.62,
+      "kind": "result",
+      "description": "A white circle appears on the pink canvas.",
+      "preceding_frame_seconds": 275.6,
+      "visible_frame_seconds": 275.62
+    },
+    {
+      "timestamp_seconds": 286.42,
+      "kind": "result",
+      "description": "The rendered circle acquires a thick black outline.",
+      "preceding_frame_seconds": 286.4,
+      "visible_frame_seconds": 286.42
+    },
+    {
+      "timestamp_seconds": 298.02,
+      "kind": "result",
+      "description": "A translucent light outline replaces the rendered circle’s black outline.",
+      "preceding_frame_seconds": 298,
+      "visible_frame_seconds": 298.02
+    },
+    {
+      "timestamp_seconds": 323.42,
+      "kind": "edit",
+      "description": "The circle’s radius argument changes from fixed 250.0 to r, whose completed sine-based expression is visible above. The running circle then changes size.",
+      "preceding_frame_seconds": 323.4,
+      "visible_frame_seconds": 323.42
+    },
+    {
+      "timestamp_seconds": 337.12,
+      "kind": "result",
+      "description": "The Run console first shows BUILD SUCCESSFUL for the initial sketch task.",
+      "preceding_frame_seconds": 337.1,
+      "visible_frame_seconds": 337.12
+    },
+    {
+      "timestamp_seconds": 353.7,
+      "kind": "edit",
+      "description": "The IDE expands the OPENRNDR starter into a complete application, configuration and drawing-loop scaffold.",
+      "preceding_frame_seconds": 353.68,
+      "visible_frame_seconds": 353.7
+    },
+    {
+      "timestamp_seconds": 375.26,
+      "kind": "edit",
+      "description": "The text-drop listener contains a complete println(it) statement for reporting the drop event.",
+      "preceding_frame_seconds": 375.24,
+      "visible_frame_seconds": 375.26
+    },
+    {
+      "timestamp_seconds": 383.86,
+      "kind": "result",
+      "description": "The running sketch logs a new drop event containing coordinates and a project file path.",
+      "preceding_frame_seconds": 383.84,
+      "visible_frame_seconds": 383.86
+    },
+    {
+      "timestamp_seconds": 451.38,
+      "kind": "new_information",
+      "description": "The IDE image viewer opens 1.png and reveals dense white overlapping contours on black.",
+      "preceding_frame_seconds": 451.36,
+      "visible_frame_seconds": 451.38
+    },
+    {
+      "timestamp_seconds": 452.04,
+      "kind": "new_information",
+      "description": "The neighboring 0.png opens with a visibly different white contour composition.",
+      "preceding_frame_seconds": 452.02,
+      "visible_frame_seconds": 452.04
+    },
+    {
+      "timestamp_seconds": 457.2,
+      "kind": "edit",
+      "description": "The completed loadImage call points to data/images/0.png.",
+      "preceding_frame_seconds": 457.18,
+      "visible_frame_seconds": 457.2
+    },
+    {
+      "timestamp_seconds": 462.7,
+      "kind": "edit",
+      "description": "The draw loop gains the complete drawer.image(img) expression.",
+      "preceding_frame_seconds": 462.68,
+      "visible_frame_seconds": 462.7
+    },
+    {
+      "timestamp_seconds": 468.26,
+      "kind": "failure",
+      "description": "The submitted P00_LGMKt.main run reports FAILED and a Java IllegalStateException.",
+      "preceding_frame_seconds": 468.24,
+      "visible_frame_seconds": 468.26
+    },
+    {
+      "timestamp_seconds": 541.3,
+      "kind": "edit",
+      "description": "The buffer initialization gains a complete 64 by 64 drawImage call inside program.",
+      "preceding_frame_seconds": 541.28,
+      "visible_frame_seconds": 541.3
+    },
+    {
+      "timestamp_seconds": 570.82,
+      "kind": "edit",
+      "description": "The guarded drop handler completes loadImage(f.absolutePath), replacing the partial f.abs argument.",
+      "preceding_frame_seconds": 570.8,
+      "visible_frame_seconds": 570.82
+    },
+    {
+      "timestamp_seconds": 633.56,
+      "kind": "new_information",
+      "description": "An external viewer displays a yellow-orange tubular contour mesh.",
+      "preceding_frame_seconds": 633.54,
+      "visible_frame_seconds": 633.56
+    },
+    {
+      "timestamp_seconds": 642.98,
+      "kind": "result",
+      "description": "A dropped leaf image appears in the previously black sketch canvas.",
+      "preceding_frame_seconds": 642.96,
+      "visible_frame_seconds": 642.98
+    },
+    {
+      "timestamp_seconds": 667.12,
+      "kind": "edit",
+      "description": "The sketch has a complete extend(Camera2D()) registration.",
+      "preceding_frame_seconds": 667.1,
+      "visible_frame_seconds": 667.12
+    },
+    {
+      "timestamp_seconds": 689.38,
+      "kind": "edit",
+      "description": "The sketch has a complete extend(Screenshots()) registration.",
+      "preceding_frame_seconds": 689.36,
+      "visible_frame_seconds": 689.38
+    },
+    {
+      "timestamp_seconds": 698.3,
+      "kind": "result",
+      "description": "The console first exposes the explicit Screenshots confirmation that a screenshot was saved.",
+      "preceding_frame_seconds": 698.28,
+      "visible_frame_seconds": 698.3
+    },
+    {
+      "timestamp_seconds": 769.8,
+      "kind": "new_information",
+      "description": "The IDE reveals a video-to-contour source workflow with findContours, a pink composition, and separate SVG and PNG save calls.",
+      "preceding_frame_seconds": 769.78,
+      "visible_frame_seconds": 769.8
+    },
+    {
+      "timestamp_seconds": 834.68,
+      "kind": "result",
+      "description": "The running sketch presents large white LGM2026 text along the bottom of a black canvas.",
+      "preceding_frame_seconds": 834.66,
+      "visible_frame_seconds": 834.68
+    },
+    {
+      "timestamp_seconds": 836.1,
+      "kind": "result",
+      "description": "The dropped image with orange circles appears under the bottom-aligned LGM2026 text.",
+      "preceding_frame_seconds": 836.08,
+      "visible_frame_seconds": 836.1
+    },
+    {
+      "timestamp_seconds": 901.76,
+      "kind": "result",
+      "description": "The new writer-aligned sketch opens with LGM2026 centered on its black canvas.",
+      "preceding_frame_seconds": 901.74,
+      "visible_frame_seconds": 901.76
+    },
+    {
+      "timestamp_seconds": 903.76,
+      "kind": "result",
+      "description": "A dropped spotted-leaf image replaces the black background under the centered LGM2026 title.",
+      "preceding_frame_seconds": 903.74,
+      "visible_frame_seconds": 903.76
+    },
+    {
+      "timestamp_seconds": 944.22,
+      "kind": "result",
+      "description": "A dropped orange image renders as warped glowing forms beneath the centered LGM2026 title.",
+      "preceding_frame_seconds": 944.2,
+      "visible_frame_seconds": 944.22
+    },
+    {
+      "timestamp_seconds": 981.1,
+      "kind": "failure",
+      "description": "The submitted build reports that Kotlin cannot infer type parameter T and asks for an explicit type.",
+      "preceding_frame_seconds": 981.08,
+      "visible_frame_seconds": 981.1
+    },
+    {
+      "timestamp_seconds": 989.26,
+      "kind": "result",
+      "description": "A running sketch with the GUI controls visible along the left edge replaces the IDE.",
+      "preceding_frame_seconds": 989.24,
+      "visible_frame_seconds": 989.26
+    },
+    {
+      "timestamp_seconds": 1053.56,
+      "kind": "edit",
+      "description": "The complete chained expression connects Perturb, ColorCorrection and CMYKHalftone.",
+      "preceding_frame_seconds": 1053.54,
+      "visible_frame_seconds": 1053.56
+    },
+    {
+      "timestamp_seconds": 1074.18,
+      "kind": "result",
+      "description": "The composed filter sketch runs with GUI controls and a fine dark halftone texture behind the centered title.",
+      "preceding_frame_seconds": 1074.16,
+      "visible_frame_seconds": 1074.18
+    },
+    {
+      "timestamp_seconds": 1079.84,
+      "kind": "result",
+      "description": "A dropped image appears as marbled green and pink behind the centered title, with the active filter texture.",
+      "preceding_frame_seconds": 1079.82,
+      "visible_frame_seconds": 1079.84
+    },
+    {
+      "timestamp_seconds": 1107.72,
+      "kind": "result",
+      "description": "After the sketch closes, the console exposes a GUI parameter-save message and a new screenshot-saved message.",
+      "preceding_frame_seconds": 1107.7,
+      "visible_frame_seconds": 1107.72
+    },
+    {
+      "timestamp_seconds": 1131.48,
+      "kind": "result",
+      "description": "The font batch sketch displays a thin white LGM2026 type sample over black.",
+      "preceding_frame_seconds": 1131.46,
+      "visible_frame_seconds": 1131.48
+    },
+    {
+      "timestamp_seconds": 1134.6,
+      "kind": "result",
+      "description": "The Run console first displays BUILD SUCCESSFUL for the separate font-to-image batch.",
+      "preceding_frame_seconds": 1134.58,
+      "visible_frame_seconds": 1134.6
+    },
+    {
+      "timestamp_seconds": 1141.04,
+      "kind": "new_information",
+      "description": "The generated 1.png image opens and presents the geometric cutout-style LGM2026 lettering.",
+      "preceding_frame_seconds": 1141.02,
+      "visible_frame_seconds": 1141.04
+    },
+    {
+      "timestamp_seconds": 1141.64,
+      "kind": "new_information",
+      "description": "The generated 2.png image opens with distinct pixel-style LGM2026 lettering.",
+      "preceding_frame_seconds": 1141.62,
+      "visible_frame_seconds": 1141.64
+    },
+    {
+      "timestamp_seconds": 1142.98,
+      "kind": "new_information",
+      "description": "The generated 4.png image opens with a slanted handwritten-style LGM2026 face.",
+      "preceding_frame_seconds": 1142.96,
+      "visible_frame_seconds": 1142.98
+    },
+    {
+      "timestamp_seconds": 1164.62,
+      "kind": "result",
+      "description": "The image-to-SVG preview opens on a pink canvas with an outlined typographic quotation.",
+      "preceding_frame_seconds": 1164.6,
+      "visible_frame_seconds": 1164.62
+    },
+    {
+      "timestamp_seconds": 1169.14,
+      "kind": "result",
+      "description": "The separate image-to-SVG run first displays a fully readable BUILD SUCCESSFUL status after the pink preview closes.",
+      "preceding_frame_seconds": 1169.12,
+      "visible_frame_seconds": 1169.14
+    },
+    {
+      "timestamp_seconds": 1183.76,
+      "kind": "failure",
+      "description": "The terminal first fully exposes the named P22_svg_to_meshKt.main execution failure and its Java process error. The failed build status was visible earlier.",
+      "preceding_frame_seconds": 1183.74,
+      "visible_frame_seconds": 1183.76
+    },
+    {
+      "timestamp_seconds": 1207.82,
+      "kind": "result",
+      "description": "A sketch window draws large overlapping white contour meshes on black.",
+      "preceding_frame_seconds": 1207.8,
+      "visible_frame_seconds": 1207.82
+    }
+  ],
+  "uncertain_events": [
+    {
+      "interval_seconds": [
+        314,
+        323.42
+      ],
+      "description": "The sine radius declaration was assembled through several quick edits and then connected to the draw call. The bound event is the first readable finished radius argument, when the declaration and its use are visible together."
+    },
+    {
+      "interval_seconds": [
+        577.46,
+        608.12
+      ],
+      "description": "A retry showed a failed build and the missing graphical context exception was later readable. The window does not establish a distinct diagnosis separate from the earlier IllegalStateException."
+    },
+    {
+      "interval_seconds": [
+        646.2,
+        646.22
+      ],
+      "description": "The console exposes a warning that it failed to probe image 'null' after the leaf was already visible. It is unclear which operation produced the warning or whether any requested action failed."
+    },
+    {
+      "interval_seconds": [
+        719.1,
+        722.7
+      ],
+      "description": "Perturb() is legible in the editor, but this isolated filter declaration is not visibly applied here and the first readable completed frame was not bound."
+    },
+    {
+      "interval_seconds": [
+        1083.36,
+        1099.26
+      ],
+      "description": "The GUI changes the CMYK texture, color and resolution through several successive adjustments. The start of the first visual change is visible, but a discrete first settled alternate result could not be isolated from those inputs."
+    }
+  ]
+}

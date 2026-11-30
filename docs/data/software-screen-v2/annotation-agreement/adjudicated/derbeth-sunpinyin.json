@@ -1,0 +1,86 @@
+{
+  "case_id": "derbeth-sunpinyin",
+  "input_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+  "pass_a_sha256": "8a0064cf53693ca8413c02421c95d7098cd44649506fced8c165cb17837b553b",
+  "pass_b_sha256": "bf101b028c11abf21e9ea6e2c922f7f801a8df6f367e0b555cdc60912a84f5a6",
+  "decisions": [
+    {
+      "a": 1.6,
+      "b": 1.6,
+      "keep": "a",
+      "reason": "The Roman-letter baseline reads shi in the document after the earlier sh."
+    },
+    {
+      "a": 10.8,
+      "b": 10.8,
+      "keep": "a",
+      "reason": "是 becomes visible in the document below shi. It was confined to the candidate list before commitment."
+    },
+    {
+      "a": 19.383,
+      "b": 19.383,
+      "keep": "a",
+      "reason": "十 appears on the previously blank document line after selecting a candidate other than the default."
+    },
+    {
+      "a": 22.533,
+      "b": 22.533,
+      "keep": "a",
+      "reason": "二 appears at the caret after 十, completing the separate-character example 十二."
+    },
+    {
+      "a": 28.05,
+      "b": 28.05,
+      "keep": "b",
+      "reason": "A second line gains 十二 in a single compound conversion, demonstrating an alternative to committing its characters separately."
+    },
+    {
+      "a": 33.35,
+      "b": 33.35,
+      "keep": "a",
+      "reason": "The third line gains the committed word 事情 outside the IME list."
+    },
+    {
+      "a": 40.033,
+      "b": 40.033,
+      "keep": "a",
+      "reason": "The cleared document gains the complete three-character phrase 对不起 at once."
+    },
+    {
+      "a": 48.45,
+      "b": 48.533,
+      "keep": "b",
+      "reason": "The phrase starts drawing at 48.450 while the popup obscures the defining bottom stroke of 上. At 48.533 the stroke is sufficiently legible through the fade. The exact legibility threshold within those frames is ambiguous."
+    },
+    {
+      "a": 65.167,
+      "b": 65.167,
+      "keep": "a",
+      "reason": "绿茶 first appears as committed document text on the next line underneath 路上."
+    },
+    {
+      "a": 70.35,
+      "b": 70.35,
+      "keep": "a",
+      "reason": "对。 is committed from the combined candidate, reaching the document before the transient popup finishes fading."
+    },
+    {
+      "a": 73.217,
+      "b": 73.217,
+      "keep": "b",
+      "reason": "A separately entered Chinese full stop completes the second 对。 beside the compound-commit example."
+    },
+    {
+      "a": 78.067,
+      "b": 78.067,
+      "keep": "b",
+      "reason": "The second line gains a narrow ASCII period, showing a different punctuation outcome from the Chinese full stops above."
+    },
+    {
+      "a": 79.933,
+      "b": null,
+      "keep": null,
+      "reason": "Selecting and duplicating 对. yields the same ASCII-punctuation example twice. The side-by-side spacing may be illustrative, but the visible change adds no different IME conversion or punctuation."
+    }
+  ]
+}

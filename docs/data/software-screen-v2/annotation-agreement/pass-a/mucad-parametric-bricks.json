@@ -1,0 +1,355 @@
+{
+  "case_id": "mucad-parametric-bricks",
+  "input_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+  "review_window_seconds": [
+    0,
+    240.36673177116668
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Source-only visual overview sampled every 3 seconds across the study window, including separate inspection at the terminal boundary. Used source image differences to navigate. Visually checked targeted native frames and immediate preceding frames for included boundaries. Rapid source edits between samples were reviewed selectively based on editor, diagnostic, and preview changes.",
+  "coverage_intervals": [
+    [
+      0,
+      240.36673177116668
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 2.733333,
+      "kind": "result",
+      "description": "The preloaded brick disappears from the viewport after the program is cleared, leaving only the grid and the license comments in the editor.",
+      "preceding_frame_seconds": 2.7,
+      "visible_frame_seconds": 2.733333
+    },
+    {
+      "timestamp_seconds": 3.666667,
+      "kind": "edit",
+      "description": "The editor completes the constant definition SPACING = 8mm.",
+      "preceding_frame_seconds": 3.633333,
+      "visible_frame_seconds": 3.666667
+    },
+    {
+      "timestamp_seconds": 7.433333,
+      "kind": "edit",
+      "description": "The editor completes the constant definition THICKNESS = 1.2mm.",
+      "preceding_frame_seconds": 7.4,
+      "visible_frame_seconds": 7.433333
+    },
+    {
+      "timestamp_seconds": 9.9,
+      "kind": "edit",
+      "description": "The editor completes the constant definition BASE_HEIGHT = 9.6mm.",
+      "preceding_frame_seconds": 9.866667,
+      "visible_frame_seconds": 9.9
+    },
+    {
+      "timestamp_seconds": 11.5,
+      "kind": "edit",
+      "description": "The editor completes the constant definition TOLERANCE = 0.2mm.",
+      "preceding_frame_seconds": 11.466667,
+      "visible_frame_seconds": 11.5
+    },
+    {
+      "timestamp_seconds": 14.3,
+      "kind": "edit",
+      "description": "The editor completes the brick width formula using four times SPACING minus TOLERANCE.",
+      "preceding_frame_seconds": 14.266667,
+      "visible_frame_seconds": 14.3
+    },
+    {
+      "timestamp_seconds": 16.8,
+      "kind": "edit",
+      "description": "The editor completes the brick depth formula using two times SPACING minus TOLERANCE.",
+      "preceding_frame_seconds": 16.766667,
+      "visible_frame_seconds": 16.8
+    },
+    {
+      "timestamp_seconds": 18.7,
+      "kind": "result",
+      "description": "The viewport first renders a filled rectangular sketch after Rect(width, height) is entered.",
+      "preceding_frame_seconds": 18.666667,
+      "visible_frame_seconds": 18.7
+    },
+    {
+      "timestamp_seconds": 26.4,
+      "kind": "failure",
+      "description": "Diagnostics changes to 'Unresolved symbol: buffer' while the inset operation lacks its import.",
+      "preceding_frame_seconds": 26.366667,
+      "visible_frame_seconds": 26.4
+    },
+    {
+      "timestamp_seconds": 31.266667,
+      "kind": "result",
+      "description": "With the buffer operation imported, the viewport first displays the hollow rectangular outline created by subtracting the inset rectangle.",
+      "preceding_frame_seconds": 31.233333,
+      "visible_frame_seconds": 31.266667
+    },
+    {
+      "timestamp_seconds": 41.766667,
+      "kind": "result",
+      "description": "A ring formed from 6.51 mm and 4.8 mm circles first appears with the rectangular outline.",
+      "preceding_frame_seconds": 41.733333,
+      "visible_frame_seconds": 41.766667
+    },
+    {
+      "timestamp_seconds": 49.7,
+      "kind": "result",
+      "description": "The translated ring expression produces three evenly spaced ring outlines inside the rectangular frame.",
+      "preceding_frame_seconds": 49.666667,
+      "visible_frame_seconds": 49.7
+    },
+    {
+      "timestamp_seconds": 62.4,
+      "kind": "result",
+      "description": "Extruding the outline and rings by 10 mm yields a tall open-sided-wall base with three cylindrical supports inside.",
+      "preceding_frame_seconds": 62.366667,
+      "visible_frame_seconds": 62.4
+    },
+    {
+      "timestamp_seconds": 65.2,
+      "kind": "result",
+      "description": "Using BASE_HEIGHT minus THICKNESS for the extrusion visibly shortens the base and its three supports.",
+      "preceding_frame_seconds": 65.166667,
+      "visible_frame_seconds": 65.2
+    },
+    {
+      "timestamp_seconds": 78.766667,
+      "kind": "failure",
+      "description": "The evaluator reports 'Invalid operator: Workpiece(Sketch)' while the cap definition is being added.",
+      "preceding_frame_seconds": 78.733333,
+      "visible_frame_seconds": 78.766667
+    },
+    {
+      "timestamp_seconds": 80.633333,
+      "kind": "edit",
+      "description": "The valid cap declaration extrudes Rect(width, height) by THICKNESS. The diagnostic clears and the model returns.",
+      "preceding_frame_seconds": 80.6,
+      "visible_frame_seconds": 80.633333
+    },
+    {
+      "timestamp_seconds": 87.666667,
+      "kind": "result",
+      "description": "Aligning the cap and base along Z yields a closed rectangular brick body.",
+      "preceding_frame_seconds": 87.633333,
+      "visible_frame_seconds": 87.666667
+    },
+    {
+      "timestamp_seconds": 90,
+      "kind": "result",
+      "description": "The Z alignment with 10 mm spacing separates the cap from the base in an exploded view.",
+      "preceding_frame_seconds": 89.966667,
+      "visible_frame_seconds": 90
+    },
+    {
+      "timestamp_seconds": 107.766667,
+      "kind": "failure",
+      "description": "The completed distribute_grid call fails evaluation with 'cannot find initialization for those arguments'.",
+      "preceding_frame_seconds": 107.733333,
+      "visible_frame_seconds": 107.766667
+    },
+    {
+      "timestamp_seconds": 108.466667,
+      "kind": "edit",
+      "description": "The revised knob distribution statement evaluates successfully and the closed body returns.",
+      "preceding_frame_seconds": 108.433333,
+      "visible_frame_seconds": 108.466667
+    },
+    {
+      "timestamp_seconds": 112.366667,
+      "kind": "result",
+      "description": "The cap gains eight cylindrical knobs when the extruded knob geometry joins the base and cap.",
+      "preceding_frame_seconds": 112.333333,
+      "visible_frame_seconds": 112.366667
+    },
+    {
+      "timestamp_seconds": 113.933333,
+      "kind": "result",
+      "description": "The corrected grid shows eight knobs evenly arranged as two columns of four along the brick's length.",
+      "preceding_frame_seconds": 113.9,
+      "visible_frame_seconds": 113.933333
+    },
+    {
+      "timestamp_seconds": 116.333333,
+      "kind": "result",
+      "description": "Exploded alignment now separates all three parts, the hollow base, the cap, and the knob layer.",
+      "preceding_frame_seconds": 116.3,
+      "visible_frame_seconds": 116.333333
+    },
+    {
+      "timestamp_seconds": 129.8,
+      "kind": "edit",
+      "description": "The knob distribution evaluates with parameterized row and column counts alongside the new dimension formulas.",
+      "preceding_frame_seconds": 129.766667,
+      "visible_frame_seconds": 129.8
+    },
+    {
+      "timestamp_seconds": 136.5,
+      "kind": "result",
+      "description": "Changing rows from two to three widens the rendered model and gives it twelve knobs arranged in three rows.",
+      "preceding_frame_seconds": 136.466667,
+      "visible_frame_seconds": 136.5
+    },
+    {
+      "timestamp_seconds": 156.4,
+      "kind": "edit",
+      "description": "The custom array operation now evaluates using row and column counts to multiply and distribute its input.",
+      "preceding_frame_seconds": 156.366667,
+      "visible_frame_seconds": 156.4
+    },
+    {
+      "timestamp_seconds": 161.966667,
+      "kind": "result",
+      "description": "Applying the array operation to the underside ring produces six visible supports in two groups of three.",
+      "preceding_frame_seconds": 161.933333,
+      "visible_frame_seconds": 161.966667
+    },
+    {
+      "timestamp_seconds": 170.1,
+      "kind": "edit",
+      "description": "The knob definition now uses the custom array directly with extrusion. The visibly overlaid excess knob shapes around the base disappear.",
+      "preceding_frame_seconds": 170.066667,
+      "visible_frame_seconds": 170.1
+    },
+    {
+      "timestamp_seconds": 180,
+      "kind": "edit",
+      "description": "The reusable array operation now uses SPACING internally and both call sites evaluate with two arguments.",
+      "preceding_frame_seconds": 179.966667,
+      "visible_frame_seconds": 180
+    },
+    {
+      "timestamp_seconds": 193.5,
+      "kind": "result",
+      "description": "The revised base-height multiplier yields a visibly taller 12-knob brick while keeping the footprint and cap.",
+      "preceding_frame_seconds": 193.466667,
+      "visible_frame_seconds": 193.5
+    },
+    {
+      "timestamp_seconds": 211,
+      "kind": "result",
+      "description": "The reusable Brick part first evaluates its four-column, two-row call and renders an eight-knob brick.",
+      "preceding_frame_seconds": 210.966667,
+      "visible_frame_seconds": 211
+    },
+    {
+      "timestamp_seconds": 214.633333,
+      "kind": "result",
+      "description": "Passing the range 1 through 4 as the column argument produces overlapping bricks with different widths.",
+      "preceding_frame_seconds": 214.6,
+      "visible_frame_seconds": 214.633333
+    },
+    {
+      "timestamp_seconds": 216.033333,
+      "kind": "result",
+      "description": "A range for rows as well as columns yields overlapping brick footprints with differing widths and depths.",
+      "preceding_frame_seconds": 216,
+      "visible_frame_seconds": 216.033333
+    },
+    {
+      "timestamp_seconds": 220,
+      "kind": "result",
+      "description": "The two-dimension set is spread into a visible 4 by 4 grid of separate bricks using 15 cm extents.",
+      "preceding_frame_seconds": 219.966667,
+      "visible_frame_seconds": 220
+    },
+    {
+      "timestamp_seconds": 224.333333,
+      "kind": "result",
+      "description": "Multiplying BASE_HEIGHT by the range 1 through 4 adds multiple height variants to the rendered set.",
+      "preceding_frame_seconds": 224.3,
+      "visible_frame_seconds": 224.333333
+    },
+    {
+      "timestamp_seconds": 226.633333,
+      "kind": "result",
+      "description": "The model updates to a dense 8 by 8 arrangement of bricks with variations in height and stud count.",
+      "preceding_frame_seconds": 226.6,
+      "visible_frame_seconds": 226.633333
+    },
+    {
+      "timestamp_seconds": 229.933333,
+      "kind": "edit",
+      "description": "The final distribution expression uses 27cm for both extents of the 8 by 8 set.",
+      "preceding_frame_seconds": 229.9,
+      "visible_frame_seconds": 229.933333
+    },
+    {
+      "timestamp_seconds": 235.933333,
+      "kind": "new_information",
+      "description": "The Share panel first shows a generated QR code for the current model, next to copy and STL export controls.",
+      "preceding_frame_seconds": 235.9,
+      "visible_frame_seconds": 235.933333
+    },
+    {
+      "timestamp_seconds": 236.166667,
+      "kind": "result",
+      "description": "The Share panel changes Copy link to Copied, confirming the model link was copied.",
+      "preceding_frame_seconds": 236.133333,
+      "visible_frame_seconds": 236.166667
+    },
+    {
+      "timestamp_seconds": 236.366667,
+      "kind": "result",
+      "description": "The browser's download panel first displays the newly exported brick(1).stl file above the preceding brick STL.",
+      "preceding_frame_seconds": 236.333333,
+      "visible_frame_seconds": 236.366667
+    }
+  ],
+  "uncertain_events": [
+    {
+      "interval_seconds": [
+        92,
+        104.9
+      ],
+      "description": "The operations import and some knob setup text settle across a series of auto-update passes. The first completed native frame of each isolated source edit was not established."
+    },
+    {
+      "interval_seconds": [
+        112.36,
+        114
+      ],
+      "description": "The two-by-two knob preview appears between opposite eight-knob orientations while the distribution arguments are being replaced. Only the later committed layout is counted."
+    },
+    {
+      "interval_seconds": [
+        141,
+        156.4
+      ],
+      "description": "An empty array operation becomes syntactically valid before its usable body is added. The usable operation is counted."
+    },
+    {
+      "interval_seconds": [
+        166.5,
+        171
+      ],
+      "description": "Combined old and new distribution passes briefly rendered stray knob geometry. That temporary intermediate is excluded."
+    },
+    {
+      "interval_seconds": [
+        188,
+        192
+      ],
+      "description": "The base-height variable is added and wired into extrusion across several code edits. The visibly taller successful model is verified, while the individual text completion clock is unresolved."
+    },
+    {
+      "interval_seconds": [
+        207.73,
+        208.2
+      ],
+      "description": "Brick initialization reports a failure while the new call is still being typed. Whether this is a distinct attempted invocation is ambiguous."
+    },
+    {
+      "interval_seconds": [
+        217.4,
+        219.96
+      ],
+      "description": "A repeated distribution argument error and a misspelled unit occur during entry of the grid call. These partial states are excluded."
+    },
+    {
+      "interval_seconds": [
+        225.5,
+        229.9
+      ],
+      "description": "Several quickly replaced preview grid extents and a partial width-by-height grid were visible during adjustment to the final spacing. The completed 8 by 8 arrangement and durable final setting are counted."
+    }
+  ]
+}

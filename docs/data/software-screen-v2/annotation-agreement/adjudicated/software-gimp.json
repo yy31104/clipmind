@@ -1,0 +1,56 @@
+{
+  "case_id": "software-gimp",
+  "input_sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+  "pass_a_sha256": "e18006f8e54639bd6bb2defa66d0c21cbddc5f3102a813310e33cbf875f318d2",
+  "pass_b_sha256": "2674f028668104f278292c6e0a6fcf32aacef3ebc81d8b90e2dccc657708218a",
+  "decisions": [
+    {
+      "a": 11.424,
+      "b": 11.424,
+      "keep": "a",
+      "reason": "The wide-bordered source page replaces the tighter crop and its native dimensions are visible in the document title."
+    },
+    {
+      "a": 44.727,
+      "b": 44.727,
+      "keep": "b",
+      "reason": "A solid white portrait canvas and background layer are available. The preceding repaint shows a partial white band and transparency."
+    },
+    {
+      "a": 70.455,
+      "b": 70.455,
+      "keep": "a",
+      "reason": "The bottom strip and caption of the cycling image disappear from the selection, completing the cut on the donor page."
+    },
+    {
+      "a": 86.758,
+      "b": 86.758,
+      "keep": "b",
+      "reason": "Both photographs become visible in the working canvas with a floating paste above the background. The nearby discarded duplicate only adds a layer thumbnail to an otherwise blank canvas."
+    },
+    {
+      "a": 94.152,
+      "b": 94.152,
+      "keep": "a",
+      "reason": "The warning on the duplicate asks whether to save before closing and presents three choices. Its text is already visible in the translucent preceding frame, so the shared annotated onset has fade-related uncertainty."
+    },
+    {
+      "a": 152.303,
+      "b": 152.303,
+      "keep": "a",
+      "reason": "The Scale Layer dialog exposes the previous 926 × 1392 pixel dimensions and Cubic interpolation after the command menu closes."
+    },
+    {
+      "a": 187.606,
+      "b": null,
+      "keep": null,
+      "reason": "The scale dialog closes over the old photo geometry. The 907 × 1363 fields behind the apply action and the dismissal are stages of the single scale operation completed in the later canvas repaint."
+    },
+    {
+      "a": 188.455,
+      "b": 188.455,
+      "keep": "b",
+      "reason": "The lower cycling photograph and caption switch to the new inset after the upper photograph has already redrawn. The source supports one completed scale result at this frame."
+    }
+  ]
+}

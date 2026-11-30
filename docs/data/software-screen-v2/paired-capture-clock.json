@@ -1,0 +1,142 @@
+{
+  "revision": "dad771a0fdd30cf6b1ac4554857b4283e47ab182",
+  "labels_sha256": "d805e40eb8de7043da0da44c7777c2064685d42f68895c8208bf204dedcacb77",
+  "phase_count": 256,
+  "tolerance_seconds": 1,
+  "backends": {
+    "mac": {
+      "totals": {
+        "covered": 334,
+        "matched": 334,
+        "count": 1535,
+        "references": 344,
+        "clock_matches": 293.34375
+      },
+      "cases": {
+        "software-gimp": {
+          "covered": 18,
+          "matched": 18,
+          "count": 53,
+          "references": 19,
+          "clock_matches": 10.54296875
+        },
+        "software-live-kotlin": {
+          "covered": 92,
+          "matched": 92,
+          "count": 716,
+          "references": 95,
+          "clock_matches": 95.0
+        },
+        "mucad-parametric-bricks": {
+          "covered": 59,
+          "matched": 59,
+          "count": 247,
+          "references": 61,
+          "clock_matches": 61.0
+        },
+        "ocdp-inkscape": {
+          "covered": 61,
+          "matched": 61,
+          "count": 205,
+          "references": 62,
+          "clock_matches": 62.0
+        },
+        "r03-a03": {
+          "covered": 44,
+          "matched": 44,
+          "count": 185,
+          "references": 47,
+          "clock_matches": 13.85546875
+        },
+        "derbeth-sunpinyin": {
+          "covered": 32,
+          "matched": 32,
+          "count": 50,
+          "references": 32,
+          "clock_matches": 31.546875
+        },
+        "distrotube-calc-charts": {
+          "covered": 16,
+          "matched": 16,
+          "count": 61,
+          "references": 16,
+          "clock_matches": 16.0
+        },
+        "howard-abrams-eshell": {
+          "covered": 12,
+          "matched": 12,
+          "count": 18,
+          "references": 12,
+          "clock_matches": 3.3984375
+        }
+      }
+    },
+    "docker": {
+      "totals": {
+        "covered": 334,
+        "matched": 334,
+        "count": 1520,
+        "references": 344,
+        "clock_matches": 293.0234375
+      },
+      "cases": {
+        "software-gimp": {
+          "covered": 18,
+          "matched": 18,
+          "count": 53,
+          "references": 19,
+          "clock_matches": 10.54296875
+        },
+        "software-live-kotlin": {
+          "covered": 92,
+          "matched": 92,
+          "count": 708,
+          "references": 95,
+          "clock_matches": 95.0
+        },
+        "mucad-parametric-bricks": {
+          "covered": 59,
+          "matched": 59,
+          "count": 246,
+          "references": 61,
+          "clock_matches": 61.0
+        },
+        "ocdp-inkscape": {
+          "covered": 61,
+          "matched": 61,
+          "count": 203,
+          "references": 62,
+          "clock_matches": 62.0
+        },
+        "r03-a03": {
+          "covered": 44,
+          "matched": 44,
+          "count": 181,
+          "references": 47,
+          "clock_matches": 13.53515625
+        },
+        "derbeth-sunpinyin": {
+          "covered": 32,
+          "matched": 32,
+          "count": 50,
+          "references": 32,
+          "clock_matches": 31.546875
+        },
+        "distrotube-calc-charts": {
+          "covered": 16,
+          "matched": 16,
+          "count": 61,
+          "references": 16,
+          "clock_matches": 16.0
+        },
+        "howard-abrams-eshell": {
+          "covered": 12,
+          "matched": 12,
+          "count": 18,
+          "references": 12,
+          "clock_matches": 3.3984375
+        }
+      }
+    }
+  }
+}

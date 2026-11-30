@@ -1,0 +1,472 @@
+{
+  "case_id": "software-live-kotlin",
+  "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+  "review_window_seconds": [
+    237.68,
+    1228.76
+  ],
+  "coverage_method": "Reviewed 237.68–1228.76 seconds with 15-second source overview sampling, full-window scene and region difference navigation, and adaptively tighter 720×576 source stills for code, console and rendered previews. Most large outcomes have adjacent native-frame checks. Some editor changes and brief output lines have wider before-and-after brackets, which locate the first confirmed post-change frame. The overview is sampled rather than continuous visual inspection of every frame. The opening OPENRNDR editor is baseline. AI-assisted annotation. Human review pending.",
+  "coverage_intervals": [
+    [
+      237.68,
+      1228.76
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 255.22,
+      "kind": "result",
+      "description": "The first run opens a black OPENRNDR preview window beside the IntelliJ code. The preceding frame is still drawing the window.",
+      "preceding_frame_seconds": 255.2,
+      "visible_frame_seconds": 255.22
+    },
+    {
+      "timestamp_seconds": 262.2,
+      "kind": "result",
+      "description": "The running preview switches from black to pink while the editor shows drawer.clear(ColorRGBa.PINK).",
+      "preceding_frame_seconds": 262.18,
+      "visible_frame_seconds": 262.2
+    },
+    {
+      "timestamp_seconds": 275.62,
+      "kind": "result",
+      "description": "A solid white circle appears on the pink live preview from the completed drawer.circle call with the drawer bounds center and a radius of 250.",
+      "preceding_frame_seconds": 275.6,
+      "visible_frame_seconds": 275.62
+    },
+    {
+      "timestamp_seconds": 286.42,
+      "kind": "result",
+      "description": "The live white circle acquires a thick black border after the edit sets drawer.strokeWeight to 10.0.",
+      "preceding_frame_seconds": 286.4,
+      "visible_frame_seconds": 286.42
+    },
+    {
+      "timestamp_seconds": 298.02,
+      "kind": "result",
+      "description": "The black border disappears visually as the live program applies ColorRGBa.WHITE.opacify(0.5) to the stroke.",
+      "preceding_frame_seconds": 298.0,
+      "visible_frame_seconds": 298.02
+    },
+    {
+      "timestamp_seconds": 314.72,
+      "kind": "edit",
+      "description": "The editor shows the completed time-driven radius expression val r = 250.0 + sin(seconds) * 50.0.",
+      "preceding_frame_seconds": 314.0,
+      "visible_frame_seconds": 314.72
+    },
+    {
+      "timestamp_seconds": 326.94,
+      "kind": "result",
+      "description": "The circle call uses r as its radius and the running white circle starts varying in size. Nearby frames show the same circle at visibly different sizes.",
+      "preceding_frame_seconds": 326.04,
+      "visible_frame_seconds": 326.94
+    },
+    {
+      "timestamp_seconds": 354.0,
+      "kind": "edit",
+      "description": "A newly created P00_LGM Kotlin source now contains an OPENRNDR application and program skeleton.",
+      "preceding_frame_seconds": 350.34,
+      "visible_frame_seconds": 354.0
+    },
+    {
+      "timestamp_seconds": 375.7,
+      "kind": "edit",
+      "description": "The drop-text listener now contains the committed println(it) call so it can log the event.",
+      "preceding_frame_seconds": 375.68,
+      "visible_frame_seconds": 375.7
+    },
+    {
+      "timestamp_seconds": 383.86,
+      "kind": "result",
+      "description": "The run console prints a dropped-text event with position coordinates and a dropped path while the black preview is open.",
+      "preceding_frame_seconds": 383.84,
+      "visible_frame_seconds": 383.86
+    },
+    {
+      "timestamp_seconds": 451.38,
+      "kind": "new_information",
+      "description": "The project image preview renders the white freeform contour on a black field when 0.png is opened.",
+      "preceding_frame_seconds": 451.36,
+      "visible_frame_seconds": 451.38
+    },
+    {
+      "timestamp_seconds": 458.0,
+      "kind": "edit",
+      "description": "The initial image assignment now has a complete loadImage path pointing to data/images/0.png.",
+      "preceding_frame_seconds": 456.12,
+      "visible_frame_seconds": 458.0
+    },
+    {
+      "timestamp_seconds": 462.64,
+      "kind": "edit",
+      "description": "The render callback now draws the image buffer with drawer.image(img).",
+      "preceding_frame_seconds": 462.34,
+      "visible_frame_seconds": 462.64
+    },
+    {
+      "timestamp_seconds": 468.26,
+      "kind": "failure",
+      "description": "The first image-loading run shows FAILED for the P00_LGM task. The output continues into an exception and a nonzero Java process exit.",
+      "preceding_frame_seconds": 468.24,
+      "visible_frame_seconds": 468.26
+    },
+    {
+      "timestamp_seconds": 542.0,
+      "kind": "edit",
+      "description": "The program now initializes img inside program with drawImage(64, 64) and an empty drawing lambda. The existing extend callback draws that buffer.",
+      "preceding_frame_seconds": 541.0,
+      "visible_frame_seconds": 542.0
+    },
+    {
+      "timestamp_seconds": 561.14,
+      "kind": "edit",
+      "description": "The drop handler now turns the first dropped text into a File and uses f.exists() as its guard.",
+      "preceding_frame_seconds": 560.22,
+      "visible_frame_seconds": 561.14
+    },
+    {
+      "timestamp_seconds": 571.04,
+      "kind": "edit",
+      "description": "The guarded drop handler replaces img with loadImage(f.absolutePath), resolving its previously incomplete argument.",
+      "preceding_frame_seconds": 570.8,
+      "visible_frame_seconds": 571.04
+    },
+    {
+      "timestamp_seconds": 571.6,
+      "kind": "edit",
+      "description": "The handler contains img.destroy() before replacing the image buffer and the revised code is launched.",
+      "preceding_frame_seconds": 571.5,
+      "visible_frame_seconds": 571.6
+    },
+    {
+      "timestamp_seconds": 577.48,
+      "kind": "failure",
+      "description": "The revised drop-handling attempt ends in a red BUILD FAILED result for P00_LGM.",
+      "preceding_frame_seconds": 577.46,
+      "visible_frame_seconds": 577.48
+    },
+    {
+      "timestamp_seconds": 609.0,
+      "kind": "new_information",
+      "description": "Scrolling the failed run's console exposes the specific cause, a java.lang.IllegalStateException saying No graphical context has been set up yet.",
+      "preceding_frame_seconds": 606.0,
+      "visible_frame_seconds": 609.0
+    },
+    {
+      "timestamp_seconds": 621.74,
+      "kind": "new_information",
+      "description": "A separate 3D viewer briefly shows a gold wire-like mesh over a blue background. The recording returns to this already-visible object near the end.",
+      "preceding_frame_seconds": 621.72,
+      "visible_frame_seconds": 621.74
+    },
+    {
+      "timestamp_seconds": 642.98,
+      "kind": "result",
+      "description": "An image dropped into the later test application renders as a magnified green leaf with pale spots, replacing the black preview.",
+      "preceding_frame_seconds": 642.96,
+      "visible_frame_seconds": 642.98
+    },
+    {
+      "timestamp_seconds": 646.22,
+      "kind": "new_information",
+      "description": "The IDE console becomes readable and shows a warning that the image reader failed to probe an image, alongside the OpenGL initialization lines.",
+      "preceding_frame_seconds": 646.2,
+      "visible_frame_seconds": 646.22
+    },
+    {
+      "timestamp_seconds": 668.02,
+      "kind": "edit",
+      "description": "The program now extends Camera2D before drawing the image buffer.",
+      "preceding_frame_seconds": 666.74,
+      "visible_frame_seconds": 668.02
+    },
+    {
+      "timestamp_seconds": 676.3,
+      "kind": "result",
+      "description": "The later run demonstrates the new camera control by rotating the leaf image away from its horizontal and vertical canvas axes, exposing black corners.",
+      "preceding_frame_seconds": 674.18,
+      "visible_frame_seconds": 676.3
+    },
+    {
+      "timestamp_seconds": 690.34,
+      "kind": "edit",
+      "description": "The completed Screenshots extension is installed ahead of Camera2D in the program.",
+      "preceding_frame_seconds": 688.96,
+      "visible_frame_seconds": 690.34
+    },
+    {
+      "timestamp_seconds": 698.3,
+      "kind": "result",
+      "description": "After showing a rotated leaf preview, the run console reveals a screenshot-saved message with a PNG path in screenshots.",
+      "preceding_frame_seconds": 698.28,
+      "visible_frame_seconds": 698.3
+    },
+    {
+      "timestamp_seconds": 744.0,
+      "kind": "edit",
+      "description": "The editor shows a completed val fx1 = Perturb() declaration for the first image filter.",
+      "preceding_frame_seconds": 719.9,
+      "visible_frame_seconds": 744.0
+    },
+    {
+      "timestamp_seconds": 758.0,
+      "kind": "new_information",
+      "description": "The project reveals an SVG source in the editor with XML path elements for the vector artwork.",
+      "preceding_frame_seconds": 747.68,
+      "visible_frame_seconds": 758.0
+    },
+    {
+      "timestamp_seconds": 798.0,
+      "kind": "edit",
+      "description": "The typography setup now points loadFont to a font file in data/fonts and specifies a 400.0 size.",
+      "preceding_frame_seconds": 797.0,
+      "visible_frame_seconds": 798.0
+    },
+    {
+      "timestamp_seconds": 815.0,
+      "kind": "edit",
+      "description": "The render callback now contains the completed drawer.text call for LGM2026 with explicit x and y coordinates.",
+      "preceding_frame_seconds": 813.94,
+      "visible_frame_seconds": 815.0
+    },
+    {
+      "timestamp_seconds": 834.06,
+      "kind": "edit",
+      "description": "The callback now assigns drawer.fontMap = font before drawing the LGM2026 text.",
+      "preceding_frame_seconds": 832.56,
+      "visible_frame_seconds": 834.06
+    },
+    {
+      "timestamp_seconds": 834.68,
+      "kind": "result",
+      "description": "The live preview first renders the large white LGM2026 title at the bottom of the black canvas.",
+      "preceding_frame_seconds": 834.66,
+      "visible_frame_seconds": 834.68
+    },
+    {
+      "timestamp_seconds": 836.1,
+      "kind": "result",
+      "description": "The orange and black ring photograph appears behind the white LGM2026 title.",
+      "preceding_frame_seconds": 836.08,
+      "visible_frame_seconds": 836.1
+    },
+    {
+      "timestamp_seconds": 896.86,
+      "kind": "edit",
+      "description": "The AFTER_DRAW extension now contains the writer block with both horizontalAlign and verticalAlign set to 0.5 and the LGM2026 text call.",
+      "preceding_frame_seconds": 896.76,
+      "visible_frame_seconds": 896.86
+    },
+    {
+      "timestamp_seconds": 903.76,
+      "kind": "result",
+      "description": "The leaf image appears beneath the centered LGM2026 title after the text is moved to AFTER_DRAW. The ensuing camera movement shifts the leaf underneath the fixed lettering.",
+      "preceding_frame_seconds": 903.74,
+      "visible_frame_seconds": 903.76
+    },
+    {
+      "timestamp_seconds": 939.76,
+      "kind": "edit",
+      "description": "The Post extension now contains a completed lambda that sends its input and output to fx1.apply.",
+      "preceding_frame_seconds": 939.04,
+      "visible_frame_seconds": 939.76
+    },
+    {
+      "timestamp_seconds": 944.22,
+      "kind": "result",
+      "description": "The orange photograph first shows the Perturb distortion behind the centered white title. The image becomes flowing orange and gray contours while the letters remain legible.",
+      "preceding_frame_seconds": 944.2,
+      "visible_frame_seconds": 944.22
+    },
+    {
+      "timestamp_seconds": 967.0,
+      "kind": "edit",
+      "description": "The program declares GUI() and installs it as an extension.",
+      "preceding_frame_seconds": 959.06,
+      "visible_frame_seconds": 967.0
+    },
+    {
+      "timestamp_seconds": 980.44,
+      "kind": "edit",
+      "description": "The GUI now registers the Perturb effect via gui.add(fx1).",
+      "preceding_frame_seconds": 977.0,
+      "visible_frame_seconds": 980.44
+    },
+    {
+      "timestamp_seconds": 989.26,
+      "kind": "new_information",
+      "description": "The live preview opens with a new gray Perturb control sidebar on the left of LGM2026.",
+      "preceding_frame_seconds": 989.24,
+      "visible_frame_seconds": 989.26
+    },
+    {
+      "timestamp_seconds": 996.6,
+      "kind": "result",
+      "description": "The expanded Perturb controls are visible as the first parameter adjustment changes the shape of the distorted orange contours behind the title.",
+      "preceding_frame_seconds": 996.58,
+      "visible_frame_seconds": 996.6
+    },
+    {
+      "timestamp_seconds": 1025.14,
+      "kind": "edit",
+      "description": "A second image filter is declared as ColorCorrection.",
+      "preceding_frame_seconds": 1020.34,
+      "visible_frame_seconds": 1025.14
+    },
+    {
+      "timestamp_seconds": 1045.32,
+      "kind": "edit",
+      "description": "A third image filter is declared as CMYKHalftone.",
+      "preceding_frame_seconds": 1027.08,
+      "visible_frame_seconds": 1045.32
+    },
+    {
+      "timestamp_seconds": 1053.56,
+      "kind": "edit",
+      "description": "The three filters are combined into the completed fx1.then(fx2).then(fx3) chain.",
+      "preceding_frame_seconds": 1053.0,
+      "visible_frame_seconds": 1053.56
+    },
+    {
+      "timestamp_seconds": 1067.68,
+      "kind": "edit",
+      "description": "The GUI registers the three filter objects so their controls can be displayed.",
+      "preceding_frame_seconds": 1063.74,
+      "visible_frame_seconds": 1067.68
+    },
+    {
+      "timestamp_seconds": 1072.26,
+      "kind": "edit",
+      "description": "The postprocessing callback now applies the composed fx chain to the rendered image.",
+      "preceding_frame_seconds": 1067.68,
+      "visible_frame_seconds": 1072.26
+    },
+    {
+      "timestamp_seconds": 1074.18,
+      "kind": "result",
+      "description": "The composed-filter run starts with the centered LGM2026 title, a grainy background and separate filter sections in the sidebar.",
+      "preceding_frame_seconds": 1074.16,
+      "visible_frame_seconds": 1074.18
+    },
+    {
+      "timestamp_seconds": 1079.84,
+      "kind": "result",
+      "description": "The composed filters render the dropped background as magenta and green distortion beneath the intact white lettering.",
+      "preceding_frame_seconds": 1079.82,
+      "visible_frame_seconds": 1079.84
+    },
+    {
+      "timestamp_seconds": 1084.64,
+      "kind": "result",
+      "description": "The background becomes a high-contrast dotted halftone with cyan, magenta and yellow component marks on black. The white title remains visible.",
+      "preceding_frame_seconds": 1079.84,
+      "visible_frame_seconds": 1084.64
+    },
+    {
+      "timestamp_seconds": 1107.72,
+      "kind": "result",
+      "description": "The console reveals that the filter parameters were saved and a screenshot was written for the halftone run.",
+      "preceding_frame_seconds": 1107.7,
+      "visible_frame_seconds": 1107.72
+    },
+    {
+      "timestamp_seconds": 1117.64,
+      "kind": "new_information",
+      "description": "A prewritten font-to-images program is now visible, with render target setup and a loop over the fonts folder.",
+      "preceding_frame_seconds": 1107.72,
+      "visible_frame_seconds": 1117.64
+    },
+    {
+      "timestamp_seconds": 1119.66,
+      "kind": "new_information",
+      "description": "A separate SVG-to-mesh program is visible. The shown source reads SVG paths and constructs mesh geometry.",
+      "preceding_frame_seconds": 1119.64,
+      "visible_frame_seconds": 1119.66
+    },
+    {
+      "timestamp_seconds": 1123.88,
+      "kind": "new_information",
+      "description": "The images-to-SVG example now shows prewritten Perturb settings and input image processing.",
+      "preceding_frame_seconds": 1121.32,
+      "visible_frame_seconds": 1123.88
+    },
+    {
+      "timestamp_seconds": 1131.48,
+      "kind": "result",
+      "description": "The font batch program renders a narrow white LGM2026 wordmark on black.",
+      "preceding_frame_seconds": 1131.46,
+      "visible_frame_seconds": 1131.48
+    },
+    {
+      "timestamp_seconds": 1134.58,
+      "kind": "result",
+      "description": "The font-to-images run reports BUILD SUCCESSFUL in the console.",
+      "preceding_frame_seconds": 1134.56,
+      "visible_frame_seconds": 1134.58
+    },
+    {
+      "timestamp_seconds": 1141.04,
+      "kind": "result",
+      "description": "The IDE opens a generated PNG with a blocky, geometric LGM2026 wordmark from the image folder.",
+      "preceding_frame_seconds": 1141.02,
+      "visible_frame_seconds": 1141.04
+    },
+    {
+      "timestamp_seconds": 1142.24,
+      "kind": "result",
+      "description": "The IDE loads a narrow-lettered LGM2026 PNG in its image preview, showing the corresponding raster file after the earlier live preview.",
+      "preceding_frame_seconds": 1142.22,
+      "visible_frame_seconds": 1142.24
+    },
+    {
+      "timestamp_seconds": 1143.1,
+      "kind": "result",
+      "description": "Another output PNG displays a rounder and heavier LGM2026 font treatment.",
+      "preceding_frame_seconds": 1142.92,
+      "visible_frame_seconds": 1143.1
+    },
+    {
+      "timestamp_seconds": 1164.62,
+      "kind": "result",
+      "description": "The images-to-SVG run first shows a pink preview with three lines of tilted outline lettering about human psychology.",
+      "preceding_frame_seconds": 1164.6,
+      "visible_frame_seconds": 1164.62
+    },
+    {
+      "timestamp_seconds": 1169.16,
+      "kind": "result",
+      "description": "The images-to-SVG run reports BUILD SUCCESSFUL in the console once the pink preview closes.",
+      "preceding_frame_seconds": 1169.12,
+      "visible_frame_seconds": 1169.16
+    },
+    {
+      "timestamp_seconds": 1185.16,
+      "kind": "failure",
+      "description": "The SVG-to-mesh execution ends with a red failure for P22_svg_to_mesh and reports a nonzero Java exit.",
+      "preceding_frame_seconds": 1181.68,
+      "visible_frame_seconds": 1185.16
+    },
+    {
+      "timestamp_seconds": 1207.82,
+      "kind": "result",
+      "description": "The mesh-to-images preview renders a large white branching outline on black in place of the IDE build view.",
+      "preceding_frame_seconds": 1207.8,
+      "visible_frame_seconds": 1207.82
+    }
+  ],
+  "uncertain_events": [
+    {
+      "timestamp_seconds": 428.98,
+      "description": "An early drawImage stub briefly appears before the code changes to loading an image file. It is uncertain whether this was a usable intermediate stage."
+    },
+    {
+      "timestamp_seconds": 622.3,
+      "description": "The application switch exposes a slide editor and then the operating system display layout. The viewed frames do not establish a display-setting change."
+    },
+    {
+      "timestamp_seconds": 1185.18,
+      "description": "The gold wire mesh view returns after the P22 error. It was already visible earlier, and the footage does not establish that the failed run produced it."
+    }
+  ]
+}

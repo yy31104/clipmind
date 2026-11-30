@@ -1,0 +1,383 @@
+{
+  "case_id": "mucad-parametric-bricks",
+  "input_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+  "review_window_seconds": [
+    0,
+    240.36673177116668
+  ],
+  "coverage_method": "AI-assisted annotations; human review pending. Reviewed the entire original study window with rules.md and rules-clarified.md. Viewed source frames in the 2-second sweep cad-sweep and the exact final frame at 240.366667 seconds. Used source frame differences only as navigation. Compared native before/after frames in the editor, renderer, Diagnostics, and browser downloads for each included event. The cda through cdn sheets have accompanying clock indexes.",
+  "coverage_intervals": [
+    [
+      0,
+      240.36673177116668
+    ]
+  ],
+  "events": [
+    {
+      "timestamp_seconds": 2.3,
+      "kind": "edit",
+      "description": "The selected old program is removed. Only the two license comments remain in the editor.",
+      "preceding_frame_seconds": 2.266667,
+      "visible_frame_seconds": 2.3
+    },
+    {
+      "timestamp_seconds": 3.666667,
+      "kind": "edit",
+      "description": "The first complete constant sets the stud spacing to 8 mm.",
+      "preceding_frame_seconds": 3.633333,
+      "visible_frame_seconds": 3.666667
+    },
+    {
+      "timestamp_seconds": 7.433333,
+      "kind": "edit",
+      "description": "A complete second constant sets the wall thickness to 1.2 mm.",
+      "preceding_frame_seconds": 7.4,
+      "visible_frame_seconds": 7.433333
+    },
+    {
+      "timestamp_seconds": 9.9,
+      "kind": "edit",
+      "description": "The completed BASE_HEIGHT constant sets the height to 9.6 mm.",
+      "preceding_frame_seconds": 9.866667,
+      "visible_frame_seconds": 9.9
+    },
+    {
+      "timestamp_seconds": 11.5,
+      "kind": "edit",
+      "description": "The completed TOLERANCE constant sets the clearance to 0.2 mm.",
+      "preceding_frame_seconds": 11.466667,
+      "visible_frame_seconds": 11.5
+    },
+    {
+      "timestamp_seconds": 14.3,
+      "kind": "edit",
+      "description": "The width expression completes with four stud spacings minus the tolerance.",
+      "preceding_frame_seconds": 14.266667,
+      "visible_frame_seconds": 14.3
+    },
+    {
+      "timestamp_seconds": 16.8,
+      "kind": "edit",
+      "description": "The height expression completes with two stud spacings minus the tolerance.",
+      "preceding_frame_seconds": 16.766667,
+      "visible_frame_seconds": 16.8
+    },
+    {
+      "timestamp_seconds": 18.5,
+      "kind": "edit",
+      "description": "The standalone Rect(width, height) statement is complete. The corresponding filled sketch appears on auto-update.",
+      "preceding_frame_seconds": 18.466667,
+      "visible_frame_seconds": 18.5
+    },
+    {
+      "timestamp_seconds": 21.466667,
+      "kind": "edit",
+      "description": "The rectangle is assigned to rect, making the sketch available for the inset operation.",
+      "preceding_frame_seconds": 21.433333,
+      "visible_frame_seconds": 21.466667
+    },
+    {
+      "timestamp_seconds": 26.4,
+      "kind": "failure",
+      "description": "The completed inset assignment fails resolution. The Diagnostics panel reads Unresolved symbol: buffer.",
+      "preceding_frame_seconds": 26.366667,
+      "visible_frame_seconds": 26.4
+    },
+    {
+      "timestamp_seconds": 29.533333,
+      "kind": "edit",
+      "description": "The editor completes the import of std::ops::buffer. The rectangle subtraction remains available for the next display statement.",
+      "preceding_frame_seconds": 29.5,
+      "visible_frame_seconds": 29.533333
+    },
+    {
+      "timestamp_seconds": 31.266667,
+      "kind": "result",
+      "description": "After the frame expression is evaluated for display, the model panel first shows a hollow rectangular outline.",
+      "preceding_frame_seconds": 31.233333,
+      "visible_frame_seconds": 31.266667
+    },
+    {
+      "timestamp_seconds": 41.766667,
+      "kind": "result",
+      "description": "Subtracting a 4.8 mm circle from a 6.51 mm circle yields a ring inside the frame.",
+      "preceding_frame_seconds": 41.733333,
+      "visible_frame_seconds": 41.766667
+    },
+    {
+      "timestamp_seconds": 49.7,
+      "kind": "result",
+      "description": "The translated ring layout first renders three separate rings inside the outline.",
+      "preceding_frame_seconds": 49.666667,
+      "visible_frame_seconds": 49.7
+    },
+    {
+      "timestamp_seconds": 62.4,
+      "kind": "result",
+      "description": "The 10 mm extrusion yields the three-dimensional open base and three tubular supports.",
+      "preceding_frame_seconds": 62.366667,
+      "visible_frame_seconds": 62.4
+    },
+    {
+      "timestamp_seconds": 65.2,
+      "kind": "result",
+      "description": "The base extrusion using BASE_HEIGHT minus THICKNESS yields a shorter base.",
+      "preceding_frame_seconds": 65.166667,
+      "visible_frame_seconds": 65.2
+    },
+    {
+      "timestamp_seconds": 80.366667,
+      "kind": "edit",
+      "description": "The cap declaration completes, extruding the rectangular sketch by THICKNESS.",
+      "preceding_frame_seconds": 80.333333,
+      "visible_frame_seconds": 80.366667
+    },
+    {
+      "timestamp_seconds": 87.666667,
+      "kind": "result",
+      "description": "With base and cap aligned along Z, the renderer first shows the closed body.",
+      "preceding_frame_seconds": 87.633333,
+      "visible_frame_seconds": 87.666667
+    },
+    {
+      "timestamp_seconds": 90,
+      "kind": "result",
+      "description": "The requested 10 mm Z spacing produces an exploded view with the cap visibly above the base.",
+      "preceding_frame_seconds": 89.966667,
+      "visible_frame_seconds": 90
+    },
+    {
+      "timestamp_seconds": 94.633333,
+      "kind": "edit",
+      "description": "The editor replaces the narrow buffer import with a complete std::ops wildcard import.",
+      "preceding_frame_seconds": 94.6,
+      "visible_frame_seconds": 94.633333
+    },
+    {
+      "timestamp_seconds": 108.466667,
+      "kind": "edit",
+      "description": "The four-argument stud distribution definition first evaluates successfully. The closed body remains the application's displayed shape.",
+      "preceding_frame_seconds": 108.433333,
+      "visible_frame_seconds": 108.466667
+    },
+    {
+      "timestamp_seconds": 113.933333,
+      "kind": "result",
+      "description": "The renderer shows the intended eight studs arranged evenly across two columns along the length of the brick.",
+      "preceding_frame_seconds": 113.9,
+      "visible_frame_seconds": 113.933333
+    },
+    {
+      "timestamp_seconds": 116.333333,
+      "kind": "result",
+      "description": "A three-part exploded view separates the base, cap and studs.",
+      "preceding_frame_seconds": 116.3,
+      "visible_frame_seconds": 116.333333
+    },
+    {
+      "timestamp_seconds": 125.666667,
+      "kind": "edit",
+      "description": "Both dimensions now use the configured column and row counts rather than literal counts.",
+      "preceding_frame_seconds": 125.633333,
+      "visible_frame_seconds": 125.666667
+    },
+    {
+      "timestamp_seconds": 129.8,
+      "kind": "edit",
+      "description": "The stud definition first evaluates with columns replacing the fixed second grid count.",
+      "preceding_frame_seconds": 129.766667,
+      "visible_frame_seconds": 129.8
+    },
+    {
+      "timestamp_seconds": 136.5,
+      "kind": "result",
+      "description": "Using three rows instead of two widens the body and renders a three-by-four grid of studs.",
+      "preceding_frame_seconds": 136.466667,
+      "visible_frame_seconds": 136.5
+    },
+    {
+      "timestamp_seconds": 156.4,
+      "kind": "edit",
+      "description": "The new array operation's body evaluates with row and column count and spacing arguments.",
+      "preceding_frame_seconds": 156.366667,
+      "visible_frame_seconds": 156.4
+    },
+    {
+      "timestamp_seconds": 161.966667,
+      "kind": "result",
+      "description": "The underside now has six tubes after switching its distribution to the custom array operation.",
+      "preceding_frame_seconds": 161.933333,
+      "visible_frame_seconds": 161.966667
+    },
+    {
+      "timestamp_seconds": 170.1,
+      "kind": "result",
+      "description": "The stud calculation now uses the new array operation and extrusion directly. The excess duplicated geometry disappears.",
+      "preceding_frame_seconds": 170.066667,
+      "visible_frame_seconds": 170.1
+    },
+    {
+      "timestamp_seconds": 180,
+      "kind": "edit",
+      "description": "The simplified array operation and both call sites work with two arguments and source spacing from the shared constant.",
+      "preceding_frame_seconds": 179.966667,
+      "visible_frame_seconds": 180
+    },
+    {
+      "timestamp_seconds": 191.6,
+      "kind": "edit",
+      "description": "The base extrusion first uses the new base_height variable in place of the fixed constant.",
+      "preceding_frame_seconds": 191.566667,
+      "visible_frame_seconds": 191.6
+    },
+    {
+      "timestamp_seconds": 193.5,
+      "kind": "result",
+      "description": "The new height multiplier renders a taller brick with the same stud layout and footprint.",
+      "preceding_frame_seconds": 193.466667,
+      "visible_frame_seconds": 193.5
+    },
+    {
+      "timestamp_seconds": 207.766667,
+      "kind": "failure",
+      "description": "The completed Brick(4, 2, BASE_HEIGHT) call reports that the part cannot find initialization for those arguments.",
+      "preceding_frame_seconds": 207.733333,
+      "visible_frame_seconds": 207.766667
+    },
+    {
+      "timestamp_seconds": 211,
+      "kind": "result",
+      "description": "The parameterized Brick part successfully renders a four-column, two-row model from its typed arguments.",
+      "preceding_frame_seconds": 210.966667,
+      "visible_frame_seconds": 211
+    },
+    {
+      "timestamp_seconds": 214.633333,
+      "kind": "result",
+      "description": "The first range argument renders overlapping models with four different widths.",
+      "preceding_frame_seconds": 214.6,
+      "visible_frame_seconds": 214.633333
+    },
+    {
+      "timestamp_seconds": 216.033333,
+      "kind": "result",
+      "description": "Adding a range for the second size argument also varies model depth.",
+      "preceding_frame_seconds": 216,
+      "visible_frame_seconds": 216.033333
+    },
+    {
+      "timestamp_seconds": 218.933333,
+      "kind": "failure",
+      "description": "A completed two-extent distribute_grid call fails with a diagnostic that no initialization matches those arguments.",
+      "preceding_frame_seconds": 218.9,
+      "visible_frame_seconds": 218.933333
+    },
+    {
+      "timestamp_seconds": 220,
+      "kind": "result",
+      "description": "The complete four-argument distribution renders sixteen separate brick variants across a grid.",
+      "preceding_frame_seconds": 219.966667,
+      "visible_frame_seconds": 220
+    },
+    {
+      "timestamp_seconds": 224.333333,
+      "kind": "result",
+      "description": "The new height range adds several visibly different heights across the brick variants.",
+      "preceding_frame_seconds": 224.3,
+      "visible_frame_seconds": 224.333333
+    },
+    {
+      "timestamp_seconds": 225.833333,
+      "kind": "edit",
+      "description": "The source sets both distribution counts to eight for the full set of size and height variations.",
+      "preceding_frame_seconds": 225.8,
+      "visible_frame_seconds": 225.833333
+    },
+    {
+      "timestamp_seconds": 229.933333,
+      "kind": "edit",
+      "description": "The spacing expression is set to 27 cm for both extents of the final grid.",
+      "preceding_frame_seconds": 229.9,
+      "visible_frame_seconds": 229.933333
+    },
+    {
+      "timestamp_seconds": 235.933333,
+      "kind": "new_information",
+      "description": "The opened share panel first shows the current model's generated QR code.",
+      "preceding_frame_seconds": 235.9,
+      "visible_frame_seconds": 235.933333
+    },
+    {
+      "timestamp_seconds": 236.166667,
+      "kind": "result",
+      "description": "The control changes from Copy link to Copied.",
+      "preceding_frame_seconds": 236.133333,
+      "visible_frame_seconds": 236.166667
+    },
+    {
+      "timestamp_seconds": 236.366667,
+      "kind": "result",
+      "description": "The browser downloads list adds the new brick(1).stl output item.",
+      "preceding_frame_seconds": 236.333333,
+      "visible_frame_seconds": 236.366667
+    },
+    {
+      "timestamp_seconds": 237.666667,
+      "kind": "result",
+      "description": "The browser adds brick-qr.png to Downloads after the QR image export.",
+      "preceding_frame_seconds": 237.633333,
+      "visible_frame_seconds": 237.666667
+    }
+  ],
+  "uncertain_events": [
+    {
+      "interval_seconds": [
+        77.7,
+        80.366667
+      ],
+      "description": "The cap declaration generated temporary parse and operator diagnostics while the expression was unfinished."
+    },
+    {
+      "interval_seconds": [
+        104.9,
+        108.466667
+      ],
+      "description": "The first distribute_grid error for knobs is shown while entering its arguments, with a trailing comma and missing counts. A completed call is counted at its successful outcome."
+    },
+    {
+      "interval_seconds": [
+        112.3,
+        114
+      ],
+      "description": "The first transposed, overlapping end rows and the four-stud preview were replaced while the same stud layout was being completed."
+    },
+    {
+      "interval_seconds": [
+        120,
+        131.7
+      ],
+      "description": "The width, height and grid were converted through several assignments. The milestones with distinct evidence are retained. A few separate assignment onsets were too close to the transient selections to bind."
+    },
+    {
+      "interval_seconds": [
+        141,
+        156.4
+      ],
+      "description": "The array signature was valid while its body was empty. The completed body is used as the usable edit."
+    },
+    {
+      "interval_seconds": [
+        166.5,
+        170.1
+      ],
+      "description": "For a short time, the new array expression and old distribution passes both ran. The stray studs are treated as an intermediate of the same rewrite."
+    },
+    {
+      "interval_seconds": [
+        227,
+        229.933333
+      ],
+      "description": "The two grid extents pass through several compressed placements before settling at the verified common value. Intermediate widths are not counted."
+    }
+  ]
+}
