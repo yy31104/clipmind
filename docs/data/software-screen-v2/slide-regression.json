@@ -1,0 +1,1045 @@
+{
+  "maximum_recall_or_precision_drop": 0.01,
+  "clock_phases": 256,
+  "backends": {
+    "mac": {
+      "baseline": {
+        "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+        "result_sha256": "1174640cfa2effeffacf4f9478943c8ed53463991bacb1894064c154efffc2c9",
+        "runner": {
+          "wrapper_exit_code": 2,
+          "evaluator_exit_code": null,
+          "reason": "Shell wrapper parse error after the evaluator emitted all 21 case records and wrote the final report. The child process exit code was not captured.",
+          "result_sha256": "1174640cfa2effeffacf4f9478943c8ed53463991bacb1894064c154efffc2c9",
+          "log_sha256": "d57acde189692d56adea7ad7591b764c88b27dc74bb7685499f06b01c3526855",
+          "evaluator_status": "has_failures"
+        },
+        "cases": [
+          {
+            "case_id": "39c3-1611",
+            "status": "measured",
+            "references": 12,
+            "predictions": 20,
+            "matched": 12,
+            "clock_matches": 2.671875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2274",
+            "status": "measured",
+            "references": 5,
+            "predictions": 8,
+            "matched": 5,
+            "clock_matches": 0.4453125,
+            "code_characters": 76,
+            "code_errors": 4,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1317",
+            "status": "measured",
+            "references": 10,
+            "predictions": 13,
+            "matched": 9,
+            "clock_matches": 1.4453125,
+            "code_characters": 160,
+            "code_errors": 1,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1989",
+            "status": "measured",
+            "references": 4,
+            "predictions": 6,
+            "matched": 3,
+            "clock_matches": 0.265625,
+            "code_characters": 126,
+            "code_errors": 5,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1979",
+            "status": "measured",
+            "references": 3,
+            "predictions": 6,
+            "matched": 3,
+            "clock_matches": 0.19921875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2372",
+            "status": "measured",
+            "references": 10,
+            "predictions": 19,
+            "matched": 10,
+            "clock_matches": 2.0078125,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1508",
+            "status": "measured",
+            "references": 16,
+            "predictions": 18,
+            "matched": 12,
+            "clock_matches": 3.09375,
+            "code_characters": 202,
+            "code_errors": 149,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2020-python",
+            "status": "measured",
+            "references": 25,
+            "predictions": 42,
+            "matched": 24,
+            "clock_matches": 2.1484375,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "enthusiasticon-shell",
+            "status": "measured",
+            "references": 32,
+            "predictions": 51,
+            "matched": 29,
+            "clock_matches": 3.19921875,
+            "code_characters": 2298,
+            "code_errors": 186,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "wikimania-wikipie",
+            "status": "measured",
+            "references": 21,
+            "predictions": 22,
+            "matched": 21,
+            "clock_matches": 2.09765625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "fosdem2026-synctest",
+            "status": "measured",
+            "references": 45,
+            "predictions": 51,
+            "matched": 44,
+            "clock_matches": 3.34375,
+            "code_characters": 1588,
+            "code_errors": 34,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "pycontw2024-observability",
+            "status": "measured",
+            "references": 87,
+            "predictions": 118,
+            "matched": 81,
+            "clock_matches": 10.953125,
+            "code_characters": 2577,
+            "code_errors": 729,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2022-govdata",
+            "status": "measured",
+            "references": 50,
+            "predictions": 61,
+            "matched": 44,
+            "clock_matches": 6.27734375,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b01",
+            "status": "incomplete",
+            "references": 53,
+            "predictions": 107,
+            "matched": 47,
+            "clock_matches": 10.1875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 1
+          },
+          {
+            "case_id": "b02",
+            "status": "measured",
+            "references": 75,
+            "predictions": 119,
+            "matched": 59,
+            "clock_matches": 14.0078125,
+            "code_characters": 3286,
+            "code_errors": 335,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b03",
+            "status": "measured",
+            "references": 48,
+            "predictions": 47,
+            "matched": 45,
+            "clock_matches": 3.6484375,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b04",
+            "status": "measured",
+            "references": 35,
+            "predictions": 56,
+            "matched": 33,
+            "clock_matches": 3.0546875,
+            "code_characters": 448,
+            "code_errors": 40,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a01",
+            "status": "measured",
+            "references": 23,
+            "predictions": 28,
+            "matched": 23,
+            "clock_matches": 1.70703125,
+            "code_characters": 269,
+            "code_errors": 269,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a02",
+            "status": "measured",
+            "references": 22,
+            "predictions": 22,
+            "matched": 22,
+            "clock_matches": 0.90234375,
+            "code_characters": 1503,
+            "code_errors": 56,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a03",
+            "status": "measured",
+            "references": 27,
+            "predictions": 46,
+            "matched": 27,
+            "clock_matches": 1.6171875,
+            "code_characters": 1665,
+            "code_errors": 19,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a04",
+            "status": "measured",
+            "references": 67,
+            "predictions": 100,
+            "matched": 54,
+            "clock_matches": 11.41796875,
+            "code_characters": 3543,
+            "code_errors": 155,
+            "ocr_failed_frames": 0
+          }
+        ],
+        "totals": {
+          "references": 670,
+          "predictions": 960,
+          "matched": 607,
+          "clock_matches": 84.69140625,
+          "code_characters": 17741,
+          "code_errors": 1982,
+          "ocr_failed_frames": 1,
+          "recall": 0.9059701492537313,
+          "precision": 0.6322916666666667,
+          "clock_recall": 0.12640508395522387,
+          "clock_precision": 0.08822021484375,
+          "code_cer": 0.11171861789076151
+        }
+      },
+      "candidate": {
+        "commit": "36e40027a16c6fa1f3ad7bec2707620024f8cf8a",
+        "result_sha256": "ab0790750a44e6aaaa10612d89dec4df88d9fcd83781dc2a2576ffa95ad2b52d",
+        "runner": {
+          "wrapper_exit_code": 0,
+          "evaluator_status": "measured"
+        },
+        "cases": [
+          {
+            "case_id": "39c3-1611",
+            "status": "measured",
+            "references": 12,
+            "predictions": 19,
+            "matched": 11,
+            "clock_matches": 2.5390625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2274",
+            "status": "measured",
+            "references": 5,
+            "predictions": 9,
+            "matched": 5,
+            "clock_matches": 0.5078125,
+            "code_characters": 76,
+            "code_errors": 4,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1317",
+            "status": "measured",
+            "references": 10,
+            "predictions": 14,
+            "matched": 10,
+            "clock_matches": 1.55078125,
+            "code_characters": 160,
+            "code_errors": 1,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1989",
+            "status": "measured",
+            "references": 4,
+            "predictions": 6,
+            "matched": 4,
+            "clock_matches": 0.265625,
+            "code_characters": 126,
+            "code_errors": 8,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1979",
+            "status": "measured",
+            "references": 3,
+            "predictions": 4,
+            "matched": 3,
+            "clock_matches": 0.12890625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2372",
+            "status": "measured",
+            "references": 10,
+            "predictions": 21,
+            "matched": 9,
+            "clock_matches": 2.22265625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1508",
+            "status": "measured",
+            "references": 16,
+            "predictions": 17,
+            "matched": 12,
+            "clock_matches": 2.9296875,
+            "code_characters": 202,
+            "code_errors": 149,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2020-python",
+            "status": "measured",
+            "references": 25,
+            "predictions": 47,
+            "matched": 24,
+            "clock_matches": 2.40625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "enthusiasticon-shell",
+            "status": "measured",
+            "references": 32,
+            "predictions": 53,
+            "matched": 29,
+            "clock_matches": 3.30859375,
+            "code_characters": 2298,
+            "code_errors": 147,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "wikimania-wikipie",
+            "status": "measured",
+            "references": 21,
+            "predictions": 25,
+            "matched": 21,
+            "clock_matches": 2.3828125,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "fosdem2026-synctest",
+            "status": "measured",
+            "references": 45,
+            "predictions": 55,
+            "matched": 44,
+            "clock_matches": 3.62890625,
+            "code_characters": 1588,
+            "code_errors": 44,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "pycontw2024-observability",
+            "status": "measured",
+            "references": 87,
+            "predictions": 130,
+            "matched": 80,
+            "clock_matches": 12.0859375,
+            "code_characters": 2577,
+            "code_errors": 621,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2022-govdata",
+            "status": "measured",
+            "references": 50,
+            "predictions": 75,
+            "matched": 45,
+            "clock_matches": 7.73828125,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b01",
+            "status": "measured",
+            "references": 53,
+            "predictions": 101,
+            "matched": 48,
+            "clock_matches": 9.60546875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b02",
+            "status": "measured",
+            "references": 75,
+            "predictions": 135,
+            "matched": 60,
+            "clock_matches": 15.85546875,
+            "code_characters": 3286,
+            "code_errors": 322,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b03",
+            "status": "measured",
+            "references": 48,
+            "predictions": 52,
+            "matched": 44,
+            "clock_matches": 4.06640625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b04",
+            "status": "measured",
+            "references": 35,
+            "predictions": 57,
+            "matched": 33,
+            "clock_matches": 3.1171875,
+            "code_characters": 448,
+            "code_errors": 42,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a01",
+            "status": "measured",
+            "references": 23,
+            "predictions": 30,
+            "matched": 23,
+            "clock_matches": 1.83984375,
+            "code_characters": 269,
+            "code_errors": 251,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a02",
+            "status": "measured",
+            "references": 22,
+            "predictions": 24,
+            "matched": 22,
+            "clock_matches": 0.984375,
+            "code_characters": 1503,
+            "code_errors": 60,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a03",
+            "status": "measured",
+            "references": 27,
+            "predictions": 45,
+            "matched": 27,
+            "clock_matches": 1.5859375,
+            "code_characters": 1665,
+            "code_errors": 18,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a04",
+            "status": "measured",
+            "references": 67,
+            "predictions": 105,
+            "matched": 54,
+            "clock_matches": 12.0078125,
+            "code_characters": 3543,
+            "code_errors": 166,
+            "ocr_failed_frames": 0
+          }
+        ],
+        "totals": {
+          "references": 670,
+          "predictions": 1024,
+          "matched": 608,
+          "clock_matches": 90.7578125,
+          "code_characters": 17741,
+          "code_errors": 1833,
+          "ocr_failed_frames": 0,
+          "recall": 0.9074626865671642,
+          "precision": 0.59375,
+          "clock_recall": 0.13545942164179103,
+          "clock_precision": 0.08863067626953125,
+          "code_cer": 0.10331999323600699
+        }
+      },
+      "deltas": {
+        "recall": 0.0014925373134329067,
+        "precision": -0.038541666666666696
+      },
+      "passed": false
+    },
+    "docker": {
+      "baseline": {
+        "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+        "result_sha256": "c1254d0583f321cd5ed7d639f56358a7ebb054a5c519f6a92c38e88d6b4fb215",
+        "runner": {
+          "wrapper_exit_code": 1,
+          "evaluator_status": "has_failures"
+        },
+        "cases": [
+          {
+            "case_id": "39c3-1611",
+            "status": "measured",
+            "references": 12,
+            "predictions": 20,
+            "matched": 12,
+            "clock_matches": 2.671875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2274",
+            "status": "measured",
+            "references": 5,
+            "predictions": 9,
+            "matched": 5,
+            "clock_matches": 0.5078125,
+            "code_characters": 76,
+            "code_errors": 8,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1317",
+            "status": "measured",
+            "references": 10,
+            "predictions": 16,
+            "matched": 10,
+            "clock_matches": 1.78515625,
+            "code_characters": 160,
+            "code_errors": 2,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1989",
+            "status": "measured",
+            "references": 4,
+            "predictions": 5,
+            "matched": 3,
+            "clock_matches": 0.22265625,
+            "code_characters": 126,
+            "code_errors": 4,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1979",
+            "status": "measured",
+            "references": 3,
+            "predictions": 5,
+            "matched": 3,
+            "clock_matches": 0.16796875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2372",
+            "status": "measured",
+            "references": 10,
+            "predictions": 23,
+            "matched": 10,
+            "clock_matches": 2.4296875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1508",
+            "status": "measured",
+            "references": 16,
+            "predictions": 21,
+            "matched": 12,
+            "clock_matches": 3.6171875,
+            "code_characters": 202,
+            "code_errors": 35,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2020-python",
+            "status": "measured",
+            "references": 25,
+            "predictions": 40,
+            "matched": 25,
+            "clock_matches": 2.04296875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "enthusiasticon-shell",
+            "status": "measured",
+            "references": 32,
+            "predictions": 54,
+            "matched": 30,
+            "clock_matches": 3.38671875,
+            "code_characters": 2298,
+            "code_errors": 204,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "wikimania-wikipie",
+            "status": "measured",
+            "references": 21,
+            "predictions": 23,
+            "matched": 21,
+            "clock_matches": 2.19140625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "fosdem2026-synctest",
+            "status": "measured",
+            "references": 45,
+            "predictions": 51,
+            "matched": 44,
+            "clock_matches": 3.34375,
+            "code_characters": 1588,
+            "code_errors": 42,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "pycontw2024-observability",
+            "status": "measured",
+            "references": 87,
+            "predictions": 127,
+            "matched": 80,
+            "clock_matches": 11.83203125,
+            "code_characters": 2577,
+            "code_errors": 212,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2022-govdata",
+            "status": "measured",
+            "references": 50,
+            "predictions": 64,
+            "matched": 43,
+            "clock_matches": 6.6015625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b01",
+            "status": "measured",
+            "references": 53,
+            "predictions": 115,
+            "matched": 49,
+            "clock_matches": 10.94921875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b02",
+            "status": "incomplete",
+            "references": 75,
+            "predictions": 121,
+            "matched": 62,
+            "clock_matches": 14.234375,
+            "code_characters": 3286,
+            "code_errors": 243,
+            "ocr_failed_frames": 5
+          },
+          {
+            "case_id": "b03",
+            "status": "measured",
+            "references": 48,
+            "predictions": 50,
+            "matched": 47,
+            "clock_matches": 3.890625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b04",
+            "status": "measured",
+            "references": 35,
+            "predictions": 57,
+            "matched": 33,
+            "clock_matches": 3.1171875,
+            "code_characters": 448,
+            "code_errors": 98,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a01",
+            "status": "measured",
+            "references": 23,
+            "predictions": 26,
+            "matched": 23,
+            "clock_matches": 1.59765625,
+            "code_characters": 269,
+            "code_errors": 269,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a02",
+            "status": "measured",
+            "references": 22,
+            "predictions": 28,
+            "matched": 22,
+            "clock_matches": 1.125,
+            "code_characters": 1503,
+            "code_errors": 111,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a03",
+            "status": "measured",
+            "references": 27,
+            "predictions": 48,
+            "matched": 27,
+            "clock_matches": 1.6875,
+            "code_characters": 1665,
+            "code_errors": 201,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a04",
+            "status": "measured",
+            "references": 67,
+            "predictions": 100,
+            "matched": 53,
+            "clock_matches": 11.41796875,
+            "code_characters": 3543,
+            "code_errors": 396,
+            "ocr_failed_frames": 0
+          }
+        ],
+        "totals": {
+          "references": 670,
+          "predictions": 1003,
+          "matched": 614,
+          "clock_matches": 88.8203125,
+          "code_characters": 17741,
+          "code_errors": 1825,
+          "ocr_failed_frames": 5,
+          "recall": 0.9164179104477612,
+          "precision": 0.6121635094715853,
+          "clock_recall": 0.13256763059701493,
+          "clock_precision": 0.08855464855433699,
+          "code_cer": 0.10286906036863762
+        }
+      },
+      "candidate": {
+        "commit": "36e40027a16c6fa1f3ad7bec2707620024f8cf8a",
+        "result_sha256": "62e927a161dd17087124ceceb64fb5d8404cc09d3a0e569fa52cfecacad4484e",
+        "runner": {
+          "wrapper_exit_code": 1,
+          "evaluator_status": "has_failures"
+        },
+        "cases": [
+          {
+            "case_id": "39c3-1611",
+            "status": "measured",
+            "references": 12,
+            "predictions": 21,
+            "matched": 11,
+            "clock_matches": 2.8046875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2274",
+            "status": "measured",
+            "references": 5,
+            "predictions": 9,
+            "matched": 5,
+            "clock_matches": 0.5078125,
+            "code_characters": 76,
+            "code_errors": 8,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1317",
+            "status": "measured",
+            "references": 10,
+            "predictions": 17,
+            "matched": 10,
+            "clock_matches": 1.88671875,
+            "code_characters": 160,
+            "code_errors": 2,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1989",
+            "status": "measured",
+            "references": 4,
+            "predictions": 5,
+            "matched": 3,
+            "clock_matches": 0.22265625,
+            "code_characters": 126,
+            "code_errors": 3,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1979",
+            "status": "measured",
+            "references": 3,
+            "predictions": 3,
+            "matched": 3,
+            "clock_matches": 0.09765625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-2372",
+            "status": "measured",
+            "references": 10,
+            "predictions": 22,
+            "matched": 8,
+            "clock_matches": 2.3203125,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "39c3-1508",
+            "status": "measured",
+            "references": 16,
+            "predictions": 25,
+            "matched": 13,
+            "clock_matches": 4.30859375,
+            "code_characters": 202,
+            "code_errors": 49,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2020-python",
+            "status": "measured",
+            "references": 25,
+            "predictions": 49,
+            "matched": 24,
+            "clock_matches": 2.4921875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "enthusiasticon-shell",
+            "status": "measured",
+            "references": 32,
+            "predictions": 57,
+            "matched": 29,
+            "clock_matches": 3.578125,
+            "code_characters": 2298,
+            "code_errors": 117,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "wikimania-wikipie",
+            "status": "measured",
+            "references": 21,
+            "predictions": 27,
+            "matched": 21,
+            "clock_matches": 2.56640625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "fosdem2026-synctest",
+            "status": "measured",
+            "references": 45,
+            "predictions": 52,
+            "matched": 45,
+            "clock_matches": 3.421875,
+            "code_characters": 1588,
+            "code_errors": 45,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "pycontw2024-observability",
+            "status": "measured",
+            "references": 87,
+            "predictions": 132,
+            "matched": 81,
+            "clock_matches": 12.2734375,
+            "code_characters": 2577,
+            "code_errors": 229,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "coscup2022-govdata",
+            "status": "measured",
+            "references": 50,
+            "predictions": 79,
+            "matched": 41,
+            "clock_matches": 8.15625,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b01",
+            "status": "measured",
+            "references": 53,
+            "predictions": 113,
+            "matched": 48,
+            "clock_matches": 10.76171875,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b02",
+            "status": "incomplete",
+            "references": 75,
+            "predictions": 131,
+            "matched": 61,
+            "clock_matches": 15.39453125,
+            "code_characters": 3286,
+            "code_errors": 261,
+            "ocr_failed_frames": 5
+          },
+          {
+            "case_id": "b03",
+            "status": "measured",
+            "references": 48,
+            "predictions": 46,
+            "matched": 38,
+            "clock_matches": 3.59375,
+            "code_characters": 0,
+            "code_errors": 0,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "b04",
+            "status": "measured",
+            "references": 35,
+            "predictions": 61,
+            "matched": 33,
+            "clock_matches": 3.33203125,
+            "code_characters": 448,
+            "code_errors": 100,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a01",
+            "status": "measured",
+            "references": 23,
+            "predictions": 27,
+            "matched": 23,
+            "clock_matches": 1.65234375,
+            "code_characters": 269,
+            "code_errors": 269,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a02",
+            "status": "measured",
+            "references": 22,
+            "predictions": 28,
+            "matched": 22,
+            "clock_matches": 1.125,
+            "code_characters": 1503,
+            "code_errors": 170,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a03",
+            "status": "measured",
+            "references": 27,
+            "predictions": 47,
+            "matched": 27,
+            "clock_matches": 1.65234375,
+            "code_characters": 1665,
+            "code_errors": 257,
+            "ocr_failed_frames": 0
+          },
+          {
+            "case_id": "r02-a04",
+            "status": "measured",
+            "references": 67,
+            "predictions": 108,
+            "matched": 54,
+            "clock_matches": 12.34375,
+            "code_characters": 3543,
+            "code_errors": 435,
+            "ocr_failed_frames": 0
+          }
+        ],
+        "totals": {
+          "references": 670,
+          "predictions": 1059,
+          "matched": 600,
+          "clock_matches": 94.4921875,
+          "code_characters": 17741,
+          "code_errors": 1945,
+          "ocr_failed_frames": 5,
+          "recall": 0.8955223880597015,
+          "precision": 0.56657223796034,
+          "clock_recall": 0.14103311567164178,
+          "clock_precision": 0.08922775023607177,
+          "code_cer": 0.10963305337917817
+        }
+      },
+      "deltas": {
+        "recall": -0.020895522388059695,
+        "precision": -0.04559127151124531
+      },
+      "passed": false
+    }
+  },
+  "passed": false
+}

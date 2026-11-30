@@ -46,3 +46,41 @@ It averages 256 phases of evenly spaced timestamps with no image input.
 | Docker | 1,520 | 97.09% | 85.18% | 9.83% |
 
 [Coverage counts and clock receipts](paired-capture-clock.json)
+
+## Slide regression
+
+The same 21 development recordings ran on Mac with Vision and MLX
+and on ARM64 CPU Docker with Tesseract and
+faster-whisper. Both revisions use the v1.6.0 ranking model.
+The Docker pair used the same pinned image with four CPUs, 4 GiB
+of memory, and single-threaded Tesseract processes.
+
+| Backend | Revision | Recall | Precision | Code CER | Clock recall | Clock precision |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mac | v1.6.0 | 90.60% | 63.23% | 11.17% | 12.64% | 8.82% |
+| Mac | Candidate | 90.75% | 59.38% | 10.33% | 13.55% | 8.86% |
+| Docker | v1.6.0 | 91.64% | 61.22% | 10.29% | 13.26% | 8.86% |
+| Docker | Candidate | 89.55% | 56.66% | 10.96% | 14.10% | 8.92% |
+
+The gate allows a drop of at most one percentage point in recall
+and precision on each backend. Mac precision dropped
+3.85 points. Docker recall changed
+-2.09 points and precision changed
+-4.56 points. This candidate
+missed the release gate.
+
+On Mac, the candidate added 64 predictions and matched one more
+change. In the Asahi Linux recording at 100 seconds, the retained
+screenshot and OCR stayed identical. A different following frame
+lowered the score of that boundary below the stock cutoff.
+On Docker, the candidate added 56 predictions and matched 14
+fewer changes. Each Docker run retained five OCR failures in b02.
+
+The Mac baseline evaluator wrote all 21 scores before a shell
+wrapper parse error. The result and log hashes bind the recovered
+report. A Mac pilot without working Vision or Metal and an
+interrupted Docker threading pilot are archived with the run logs.
+OCR failures in scored runs remain in each case receipt.
+
+[Per-recording counts and run hashes](slide-regression.json) ·
+[Exact candidate](https://github.com/yy31104/clipmind/commit/36e40027a16c6fa1f3ad7bec2707620024f8cf8a)
