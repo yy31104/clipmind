@@ -4,7 +4,7 @@ from __future__ import annotations
 import shutil
 import re
 from bisect import bisect_left
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -13,6 +13,7 @@ from PIL import Image
 
 from . import subprocesses
 from .config import settings
+from .screen_edits import SettledEdits, viewport_scrolled
 
 
 class MediaError(RuntimeError):
@@ -126,7 +127,9 @@ async def extract_still(video: Path, timestamp: float, dest: Path) -> Path:
 
 # Identifies how canonical membership was decided, so a later evaluation can
 # tell "the algorithm changed" apart from "the source bytes changed".
-DEDUPE_ALGORITHM = "dhash-stationary-strokes-native-onset-v7"
+DEDUPE_ALGORITHM = "dhash-local-persistence-native-onset-v11"
+_SETTLING_WINDOW_SECONDS = 2.0
+_MINIMUM_DWELL_SECONDS = 0.85
 
 
 def _detail_signature(path: Path) -> np.ndarray:
@@ -151,6 +154,21 @@ def _persistent_detail(before: np.ndarray, current: np.ndarray,
     # rather than merely stay different from an older scene. The last sample
     # is still retained conservatively.
     return following is None or np.count_nonzero(changed & (np.abs(following - current) <= 12)) >= 0.8 * np.count_nonzero(changed)
+
+
+def _settling_detail(before: np.ndarray | None, current: np.ndarray, following: np.ndarray) -> bool:
+    """Update a representative only while its opening transition is settling."""
+    drift = following - current
+    magnitude = np.abs(drift)
+    if np.mean(magnitude) <= 0.25:
+        return False
+    if before is None:
+        return True
+    onset = current - before
+    visible = magnitude >= 8
+    aligned = visible & (np.abs(onset) >= 8) & (np.sign(drift) == np.sign(onset))
+    total = magnitude[visible].sum()
+    return total > 0 and magnitude[aligned].sum() >= 0.6 * total
 
 
 def dhash(path: Path, size: int = 8) -> int:
@@ -305,15 +323,139 @@ async def refine_native_onsets(
     _clamp_stable_durations(kept)
 
 
+def _restore_settled_edits(
+    frames: list[Frame], samples: list[tuple[float, Path]], kept: list[Frame],
+    coarse_onsets: list[float],
+) -> list[Frame]:
+    """Split a near-duplicate interval only when both appearances persist."""
+    positions = {time: index for index, (time, _) in enumerate(samples)}
+    if len(positions) != len(samples):
+        return kept
+    starts = [positions[time] for time in coarse_onsets]
+    captured_at = {path: time for time, path in samples}
+    detector = SettledEdits(samples)
+    minimum_dwell = _MINIMUM_DWELL_SECONDS
+
+    @lru_cache(maxsize=8)
+    def thumbnail(position: int) -> np.ndarray:
+        return _detail_signature(samples[position][1])
+
+    restored = []
+    for number, (start, stop, original) in enumerate(zip(starts, starts[1:] + [len(frames)], kept)):
+        if original.dedupe_warning:
+            restored.append(original)
+            continue
+        next_onset = kept[number + 1].timestamp if number + 1 < len(kept) else float("inf")
+        next_sample = samples[stop][0] if stop < len(samples) else float("inf")
+        previous_onset = original.timestamp
+        original_capture = original.source_timestamp
+        if original_capture is None:
+            original_capture = captured_at[original.path]
+        positions_in_interval = [start]
+        for position in range(start + 2, stop - 1):
+            time, _ = samples[position]
+            # Measure dwell from the samples. A refined onset can start before
+            # those witnesses even while the edited region is still visible.
+            if (time - previous_onset < minimum_dwell or time >= next_onset
+                    or next_sample - time < minimum_dwell):
+                continue
+            if detector.at(position, replacing_representative=time <= original_capture):
+                positions_in_interval.append(position)
+                previous_onset = time
+        scroll_position = None
+        scrolled = None
+        first_edit = samples[positions_in_interval[1]][0] if len(positions_in_interval) > 1 else float("inf")
+        if original_capture < first_edit:
+            end = min(next_onset, first_edit, samples[stop - 1][0])
+            capture_deadline = samples[start][0] + _SETTLING_WINDOW_SECONDS
+            for position in range(start + 2, stop - 1):
+                time = samples[position][0]
+                if time > capture_deadline or end - time < minimum_dwell:
+                    break
+                if time - original.timestamp < minimum_dwell:
+                    continue
+                try:
+                    before, after = thumbnail(position - 1), thumbnail(position)
+                    if (np.mean(np.abs(after - before)) <= 0.25
+                            or not viewport_scrolled(thumbnail(position - 2), before, after, thumbnail(position + 1))):
+                        continue
+                    representative = position
+                    for later in range(position + 1, stop):
+                        if samples[later][0] > capture_deadline or samples[later][0] >= end:
+                            break
+                        if np.mean(np.abs(thumbnail(later) - thumbnail(representative))) > 0.25:
+                            representative = later
+                except (OSError, ValueError):
+                    continue
+                # Preserve the early view and a settled screenshot after the
+                # viewport moves.
+                scrolled = replace(frames[representative], timestamp=time)
+                scroll_position = position
+                positions_in_interval.insert(1, position)
+                break
+        if len(positions_in_interval) == 1:
+            restored.append(original)
+            continue
+        for left, right in zip(positions_in_interval, positions_in_interval[1:] + [stop]):
+            frame = original if left == start else frames[left]
+            if scrolled is not None and left == scroll_position:
+                frame = scrolled
+            if left == start and right < stop and original_capture >= samples[right][0]:
+                still = frames[right - 1]
+                frame.index, frame.path, frame.phash = still.index, still.path, still.phash
+                frame.source_timestamp = still.source_timestamp
+            frame.observed_sample_count = right - left
+            frame.stable_duration = samples[right - 1][0] - samples[left][0]
+            restored.append(frame)
+    return restored
+
+
+def _retain_early_screenshots(
+    samples: list[tuple[float, Path]],
+    source_frames: dict[float, Frame],
+    kept: list[Frame],
+    coarse_onsets: dict[int, float],
+) -> list[Frame]:
+    """Preserve the first visible screenshot when a settled still arrives later."""
+    positions = {time: index for index, (time, _) in enumerate(samples)}
+    if len(positions) != len(samples):
+        return kept
+    used_indices = {frame.index for frame in kept}
+    result: list[Frame] = []
+    for index, frame in enumerate(kept):
+        early = source_frames.get(frame.timestamp)
+        coarse = coarse_onsets.get(id(frame))
+        settled = frame.source_timestamp
+        next_onset = kept[index + 1].timestamp if index + 1 < len(kept) else float("inf")
+        if (result and early is not None and early.index not in used_indices
+                and coarse is not None and settled is not None and settled in positions
+                and early.timestamp < settled < next_onset
+                and (early.timestamp < coarse or settled - early.timestamp >= _MINIMUM_DWELL_SECONDS)):
+            start, cut, end = positions[early.timestamp], positions[coarse], positions[settled]
+            early.observed_sample_count = end - start
+            early.stable_duration = samples[end - 1][0] - early.timestamp
+            result[-1].observed_sample_count = max(1, result[-1].observed_sample_count - (cut - start))
+            frame.observed_sample_count = max(1, frame.observed_sample_count - (end - cut))
+            frame.stable_duration = max(0.0, frame.stable_duration - (settled - coarse))
+            frame.timestamp = settled
+            used_indices.add(early.index)
+            result.append(early)
+        result.append(frame)
+    return result
+
+
 def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
     """Drop near-duplicates; retain and mark frames that cannot be compared."""
     threshold = settings.dedupe_threshold if threshold is None else threshold
     samples = [(frame.timestamp, frame.path) for frame in frames]
+    source_frames: dict[float, Frame] = {}
     kept: list[Frame] = []
     last_hash: int | None = None
     last_detail: np.ndarray | None = None
     following_detail: np.ndarray | None = None
     representative_detail: np.ndarray | None = None
+    previous_detail: np.ndarray | None = None
+    transition_origin: np.ndarray | None = None
     for position, frame in enumerate(frames):
         frame.dedupe_warning = None
         frame.observed_sample_count = 1
@@ -328,7 +470,10 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
             last_hash = None
             last_detail = None
             following_detail = None
+            previous_detail = None
             continue
+        if frame.source_timestamp is not None:
+            source_frames[frame.timestamp] = replace(frame)
         try:
             detail = following_detail if following_detail is not None else _detail_signature(frame.path)
         except (OSError, ValueError):
@@ -339,6 +484,7 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
             following_detail = _detail_signature(frames[position + 1].path) if position + 1 < len(frames) else None
         except (OSError, ValueError):
             following_detail = None
+        before_detail, previous_detail = previous_detail, detail
         if detail is None:
             frame.dedupe_warning = "Local detail comparison unavailable; frame retained"
             kept.append(frame)
@@ -367,9 +513,9 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
                     # A first sample can contain both sides of a crossfade.
                     # Let the near-duplicate interval settle briefly while
                     # retaining its onset and the image's separate real PTS.
-                    if (detail is not None and representative_detail is not None
-                            and frame.timestamp - kept[-1].timestamp <= 2.0
-                            and np.mean(np.abs(detail - representative_detail)) > 0.25):
+                    if (representative_detail is not None
+                            and frame.timestamp - kept[-1].timestamp <= _SETTLING_WINDOW_SECONDS
+                            and _settling_detail(transition_origin, representative_detail, detail)):
                         kept[-1].index, kept[-1].path = frame.index, frame.path
                         kept[-1].phash = frame.phash
                         kept[-1].source_timestamp = frame.source_timestamp
@@ -379,6 +525,10 @@ def dedupe(frames: list[Frame], threshold: int | None = None) -> list[Frame]:
         last_hash = frame.phash
         last_detail = detail
         representative_detail = detail
+        transition_origin = before_detail
+    coarse_onsets = {id(frame): frame.timestamp for frame in kept}
     _restore_fade_onsets(samples, kept)
+    kept = _restore_settled_edits(frames, samples, kept, list(coarse_onsets.values()))
+    kept = _retain_early_screenshots(samples, source_frames, kept, coarse_onsets)
     _clamp_stable_durations(kept)
     return kept

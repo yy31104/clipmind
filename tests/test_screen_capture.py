@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from clipmind import media, visual_states
 from clipmind.media import Frame
@@ -77,6 +77,35 @@ class IncrementalScreenTests(unittest.TestCase):
             self.assertEqual(kept[0].source_timestamp, 1)
             self.assertEqual(kept[0].path.name, '2.png')
             self.assertEqual(kept[0].stable_duration, 3)
+
+    def test_unrelated_later_change_does_not_replace_the_cut_screenshot(self):
+        before = Image.new('L', (640, 360), 24)
+        cut = before.copy()
+        ImageDraw.Draw(cut).rectangle((0, 0, 275, 359), fill=210)
+        later = cut.copy()
+        ImageDraw.Draw(later).rectangle((352, 263, 621, 285), fill=43)
+        with tempfile.TemporaryDirectory() as directory:
+            frames = []
+            for i, image in enumerate([before] * 3 + [cut] * 2 + [later] * 4):
+                path = Path(directory) / f'{i}.png'
+                image.save(path)
+                frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+            self.assertEqual([(f.timestamp, f.source_timestamp) for f in media.dedupe(frames)],
+                             [(0, 0), (1.5, 1.5)])
+
+    def test_a_long_settle_preserves_both_cut_and_settled_screenshots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            frames = []
+            for i, level in enumerate((24, 24, 24, 210, 210, 229, 229, 229, 229)):
+                path = Path(directory) / f'{i}.png'
+                image = Image.new('L', (640, 360), 24)
+                ImageDraw.Draw(image).rectangle((0, 0, 275, 359), fill=level)
+                image.save(path)
+                frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+            kept = media.dedupe(frames)
+            self.assertEqual([(f.timestamp, f.source_timestamp, f.observed_sample_count) for f in kept],
+                             [(0, 0, 3), (1.5, 1.5, 2), (2.5, 2.5, 4)])
+            self.assertEqual([f.path.name for f in kept], ['0.png', '3.png', '5.png'])
 
     def test_repeated_characters_still_form_a_complete_build(self):
         frames = [Frame(0, 0, Path('a.jpg'), lines=('x = x + x',)),
@@ -179,7 +208,78 @@ class IncrementalScreenTests(unittest.TestCase):
                 frames.append(Frame(index, index / 2, path))
             self.assertEqual(len(media.dedupe(frames)), 1)
 
-    def test_fade_uses_a_visible_onset_and_preserves_the_settled_capture(self):
+    def test_settled_small_edit_adds_a_boundary_but_a_flash_or_caret_does_not(self):
+        for kind in ('edit', 'flash', 'caret'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                frames = []
+                for index in range(14):
+                    path = Path(directory) / f'{index}.png'
+                    image = Image.new('RGB', (640, 360), '#171717')
+                    draw = ImageDraw.Draw(image)
+                    draw.text((50, 40), 'Configuration', fill='white')
+                    edited = kind == 'edit' and index >= 6 or kind == 'flash' and index == 6
+                    draw.text((200, 110), f'timeout = {1 if edited else 0}', fill='white')
+                    if kind == 'caret':
+                        x = 279 if index < 6 else 289
+                        draw.rectangle((x, 109, x + 5, 123), fill='white')
+                    image.save(path)
+                    frames.append(Frame(index, index / 2, path, source_timestamp=index / 2))
+                self.assertLessEqual(media.hamming(media.dhash(frames[0].path),
+                                                   media.dhash(frames[6].path)), 6)
+                kept = media.dedupe(frames)
+                if kind == 'edit':
+                    self.assertEqual(
+                        [(f.timestamp, f.source_timestamp, f.path.name, f.observed_sample_count)
+                         for f in kept],
+                        [(0, 0, '0.png', 6), (3, 3, '6.png', 8)],
+                    )
+                else:
+                    self.assertEqual([f.timestamp for f in kept], [0])
+
+    def test_local_edit_survives_unrelated_motion_when_it_persists(self):
+        font = ImageFont.load_default(size=26)
+        for persistent in (False, True):
+            with self.subTest(persistent=persistent), tempfile.TemporaryDirectory() as directory:
+                frames = []
+                for i in range(14):
+                    path = Path(directory) / f'{i}.png'
+                    image = Image.new('L', (640, 360), 23)
+                    draw = ImageDraw.Draw(image)
+                    draw.text((32, 60), 'Configuration', font=font, fill=240)
+                    value = int(i == 6 or (persistent and i > 6))
+                    draw.text((220, 130), f'timeout = {value}', font=font, fill=240)
+                    if i % 2:
+                        draw.rectangle((0, 280, 639, 308), fill=41)
+                    image.save(path)
+                    frames.append(Frame(i, i / 2, path, source_timestamp=i / 2))
+                kept = media.dedupe(frames)
+                self.assertEqual([frame.timestamp for frame in kept], [0, 3] if persistent else [0])
+                if persistent:
+                    self.assertEqual(kept[-1].source_timestamp, 3)
+
+    def test_inverting_caret_does_not_hide_a_new_glyph_or_duplicate_old_ink(self):
+        for edit in (False, True):
+            with self.subTest(edit=edit), tempfile.TemporaryDirectory() as directory:
+                frames = []
+                for index in range(18):
+                    path = Path(directory) / f'{index}.png'
+                    image = Image.new('L', (640, 360), 23)
+                    draw = ImageDraw.Draw(image)
+                    for x in (176, 184, 192, 214, 222):
+                        draw.line((x, 110, x, 116, x + 3, 116), fill=244)
+                    cursor = 4 <= index < 10
+                    if cursor:
+                        draw.rectangle((200, 108, 208, 123), fill=244)
+                    if not edit or index >= 4:
+                        draw.line((204, 110, 204, 116, 207, 116), fill=23 if cursor else 244)
+                    image.save(path)
+                    frames.append(Frame(index, index / 2, path, source_timestamp=index / 2))
+                kept = media.dedupe(frames)
+                self.assertEqual([f.timestamp for f in kept], [0, 5] if edit else [0])
+                if edit:
+                    self.assertEqual(kept[-1].path.name, '10.png')
+
+    def test_fade_preserves_visible_onset_and_settled_screenshots(self):
         before = Image.new('RGB', (640, 360), '#181818')
         ImageDraw.Draw(before).text((35, 25), 'Sending a message', fill='white')
         settled = before.copy()
@@ -199,11 +299,50 @@ class IncrementalScreenTests(unittest.TestCase):
                     Image.blend(before, settled, opacity).save(path)
                     frames.append(Frame(index, index / 2, path, source_timestamp=index / 2))
                 kept = media.dedupe(frames)
-                self.assertEqual(len(kept), 2)
-                self.assertEqual(kept[1].timestamp, onset)
-                self.assertEqual(kept[1].source_timestamp, capture)
+                expected = [0, onset, capture] if onset < capture else [0, onset]
+                self.assertEqual([frame.timestamp for frame in kept], expected)
+                self.assertEqual([frame.source_timestamp for frame in kept[1:]], expected[1:])
+                self.assertEqual(sum(frame.observed_sample_count for frame in kept), len(frames))
                 self.assertLess(kept[0].source_timestamp, onset)
-                self.assertEqual(kept[1].path, Path(directory) / f'{round(capture * 2)}.png')
+                self.assertEqual(kept[-1].path, Path(directory) / f'{round(capture * 2)}.png')
+
+    def test_scroll_keeps_both_captures_before_an_unrelated_cut(self):
+        code = Image.new('L', (300, 250), 24)
+        draw = ImageDraw.Draw(code)
+        font = ImageFont.load_default(size=18)
+        for row, line in enumerate((
+            'window.open(path);', '    let channel = stdin;', '    emit(message);',
+            'append(0xFD, &payload);', 'let checksum = hash(k);', 'reader.send(port, x);',
+            'state[position] = value;', '    flush_async(queue);', 'print_result("sent");',
+            'do_work(true);', 'drop(channel);', 'close(port);', 'stop();',
+        )):
+            draw.text((20, row * 18), line, fill=60, font=font)
+        before = Image.new('L', (640, 360), 34)
+        before.paste(code.crop((0, 0, 300, 220)), (116, 32))
+        after = before.copy()
+        after.paste(code.crop((0, 18, 300, 238)), (116, 32))
+        later = before.copy()
+        later.paste(code.crop((0, 24, 300, 244)), (116, 32))
+        successor = Image.new('L', before.size, 224)
+        with tempfile.TemporaryDirectory() as directory:
+            paths = []
+            for i, image in enumerate((before,) * 2 + (after,) + (later,) * 3 + (successor,) * 3):
+                path = Path(directory) / f'{i}.png'
+                image.save(path)
+                paths.append(path)
+
+            def captures(samples):
+                frames = [Frame(i, i / 2, path, source_timestamp=i / 2) for i, path in enumerate(samples)]
+                return [(f.timestamp, f.source_timestamp, f.index, f.path) for f in media.dedupe(frames)]
+
+            scrolled = [(0, .5, 1, paths[1]), (1, 1.5, 3, paths[3])]
+            self.assertEqual(captures(paths), [*scrolled, (3, 3, 6, paths[6])])
+            self.assertEqual(captures(paths[:6]), scrolled)
+            self.assertEqual(captures([paths[-1]] * 4 + paths),
+                             [(0, 0, 0, paths[-1]), (2, 2, 4, paths[0]),
+                              (3, 3.5, 7, paths[3]), (5, 5, 10, paths[6])])
+            flashed = paths[:3] + [paths[0]] * 3 + paths[6:]
+            self.assertEqual(captures(flashed), [(0, 1.5, 3, paths[0]), (3, 3, 6, paths[6])])
 
 
 if __name__ == '__main__':
