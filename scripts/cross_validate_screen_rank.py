@@ -48,6 +48,11 @@ def load_run(entry, directory):
     if "dump_sha256" in entry and digest != entry["dump_sha256"]:
         raise ValueError(f"Feature bytes differ from the extraction receipt: {entry['case_id']}")
     header, *states = [json.loads(line) for line in dump.read_text().splitlines()]
+    return materialize_run(entry, digest, label, header, states)
+
+
+def materialize_run(entry, digest, label, header, states):
+    """Prepare authenticated rank rows for the established grouping and trainer."""
     if header.get("schema") != "clipmind-development-rank-v1":
         raise ValueError(f"Unsupported rank dump: {entry['case_id']}")
 
