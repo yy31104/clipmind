@@ -1,0 +1,1689 @@
+{
+  "schema": "clipmind-screen-agreed-labels-v1",
+  "split": "development",
+  "annotation_status": "AI-assisted annotations; human review pending.",
+  "artifact_paths_relative_to": "evaluation",
+  "tolerance_seconds": 1.0,
+  "source_manifest": {
+    "file": "annotation-v2/source-manifest.json",
+    "sha256": "ea7e4345da991df29490fee1e09e32f75d59becf8301dde379d6f9788e3918f7"
+  },
+  "rules": {
+    "file": "annotation-v2/rules.md",
+    "sha256": "166f4eb034576ddd926db822cbc30620af3af12032e00e3e9731358e1bcfb6d9"
+  },
+  "clarification": {
+    "file": "annotation-v2/rules-clarified.md",
+    "sha256": "e6cc6aef38dd80b241937d76a2ce914726decf3ea089c4882ce64e54619412de"
+  },
+  "timestamp_only_agreement": [
+    {
+      "file": "annotation-v2/agreement-initial.json",
+      "sha256": "96cab9adbfbabd06085cf8ad88f455599191a6cc23bb358d214b2c337b200abc"
+    },
+    {
+      "file": "annotation-v2/agreement-revised.json",
+      "sha256": "ed0afcbdfb42e7d60dba6756721a6d3db25a8313abab1529ada4b7bcacc70ca8"
+    }
+  ],
+  "direct_source_review": {
+    "file": "agreed-screen-v3/source-review.json",
+    "sha256": "22fd06cdb96eba677625d90c3057ec1d16afbce6e6f0d767c946eedc180ea9c9"
+  },
+  "cases": {
+    "software-gimp": {
+      "required": [
+        11.424,
+        44.727,
+        70.455,
+        86.758,
+        94.152,
+        152.303,
+        188.455
+      ],
+      "disputed": [
+        187.606
+      ],
+      "agreed_pairs": [
+        {
+          "a": 11.424,
+          "b": 11.424,
+          "timestamp_seconds": 11.424,
+          "selected_pass": "a"
+        },
+        {
+          "a": 44.727,
+          "b": 44.727,
+          "timestamp_seconds": 44.727,
+          "selected_pass": "b"
+        },
+        {
+          "a": 70.455,
+          "b": 70.455,
+          "timestamp_seconds": 70.455,
+          "selected_pass": "a"
+        },
+        {
+          "a": 86.758,
+          "b": 86.758,
+          "timestamp_seconds": 86.758,
+          "selected_pass": "b"
+        },
+        {
+          "a": 94.152,
+          "b": 94.152,
+          "timestamp_seconds": 94.152,
+          "selected_pass": "a"
+        },
+        {
+          "a": 152.303,
+          "b": 152.303,
+          "timestamp_seconds": 152.303,
+          "selected_pass": "a"
+        },
+        {
+          "a": 188.455,
+          "b": 188.455,
+          "timestamp_seconds": 188.455,
+          "selected_pass": "b"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 187.606,
+          "reason": "unmatched"
+        }
+      ],
+      "input_sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd",
+      "review_window_seconds": [
+        1.499,
+        192.499
+      ],
+      "native_time_base": "1/1000",
+      "video_first_pts": 1,
+      "source": {
+        "file": "annotation-v2/sources/software-gimp.mp4",
+        "sha256": "ac4c54629d148076fd9a4c1597e063bbf1e9a8a2783e099c8d5d195db89aaccd"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/pass-a/software-gimp.json",
+          "sha256": "e18006f8e54639bd6bb2defa66d0c21cbddc5f3102a813310e33cbf875f318d2",
+          "event_count": 8
+        },
+        "b": {
+          "file": "annotation-v2/pass-b/software-gimp.json",
+          "sha256": "2674f028668104f278292c6e0a6fcf32aacef3ebc81d8b90e2dccc657708218a",
+          "event_count": 7
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/adjudicated/software-gimp.json",
+        "sha256": "279e57abda0b7db2ad36d2e0be537f6c51b419539b9ee8ff2d651f0dc0c89ef2"
+      },
+      "timestamp_only_counts": {
+        "required": 7,
+        "disputed": 1
+      }
+    },
+    "software-live-kotlin": {
+      "required": [
+        262.2,
+        275.62,
+        286.42,
+        298.02,
+        353.7,
+        375.26,
+        383.86,
+        451.38,
+        452.04,
+        457.2,
+        462.7,
+        468.26,
+        541.3,
+        570.82,
+        642.98,
+        667.12,
+        689.38,
+        698.3,
+        834.68,
+        836.1,
+        901.76,
+        903.76,
+        944.22,
+        981.1,
+        989.26,
+        1074.18,
+        1079.84,
+        1107.72,
+        1131.48,
+        1134.58,
+        1141.04,
+        1142.98,
+        1164.62,
+        1169.14,
+        1183.74,
+        1207.82
+      ],
+      "disputed": [
+        255.22,
+        323.42,
+        326.06,
+        337.12,
+        574.46,
+        621.74,
+        633.56,
+        754.14,
+        769.8,
+        797.38,
+        1053.56,
+        1084.24,
+        1108.0,
+        1113.34,
+        1119.66,
+        1141.64,
+        1142.24
+      ],
+      "agreed_pairs": [
+        {
+          "a": 262.2,
+          "b": 262.2,
+          "timestamp_seconds": 262.2,
+          "selected_pass": "a"
+        },
+        {
+          "a": 275.62,
+          "b": 275.62,
+          "timestamp_seconds": 275.62,
+          "selected_pass": "a"
+        },
+        {
+          "a": 286.42,
+          "b": 286.42,
+          "timestamp_seconds": 286.42,
+          "selected_pass": "a"
+        },
+        {
+          "a": 298.02,
+          "b": 298.02,
+          "timestamp_seconds": 298.02,
+          "selected_pass": "a"
+        },
+        {
+          "a": 353.7,
+          "b": 353.7,
+          "timestamp_seconds": 353.7,
+          "selected_pass": "a"
+        },
+        {
+          "a": 375.26,
+          "b": 375.7,
+          "timestamp_seconds": 375.26,
+          "selected_pass": "a"
+        },
+        {
+          "a": 383.86,
+          "b": 383.86,
+          "timestamp_seconds": 383.86,
+          "selected_pass": "a"
+        },
+        {
+          "a": 451.38,
+          "b": 451.38,
+          "timestamp_seconds": 451.38,
+          "selected_pass": "a"
+        },
+        {
+          "a": 452.04,
+          "b": 452.04,
+          "timestamp_seconds": 452.04,
+          "selected_pass": "a"
+        },
+        {
+          "a": 457.2,
+          "b": 457.2,
+          "timestamp_seconds": 457.2,
+          "selected_pass": "a"
+        },
+        {
+          "a": 462.7,
+          "b": 462.7,
+          "timestamp_seconds": 462.7,
+          "selected_pass": "a"
+        },
+        {
+          "a": 468.26,
+          "b": 468.26,
+          "timestamp_seconds": 468.26,
+          "selected_pass": "a"
+        },
+        {
+          "a": 541.3,
+          "b": 541.3,
+          "timestamp_seconds": 541.3,
+          "selected_pass": "a"
+        },
+        {
+          "a": 570.82,
+          "b": 570.82,
+          "timestamp_seconds": 570.82,
+          "selected_pass": "a"
+        },
+        {
+          "a": 642.98,
+          "b": 642.98,
+          "timestamp_seconds": 642.98,
+          "selected_pass": "a"
+        },
+        {
+          "a": 667.12,
+          "b": 667.12,
+          "timestamp_seconds": 667.12,
+          "selected_pass": "a"
+        },
+        {
+          "a": 689.38,
+          "b": 689.38,
+          "timestamp_seconds": 689.38,
+          "selected_pass": "a"
+        },
+        {
+          "a": 698.3,
+          "b": 698.3,
+          "timestamp_seconds": 698.3,
+          "selected_pass": "a"
+        },
+        {
+          "a": 834.68,
+          "b": 834.68,
+          "timestamp_seconds": 834.68,
+          "selected_pass": "a"
+        },
+        {
+          "a": 836.1,
+          "b": 836.1,
+          "timestamp_seconds": 836.1,
+          "selected_pass": "a"
+        },
+        {
+          "a": 901.76,
+          "b": 901.76,
+          "timestamp_seconds": 901.76,
+          "selected_pass": "a"
+        },
+        {
+          "a": 903.76,
+          "b": 903.76,
+          "timestamp_seconds": 903.76,
+          "selected_pass": "a"
+        },
+        {
+          "a": 944.22,
+          "b": 944.22,
+          "timestamp_seconds": 944.22,
+          "selected_pass": "a"
+        },
+        {
+          "a": 981.1,
+          "b": 981.1,
+          "timestamp_seconds": 981.1,
+          "selected_pass": "a"
+        },
+        {
+          "a": 989.26,
+          "b": 989.26,
+          "timestamp_seconds": 989.26,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1074.18,
+          "b": 1074.18,
+          "timestamp_seconds": 1074.18,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1079.84,
+          "b": 1079.84,
+          "timestamp_seconds": 1079.84,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1107.72,
+          "b": 1107.72,
+          "timestamp_seconds": 1107.72,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1131.48,
+          "b": 1131.48,
+          "timestamp_seconds": 1131.48,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1134.6,
+          "b": 1134.58,
+          "timestamp_seconds": 1134.58,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1141.04,
+          "b": 1141.04,
+          "timestamp_seconds": 1141.04,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1142.98,
+          "b": 1142.98,
+          "timestamp_seconds": 1142.98,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1164.62,
+          "b": 1164.62,
+          "timestamp_seconds": 1164.62,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1169.14,
+          "b": 1169.14,
+          "timestamp_seconds": 1169.14,
+          "selected_pass": "a"
+        },
+        {
+          "a": 1183.76,
+          "b": 1183.74,
+          "timestamp_seconds": 1183.74,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1207.82,
+          "b": 1207.82,
+          "timestamp_seconds": 1207.82,
+          "selected_pass": "a"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 255.22,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 323.42,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 326.06,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 337.12,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 574.46,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 621.74,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 633.56,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 754.14,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 769.8,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 797.38,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 1053.56,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1084.24,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1108.0,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1113.34,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1119.66,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 1141.64,
+          "reason": "different_substantive_outcome",
+          "other_timestamp_seconds": 1142.24,
+          "rationale": "The newly loaded 2.png shows pixel lettering at A. The newly loaded 3.png shows narrow lettering at B. The tabs, selection and previews identify two distinct generated files."
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1142.24,
+          "reason": "different_substantive_outcome",
+          "other_timestamp_seconds": 1141.64,
+          "rationale": "The newly loaded 2.png shows pixel lettering at A. The newly loaded 3.png shows narrow lettering at B. The tabs, selection and previews identify two distinct generated files."
+        }
+      ],
+      "input_sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+      "review_window_seconds": [
+        237.68,
+        1228.76
+      ],
+      "native_time_base": "1/12800",
+      "video_first_pts": 256,
+      "source": {
+        "file": "annotation-v2/sources/software-live-kotlin.mp4",
+        "sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/revised-pass-a/software-live-kotlin.json",
+          "sha256": "856e80fabfae4250d384d0a0aefffe8b03e5931478573888eab6d067b2dc4520",
+          "event_count": 43
+        },
+        "b": {
+          "file": "annotation-v2/revised-pass-b/software-live-kotlin.json",
+          "sha256": "0d5b554acdf3f321b0595a6bf06f48e931f6b859ce4efb8db411820e506aeb43",
+          "event_count": 46
+        }
+      },
+      "source_adjudication": null,
+      "timestamp_only_counts": {
+        "required": 37,
+        "disputed": 15
+      }
+    },
+    "mucad-parametric-bricks": {
+      "required": [
+        2.733333333,
+        3.666666667,
+        7.433333,
+        9.9,
+        11.5,
+        14.3,
+        16.8,
+        18.7,
+        21.6,
+        31.266666667,
+        41.766666667,
+        49.7,
+        62.4,
+        65.2,
+        87.666666667,
+        90,
+        113.933333,
+        116.333333,
+        136.5,
+        156.4,
+        161.966666667,
+        170.1,
+        180,
+        207.766666667,
+        211,
+        220,
+        224.333333,
+        230.0,
+        235.933333,
+        236.166666667,
+        236.366666667,
+        237.666667
+      ],
+      "disputed": [
+        26.4,
+        29.533333,
+        80.366667,
+        94.633333,
+        108.466667,
+        125.666667,
+        129.8,
+        191.6,
+        193.5,
+        214.633333,
+        216.033333,
+        218.933333,
+        225.833333,
+        227.066666667
+      ],
+      "agreed_pairs": [
+        {
+          "a": 2.3,
+          "b": 2.733333333,
+          "timestamp_seconds": 2.733333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 3.666667,
+          "b": 3.666666667,
+          "timestamp_seconds": 3.666666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 7.433333,
+          "b": 7.433333333,
+          "timestamp_seconds": 7.433333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 9.9,
+          "b": 9.9,
+          "timestamp_seconds": 9.9,
+          "selected_pass": "a"
+        },
+        {
+          "a": 11.5,
+          "b": 11.5,
+          "timestamp_seconds": 11.5,
+          "selected_pass": "a"
+        },
+        {
+          "a": 14.3,
+          "b": 14.3,
+          "timestamp_seconds": 14.3,
+          "selected_pass": "a"
+        },
+        {
+          "a": 16.8,
+          "b": 16.8,
+          "timestamp_seconds": 16.8,
+          "selected_pass": "a"
+        },
+        {
+          "a": 18.5,
+          "b": 18.7,
+          "timestamp_seconds": 18.7,
+          "selected_pass": "b"
+        },
+        {
+          "a": 21.466667,
+          "b": 21.6,
+          "timestamp_seconds": 21.6,
+          "selected_pass": "b"
+        },
+        {
+          "a": 31.266667,
+          "b": 31.266666667,
+          "timestamp_seconds": 31.266666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 41.766667,
+          "b": 41.766666667,
+          "timestamp_seconds": 41.766666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 49.7,
+          "b": 49.7,
+          "timestamp_seconds": 49.7,
+          "selected_pass": "a"
+        },
+        {
+          "a": 62.4,
+          "b": 62.4,
+          "timestamp_seconds": 62.4,
+          "selected_pass": "a"
+        },
+        {
+          "a": 65.2,
+          "b": 65.2,
+          "timestamp_seconds": 65.2,
+          "selected_pass": "a"
+        },
+        {
+          "a": 87.666667,
+          "b": 87.666666667,
+          "timestamp_seconds": 87.666666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 90,
+          "b": 90.0,
+          "timestamp_seconds": 90,
+          "selected_pass": "a"
+        },
+        {
+          "a": 113.933333,
+          "b": 113.933333333,
+          "timestamp_seconds": 113.933333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 116.333333,
+          "b": 116.333333333,
+          "timestamp_seconds": 116.333333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 136.5,
+          "b": 136.5,
+          "timestamp_seconds": 136.5,
+          "selected_pass": "a"
+        },
+        {
+          "a": 156.4,
+          "b": 156.4,
+          "timestamp_seconds": 156.4,
+          "selected_pass": "a"
+        },
+        {
+          "a": 161.966667,
+          "b": 161.966666667,
+          "timestamp_seconds": 161.966666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 170.1,
+          "b": 170.1,
+          "timestamp_seconds": 170.1,
+          "selected_pass": "a"
+        },
+        {
+          "a": 180,
+          "b": 180.0,
+          "timestamp_seconds": 180,
+          "selected_pass": "a"
+        },
+        {
+          "a": 207.766667,
+          "b": 207.766666667,
+          "timestamp_seconds": 207.766666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 211,
+          "b": 211.0,
+          "timestamp_seconds": 211,
+          "selected_pass": "a"
+        },
+        {
+          "a": 220,
+          "b": 220.0,
+          "timestamp_seconds": 220,
+          "selected_pass": "a"
+        },
+        {
+          "a": 224.333333,
+          "b": 224.333333333,
+          "timestamp_seconds": 224.333333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 229.933333,
+          "b": 230.0,
+          "timestamp_seconds": 230.0,
+          "selected_pass": "b"
+        },
+        {
+          "a": 235.933333,
+          "b": 235.933333333,
+          "timestamp_seconds": 235.933333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 236.166667,
+          "b": 236.166666667,
+          "timestamp_seconds": 236.166666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 236.366667,
+          "b": 236.366666667,
+          "timestamp_seconds": 236.366666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 237.666667,
+          "b": 237.7,
+          "timestamp_seconds": 237.666667,
+          "selected_pass": "a"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 26.4,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 29.533333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 80.366667,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 94.633333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 108.466667,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 125.666667,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 129.8,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 191.6,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 193.5,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 214.633333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 216.033333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 218.933333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 225.833333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 227.066666667,
+          "reason": "unmatched"
+        }
+      ],
+      "input_sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86",
+      "review_window_seconds": [
+        0.0,
+        240.36673177116668
+      ],
+      "native_time_base": "1/15360",
+      "video_first_pts": 1014,
+      "source": {
+        "file": "annotation-v2/sources/mucad-parametric-bricks.mp4",
+        "sha256": "e3e8843f6c5a3969ac84b1a244bafa81b869209d358ded35f96b17411bd84e86"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/revised-pass-a/mucad-parametric-bricks.json",
+          "sha256": "ae155cd293bc74de7a87efe3eeabba71eab609b35cd7ba138e4c9c7bdc23df34",
+          "event_count": 45
+        },
+        "b": {
+          "file": "annotation-v2/revised-pass-b/mucad-parametric-bricks.json",
+          "sha256": "474c979d69a73fecea1985516a16ada586c7d345bd0f94eda28dfe37382a6cc8",
+          "event_count": 33
+        }
+      },
+      "source_adjudication": null,
+      "timestamp_only_counts": {
+        "required": 32,
+        "disputed": 14
+      }
+    },
+    "ocdp-inkscape": {
+      "required": [
+        50.667,
+        57.967,
+        74.333,
+        89.667,
+        110.433,
+        141.7,
+        170.6,
+        207.8,
+        227.867,
+        236.267,
+        236.333,
+        241.2,
+        245.2,
+        273.8,
+        286.9,
+        304.0,
+        309.333,
+        315.533
+      ],
+      "disputed": [
+        19.3,
+        117.033,
+        131.667
+      ],
+      "agreed_pairs": [
+        {
+          "a": 50.667,
+          "b": 50.667,
+          "timestamp_seconds": 50.667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 57.967,
+          "b": 57.967,
+          "timestamp_seconds": 57.967,
+          "selected_pass": "a"
+        },
+        {
+          "a": 74.333,
+          "b": 74.333,
+          "timestamp_seconds": 74.333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 89.667,
+          "b": 89.667,
+          "timestamp_seconds": 89.667,
+          "selected_pass": "a"
+        },
+        {
+          "a": 110.433,
+          "b": 110.433,
+          "timestamp_seconds": 110.433,
+          "selected_pass": "a"
+        },
+        {
+          "a": 141.7,
+          "b": 141.7,
+          "timestamp_seconds": 141.7,
+          "selected_pass": "a"
+        },
+        {
+          "a": 170.6,
+          "b": 170.6,
+          "timestamp_seconds": 170.6,
+          "selected_pass": "a"
+        },
+        {
+          "a": 207.8,
+          "b": 207.8,
+          "timestamp_seconds": 207.8,
+          "selected_pass": "a"
+        },
+        {
+          "a": 227.867,
+          "b": 227.867,
+          "timestamp_seconds": 227.867,
+          "selected_pass": "b"
+        },
+        {
+          "a": 236.267,
+          "b": 236.267,
+          "timestamp_seconds": 236.267,
+          "selected_pass": "a"
+        },
+        {
+          "a": 236.367,
+          "b": 236.333,
+          "timestamp_seconds": 236.333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 241.2,
+          "b": 241.2,
+          "timestamp_seconds": 241.2,
+          "selected_pass": "b"
+        },
+        {
+          "a": 245.2,
+          "b": 245.2,
+          "timestamp_seconds": 245.2,
+          "selected_pass": "a"
+        },
+        {
+          "a": 273.8,
+          "b": 273.8,
+          "timestamp_seconds": 273.8,
+          "selected_pass": "a"
+        },
+        {
+          "a": 286.9,
+          "b": 286.9,
+          "timestamp_seconds": 286.9,
+          "selected_pass": "b"
+        },
+        {
+          "a": 304,
+          "b": 304.0,
+          "timestamp_seconds": 304.0,
+          "selected_pass": "b"
+        },
+        {
+          "a": 310.233,
+          "b": 309.333,
+          "timestamp_seconds": 309.333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 315.533,
+          "b": 315.533,
+          "timestamp_seconds": 315.533,
+          "selected_pass": "a"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 19.3,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 117.033,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 131.667,
+          "reason": "unmatched"
+        }
+      ],
+      "input_sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252",
+      "review_window_seconds": [
+        6.0,
+        321.20099999999996
+      ],
+      "native_time_base": "1/1000",
+      "video_first_pts": 7,
+      "source": {
+        "file": "annotation-v2/sources/ocdp-inkscape.mp4",
+        "sha256": "b7b39da4e336109175e614b7f456bbf8c61ef2f514fe9b4cb9fabf6fe4f37252"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/pass-a/ocdp-inkscape.json",
+          "sha256": "237e8b3533dcd9207eacb561aecde8203f747567dea222eb04ab56aeb58e1d7a",
+          "event_count": 21
+        },
+        "b": {
+          "file": "annotation-v2/pass-b/ocdp-inkscape.json",
+          "sha256": "1da8c04c9626d45f406fa6e7ea3832056ec21e3481cc26889f1e619d47db8eff",
+          "event_count": 18
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/adjudicated/ocdp-inkscape.json",
+        "sha256": "ca6273440fa88e12fd1186f20cd482b5e7d260eea0868dc1fd28920059ae45b5"
+      },
+      "timestamp_only_counts": {
+        "required": 18,
+        "disputed": 3
+      }
+    },
+    "r03-a03": {
+      "required": [
+        0.333333333,
+        120.066666667,
+        136.533333333,
+        151.266666667,
+        233.533333333,
+        243.866666667,
+        250.6,
+        273.866666667,
+        279.2,
+        303.533333333,
+        338.866666667,
+        371.4,
+        453.0,
+        511.4,
+        597.8,
+        626.066666667,
+        779.733333333,
+        787.6,
+        838.466666667,
+        895.866666667,
+        915.0,
+        1006.133333333,
+        1041.466666667,
+        1058.4,
+        1089.933333333,
+        1220.933333333,
+        1231.4
+      ],
+      "disputed": [
+        332,
+        761.866667,
+        1016.733333,
+        1033.133333333
+      ],
+      "agreed_pairs": [
+        {
+          "a": 0.333333,
+          "b": 0.333333333,
+          "timestamp_seconds": 0.333333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 120.066667,
+          "b": 120.066666667,
+          "timestamp_seconds": 120.066666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 136.533333,
+          "b": 136.533333333,
+          "timestamp_seconds": 136.533333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 151.266667,
+          "b": 151.266666667,
+          "timestamp_seconds": 151.266666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 233.533333,
+          "b": 233.533333333,
+          "timestamp_seconds": 233.533333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 243.866667,
+          "b": 243.866666667,
+          "timestamp_seconds": 243.866666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 250.6,
+          "b": 250.6,
+          "timestamp_seconds": 250.6,
+          "selected_pass": "b"
+        },
+        {
+          "a": 273.866667,
+          "b": 273.866666667,
+          "timestamp_seconds": 273.866666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 279.2,
+          "b": 279.2,
+          "timestamp_seconds": 279.2,
+          "selected_pass": "a"
+        },
+        {
+          "a": 303.533333,
+          "b": 303.533333333,
+          "timestamp_seconds": 303.533333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 338.466667,
+          "b": 338.866666667,
+          "timestamp_seconds": 338.866666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 371.4,
+          "b": 371.333333333,
+          "timestamp_seconds": 371.4,
+          "selected_pass": "a"
+        },
+        {
+          "a": 453,
+          "b": 453.0,
+          "timestamp_seconds": 453.0,
+          "selected_pass": "b"
+        },
+        {
+          "a": 511.4,
+          "b": 511.4,
+          "timestamp_seconds": 511.4,
+          "selected_pass": "a"
+        },
+        {
+          "a": 597.8,
+          "b": 597.8,
+          "timestamp_seconds": 597.8,
+          "selected_pass": "a"
+        },
+        {
+          "a": 626.066667,
+          "b": 626.066666667,
+          "timestamp_seconds": 626.066666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 779.733333,
+          "b": 779.733333333,
+          "timestamp_seconds": 779.733333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 787.6,
+          "b": 787.6,
+          "timestamp_seconds": 787.6,
+          "selected_pass": "a"
+        },
+        {
+          "a": 838.466667,
+          "b": 838.466666667,
+          "timestamp_seconds": 838.466666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 895.866667,
+          "b": 895.866666667,
+          "timestamp_seconds": 895.866666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 915,
+          "b": 915.0,
+          "timestamp_seconds": 915.0,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1006.133333,
+          "b": 1006.133333333,
+          "timestamp_seconds": 1006.133333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1041.466667,
+          "b": 1041.466666667,
+          "timestamp_seconds": 1041.466666667,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1058.333333,
+          "b": 1058.4,
+          "timestamp_seconds": 1058.4,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1089.933333,
+          "b": 1089.933333333,
+          "timestamp_seconds": 1089.933333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1220.933333,
+          "b": 1220.933333333,
+          "timestamp_seconds": 1220.933333333,
+          "selected_pass": "b"
+        },
+        {
+          "a": 1231.4,
+          "b": 1231.4,
+          "timestamp_seconds": 1231.4,
+          "selected_pass": "b"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 332,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 761.866667,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "a",
+          "timestamp_seconds": 1016.733333,
+          "reason": "unmatched"
+        },
+        {
+          "pass": "b",
+          "timestamp_seconds": 1033.133333333,
+          "reason": "unmatched"
+        }
+      ],
+      "input_sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de",
+      "review_window_seconds": [
+        0,
+        1242.133333
+      ],
+      "native_time_base": "1/15",
+      "video_first_pts": 0,
+      "source": {
+        "file": "annotation-v2/sources/r03-a03.mp4",
+        "sha256": "4909bfc4e21573032dd69bb814f90514867d351ce5d01d343478e72fc9d5b7de"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/revised-pass-a/r03-a03.json",
+          "sha256": "f184475e30825485b217693a07e47b3782e556ddb1b5e6f006806747339e817a",
+          "event_count": 30
+        },
+        "b": {
+          "file": "annotation-v2/revised-pass-b/r03-a03.json",
+          "sha256": "fbc40facb98753a3fcfe28a9047b76dd0db66f12667f419a51dc4758e5f456d2",
+          "event_count": 28
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/revised-adjudicated/r03-a03.json",
+        "sha256": "bb7871c6529841f5890df7745598303fe2bd7568e6af54d10ec5aa5787d8f0ea"
+      },
+      "timestamp_only_counts": {
+        "required": 27,
+        "disputed": 4
+      }
+    },
+    "derbeth-sunpinyin": {
+      "required": [
+        1.6,
+        10.8,
+        19.383,
+        22.533,
+        28.05,
+        33.35,
+        40.033,
+        48.533,
+        65.167,
+        70.35,
+        73.217,
+        78.067
+      ],
+      "disputed": [
+        79.933
+      ],
+      "agreed_pairs": [
+        {
+          "a": 1.6,
+          "b": 1.6,
+          "timestamp_seconds": 1.6,
+          "selected_pass": "a"
+        },
+        {
+          "a": 10.8,
+          "b": 10.8,
+          "timestamp_seconds": 10.8,
+          "selected_pass": "a"
+        },
+        {
+          "a": 19.383,
+          "b": 19.383,
+          "timestamp_seconds": 19.383,
+          "selected_pass": "a"
+        },
+        {
+          "a": 22.533,
+          "b": 22.533,
+          "timestamp_seconds": 22.533,
+          "selected_pass": "a"
+        },
+        {
+          "a": 28.05,
+          "b": 28.05,
+          "timestamp_seconds": 28.05,
+          "selected_pass": "b"
+        },
+        {
+          "a": 33.35,
+          "b": 33.35,
+          "timestamp_seconds": 33.35,
+          "selected_pass": "a"
+        },
+        {
+          "a": 40.033,
+          "b": 40.033,
+          "timestamp_seconds": 40.033,
+          "selected_pass": "a"
+        },
+        {
+          "a": 48.45,
+          "b": 48.533,
+          "timestamp_seconds": 48.533,
+          "selected_pass": "b"
+        },
+        {
+          "a": 65.167,
+          "b": 65.167,
+          "timestamp_seconds": 65.167,
+          "selected_pass": "a"
+        },
+        {
+          "a": 70.35,
+          "b": 70.35,
+          "timestamp_seconds": 70.35,
+          "selected_pass": "a"
+        },
+        {
+          "a": 73.217,
+          "b": 73.217,
+          "timestamp_seconds": 73.217,
+          "selected_pass": "b"
+        },
+        {
+          "a": 78.067,
+          "b": 78.067,
+          "timestamp_seconds": 78.067,
+          "selected_pass": "b"
+        }
+      ],
+      "disputes": [
+        {
+          "pass": "a",
+          "timestamp_seconds": 79.933,
+          "reason": "unmatched"
+        }
+      ],
+      "input_sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107",
+      "review_window_seconds": [
+        0,
+        83.384
+      ],
+      "native_time_base": "1/1000",
+      "video_first_pts": 0,
+      "source": {
+        "file": "annotation-v2/sources/derbeth-sunpinyin.mp4",
+        "sha256": "9dd5a8b386ea9537907d5f71fa29e979e2243f4fdd0531a6509e143af39c7107"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/pass-a/derbeth-sunpinyin.json",
+          "sha256": "8a0064cf53693ca8413c02421c95d7098cd44649506fced8c165cb17837b553b",
+          "event_count": 13
+        },
+        "b": {
+          "file": "annotation-v2/pass-b/derbeth-sunpinyin.json",
+          "sha256": "bf101b028c11abf21e9ea6e2c922f7f801a8df6f367e0b555cdc60912a84f5a6",
+          "event_count": 12
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/adjudicated/derbeth-sunpinyin.json",
+        "sha256": "fab5b47445f4a744805dbad5a51b8aec6cad14d72b63fc4f8caecdcf5ccfb586"
+      },
+      "timestamp_only_counts": {
+        "required": 12,
+        "disputed": 1
+      }
+    },
+    "distrotube-calc-charts": {
+      "required": [
+        4.517,
+        27.95,
+        44.333,
+        53.767,
+        68.5,
+        70.7,
+        74.667,
+        78.867,
+        82.417,
+        86.75,
+        88.983,
+        90.617,
+        100.85
+      ],
+      "disputed": [],
+      "agreed_pairs": [
+        {
+          "a": 4.517,
+          "b": 4.517,
+          "timestamp_seconds": 4.517,
+          "selected_pass": "b"
+        },
+        {
+          "a": 27.95,
+          "b": 27.95,
+          "timestamp_seconds": 27.95,
+          "selected_pass": "b"
+        },
+        {
+          "a": 44.333,
+          "b": 44.333,
+          "timestamp_seconds": 44.333,
+          "selected_pass": "a"
+        },
+        {
+          "a": 53.767,
+          "b": 53.767,
+          "timestamp_seconds": 53.767,
+          "selected_pass": "b"
+        },
+        {
+          "a": 68.5,
+          "b": 68.5,
+          "timestamp_seconds": 68.5,
+          "selected_pass": "a"
+        },
+        {
+          "a": 70.7,
+          "b": 70.7,
+          "timestamp_seconds": 70.7,
+          "selected_pass": "a"
+        },
+        {
+          "a": 74.667,
+          "b": 74.667,
+          "timestamp_seconds": 74.667,
+          "selected_pass": "a"
+        },
+        {
+          "a": 78.867,
+          "b": 78.867,
+          "timestamp_seconds": 78.867,
+          "selected_pass": "b"
+        },
+        {
+          "a": 82.417,
+          "b": 82.417,
+          "timestamp_seconds": 82.417,
+          "selected_pass": "a"
+        },
+        {
+          "a": 86.75,
+          "b": 86.75,
+          "timestamp_seconds": 86.75,
+          "selected_pass": "a"
+        },
+        {
+          "a": 88.983,
+          "b": 88.983,
+          "timestamp_seconds": 88.983,
+          "selected_pass": "a"
+        },
+        {
+          "a": 90.617,
+          "b": 90.617,
+          "timestamp_seconds": 90.617,
+          "selected_pass": "a"
+        },
+        {
+          "a": 100.85,
+          "b": 100.85,
+          "timestamp_seconds": 100.85,
+          "selected_pass": "b"
+        }
+      ],
+      "disputes": [],
+      "input_sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a",
+      "review_window_seconds": [
+        0,
+        110.0
+      ],
+      "native_time_base": "1/1000",
+      "video_first_pts": 0,
+      "source": {
+        "file": "annotation-v2/sources/distrotube-calc-charts.mp4",
+        "sha256": "308961c8f318b9e0e5b08c5e0c4a6981856d556208022a467db7720487196d6a"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/pass-a/distrotube-calc-charts.json",
+          "sha256": "20729c4c8b555fa9da8ab491c2aeda448f766821185a8ca221971fc59603426f",
+          "event_count": 13
+        },
+        "b": {
+          "file": "annotation-v2/pass-b/distrotube-calc-charts.json",
+          "sha256": "9bccf335e275eedad5e214d92c80179448f73e9143570cfe15d549ebec330070",
+          "event_count": 13
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/adjudicated/distrotube-calc-charts.json",
+        "sha256": "9d756e0f65e6b85e8dcb214b7f5227295b247f64403b2b433bc9197c5a71ec40"
+      },
+      "timestamp_only_counts": {
+        "required": 13,
+        "disputed": 0
+      }
+    },
+    "howard-abrams-eshell": {
+      "required": [
+        12.35,
+        17.183,
+        20.783,
+        42.117,
+        76.4,
+        88.817,
+        95.75,
+        103.65,
+        106.95,
+        110.233,
+        119.417
+      ],
+      "disputed": [],
+      "agreed_pairs": [
+        {
+          "a": 12.35,
+          "b": 12.35,
+          "timestamp_seconds": 12.35,
+          "selected_pass": "b"
+        },
+        {
+          "a": 17.183,
+          "b": 17.183,
+          "timestamp_seconds": 17.183,
+          "selected_pass": "b"
+        },
+        {
+          "a": 20.783,
+          "b": 20.783,
+          "timestamp_seconds": 20.783,
+          "selected_pass": "a"
+        },
+        {
+          "a": 42.117,
+          "b": 42.117,
+          "timestamp_seconds": 42.117,
+          "selected_pass": "a"
+        },
+        {
+          "a": 76.4,
+          "b": 76.4,
+          "timestamp_seconds": 76.4,
+          "selected_pass": "a"
+        },
+        {
+          "a": 88.817,
+          "b": 88.817,
+          "timestamp_seconds": 88.817,
+          "selected_pass": "a"
+        },
+        {
+          "a": 95.75,
+          "b": 95.75,
+          "timestamp_seconds": 95.75,
+          "selected_pass": "a"
+        },
+        {
+          "a": 103.65,
+          "b": 103.65,
+          "timestamp_seconds": 103.65,
+          "selected_pass": "a"
+        },
+        {
+          "a": 106.95,
+          "b": 106.95,
+          "timestamp_seconds": 106.95,
+          "selected_pass": "a"
+        },
+        {
+          "a": 110.233,
+          "b": 110.233,
+          "timestamp_seconds": 110.233,
+          "selected_pass": "b"
+        },
+        {
+          "a": 119.417,
+          "b": 119.417,
+          "timestamp_seconds": 119.417,
+          "selected_pass": "b"
+        }
+      ],
+      "disputes": [],
+      "input_sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688",
+      "review_window_seconds": [
+        0,
+        127.0
+      ],
+      "native_time_base": "1/1000",
+      "video_first_pts": 0,
+      "source": {
+        "file": "annotation-v2/sources/howard-abrams-eshell.mp4",
+        "sha256": "7b898b82be6b2f571de9e4d7b2f82531781922c3835acefa1d6db8d570beb688"
+      },
+      "passes": {
+        "a": {
+          "file": "annotation-v2/pass-a/howard-abrams-eshell.json",
+          "sha256": "c45bcde0f69cc6d80e995f096422497264f6a4c78703f08d97d8fce564ad1fbf",
+          "event_count": 11
+        },
+        "b": {
+          "file": "annotation-v2/pass-b/howard-abrams-eshell.json",
+          "sha256": "1d427f28618feefdd841697f9286331d577fce9ebc870bc8eeabc64275693d51",
+          "event_count": 11
+        }
+      },
+      "source_adjudication": {
+        "file": "annotation-v2/adjudicated/howard-abrams-eshell.json",
+        "sha256": "8bcd151f99943e0df07cec832bf24954634c5c5eb078a25ed6bb1df672b97262"
+      },
+      "timestamp_only_counts": {
+        "required": 11,
+        "disputed": 0
+      }
+    }
+  }
+}

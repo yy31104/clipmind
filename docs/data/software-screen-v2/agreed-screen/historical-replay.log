@@ -1,0 +1,16 @@
+old    logistic held-out   onset1s   P>=50: recall  55.5 precision 50.3 preds 374 | fair clock recall 30.6 precision 28.6
+old    logistic held-out   interval  P>=50: recall  79.7 precision 50.4 preds 530 | fair clock recall 80.3 precision 51.1
+old    logistic train=test onset1s   P>=50: recall  80.8 precision 50.1 preds 551 | fair clock recall 47.4 precision 30.1
+old    logistic train=test interval  P>=50: recall  88.7 precision 50.2 preds 604 | fair clock recall 86.0 precision 48.5
+old    forest   held-out   onset1s   P>=50: recall  59.6 precision 50.0 preds 412 | fair clock recall 31.1 precision 26.0
+old    forest   held-out   interval  P>=50: recall  75.9 precision 50.3 preds 510 | fair clock recall 77.2 precision 51.7
+old    forest   train=test onset1s   P>=50: recall  86.0 precision 50.0 preds 596 | fair clock recall 50.4 precision 29.3
+old    forest   train=test interval  P>=50: recall  91.0 precision 50.2 preds 624 | fair clock recall 85.7 precision 47.0
+agreed logistic held-out   onset1s   P>=50: recall   1.9 precision 60.0 preds 4 | fair clock recall  0.5 precision 18.5
+agreed logistic held-out   interval  P>=50: recall  46.5 precision 50.0 preds 153 | fair clock recall 52.5 precision 54.7
+agreed logistic train=test onset1s   P>=50: recall  55.4 precision 51.1 preds 181 | fair clock recall 16.0 precision 14.2
+agreed logistic train=test interval  P>=50: recall  82.2 precision 50.4 preds 249 | fair clock recall 73.4 precision 44.6
+agreed forest   held-out   onset1s   P>=50: recall  14.6 precision 50.0 preds 50 | fair clock recall  2.6 precision  8.7
+agreed forest   held-out   interval  P>=50: recall  63.7 precision 50.0 preds 199 | fair clock recall 64.4 precision 50.5
+agreed forest   train=test onset1s   P>=50: recall  70.7 precision 50.5 preds 234 | fair clock recall 19.1 precision 13.3
+agreed forest   train=test interval  P>=50: recall  82.8 precision 50.2 preds 260 | fair clock recall 74.8 precision 45.1

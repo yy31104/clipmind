@@ -1,0 +1,82 @@
+{
+  "method": "AI-assisted annotations; human review pending.",
+  "scope": "Compare existing source-only descriptions for the temporal pairs in Kotlin and µCAD. Inspect native before and after frames for the listed pairs where the phases or displayed results differ.",
+  "cases": {
+    "software-live-kotlin": [
+      {
+        "a": 375.26,
+        "b": 375.7,
+        "keep": "a",
+        "reason": "The listener gains the completed println(it) at A. The completion popup is dismissed at B, leaving the same completed listener.",
+        "frames": [
+          {"elapsed_seconds": 375.24, "pts": 4803328, "ffmpeg_checksum": "F90B6487"},
+          {"elapsed_seconds": 375.26, "pts": 4803584, "ffmpeg_checksum": "042A6C27"},
+          {"elapsed_seconds": 375.68, "pts": 4808960, "ffmpeg_checksum": "67200929"},
+          {"elapsed_seconds": 375.7, "pts": 4809216, "ffmpeg_checksum": "C73ADA3F"}
+        ]
+      },
+      {
+        "a": 1141.64,
+        "b": 1142.24,
+        "keep": null,
+        "reason": "The newly loaded 2.png shows pixel lettering at A. The newly loaded 3.png shows narrow lettering at B. The tabs, selection and previews identify two distinct generated files.",
+        "frames": [
+          {"elapsed_seconds": 1141.62, "pts": 14612992, "ffmpeg_checksum": "E974A9E8"},
+          {"elapsed_seconds": 1141.64, "pts": 14613248, "ffmpeg_checksum": "24CF0CA6"},
+          {"elapsed_seconds": 1142.22, "pts": 14620672, "ffmpeg_checksum": "B7E88999"},
+          {"elapsed_seconds": 1142.24, "pts": 14620928, "ffmpeg_checksum": "23D35414"}
+        ]
+      }
+    ],
+    "mucad-parametric-bricks": [
+      {
+        "a": 2.3,
+        "b": 2.733333333,
+        "keep": "b",
+        "reason": "The old program disappears from the editor at A and its stale brick remains in the view. Auto-update removes it at B and leaves the empty model grid. Both markers concern clearing the original program and model.",
+        "frames": [
+          {"elapsed_seconds": 2.266666667, "pts": 35830, "ffmpeg_checksum": "E0A530B4"},
+          {"elapsed_seconds": 2.3, "pts": 36342, "ffmpeg_checksum": "A2B93AB4"},
+          {"elapsed_seconds": 2.7, "pts": 42486, "ffmpeg_checksum": "3EAACB68"},
+          {"elapsed_seconds": 2.733333333, "pts": 42998, "ffmpeg_checksum": "75065C40"}
+        ]
+      },
+      {
+        "a": 18.5,
+        "b": 18.7,
+        "keep": "b",
+        "reason": "The standalone Rect statement gains its final semicolon at A and auto-update first renders that same filled rectangle at B.",
+        "frames": [
+          {"elapsed_seconds": 18.466666667, "pts": 284662, "ffmpeg_checksum": "0CE8F0CD"},
+          {"elapsed_seconds": 18.5, "pts": 285174, "ffmpeg_checksum": "CB6BFFA4"},
+          {"elapsed_seconds": 18.666666667, "pts": 287734, "ffmpeg_checksum": "B4DEBD54"},
+          {"elapsed_seconds": 18.7, "pts": 288246, "ffmpeg_checksum": "689C7813"}
+        ]
+      },
+      {
+        "a": 21.466667,
+        "b": 21.6,
+        "keep": "b",
+        "reason": "A shows a partial prefix of the same rectangle binding. The assignment operator is readable at B, making the named rectangle reusable.",
+        "frames": [
+          {"elapsed_seconds": 21.433333333, "pts": 330230, "ffmpeg_checksum": "2F5894A4"},
+          {"elapsed_seconds": 21.466666667, "pts": 330742, "ffmpeg_checksum": "349E73C8"},
+          {"elapsed_seconds": 21.566666667, "pts": 332278, "ffmpeg_checksum": "B4D9502A"},
+          {"elapsed_seconds": 21.6, "pts": 332790, "ffmpeg_checksum": "89A24D1F"}
+        ]
+      },
+      {
+        "a": 229.933333,
+        "b": 230.0,
+        "keep": "b",
+        "reason": "Both grid spacing arguments read 27 cm at A. The corresponding change in the rendered arrangement first appears at B.",
+        "frames": [
+          {"elapsed_seconds": 229.9, "pts": 3532278, "ffmpeg_checksum": "FAA738E3"},
+          {"elapsed_seconds": 229.933333333, "pts": 3532790, "ffmpeg_checksum": "852C53B0"},
+          {"elapsed_seconds": 229.966666667, "pts": 3533302, "ffmpeg_checksum": "9E8E4473"},
+          {"elapsed_seconds": 230.0, "pts": 3533814, "ffmpeg_checksum": "34E21212"}
+        ]
+      }
+    ]
+  }
+}

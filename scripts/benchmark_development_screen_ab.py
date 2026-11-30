@@ -51,13 +51,14 @@ def _vector(row, width):
     return isinstance(row, list) and len(row) == width and all(map(_finite, row))
 
 
-def _validate_cohorts(entries):
+def _validate_cohorts(entries, cohort_sizes=None):
+    cohort_sizes = COHORT_SIZES if cohort_sizes is None else cohort_sizes
     cases = defaultdict(dict)
     for entry in entries:
         cid, backend = entry["case_id"], entry["backend"]
         require(isinstance(cid, str) and Path(cid).name == cid and cid not in ("", ".", ".."),
                 "Invalid case identifier.")
-        require(entry["kind"] in COHORT_SIZES and backend in BACKENDS,
+        require(entry["kind"] in cohort_sizes and backend in BACKENDS,
                 f"Invalid cohort or backend for {cid}.")
         require(backend not in cases[cid], f"Duplicate case and backend: {cid}/{backend}.")
         cases[cid][backend] = entry
@@ -75,12 +76,12 @@ def _validate_cohorts(entries):
             require(mac[field] not in seen, f"Repeated {field} across cases: {cid}.")
             seen.add(mac[field])
         cohorts[mac["kind"]].add(cid)
-    require({kind: len(ids) for kind, ids in cohorts.items()} == COHORT_SIZES,
-            "Expected 21 historical and 8 software recording groups.")
+    require({kind: len(ids) for kind, ids in cohorts.items()} == cohort_sizes,
+            "Recording groups do not match the declared cohort sizes.")
     return cohorts
 
 
-def _load_entry(entry, label, directory):
+def _load_entry(entry, label, directory, *, schema=SIDECAR_SCHEMA, feature_names=FEATURE_NAMES):
     cid = entry["case_id"]
     require(label["input_sha256"] == entry["input_sha256"], f"Label source differs for {cid}.")
     start, end = label["review_start"], label["review_end"]
@@ -88,7 +89,7 @@ def _load_entry(entry, label, directory):
             f"Invalid reference clocks for {cid}.")
     rank, *states = _jsonl(_authenticated(directory / entry["dump"], entry["dump_sha256"]))
     extra, *extensions = _jsonl(_authenticated(directory / entry["sidecar"], entry["sidecar_sha256"]))
-    require(extra.get("schema") == SIDECAR_SCHEMA and extra.get("feature_names") == list(FEATURE_NAMES),
+    require(extra.get("schema") == schema and extra.get("feature_names") == list(feature_names),
             f"Unexpected supplemental features for {cid}.")
     require(extra["rank_dump_sha256"] == entry["dump_sha256"] and extra["case_id"] == cid
             and extra["extraction_revision"] == entry["extraction_revision"],
@@ -104,7 +105,7 @@ def _load_entry(entry, label, directory):
                 and (extension["source_timestamp"] is None or _finite(extension["source_timestamp"]))
                 and start == extension["timestamp"] and actual == extension["source_timestamp"],
                 f"Rank and sidecar clocks differ for {cid}.")
-        require(_vector(extension["features"], len(FEATURE_NAMES)),
+        require(_vector(extension["features"], len(feature_names)),
                 f"Invalid sidecar vector for {cid}.")
         if state["features"] is not None:
             require(_vector(state["features"], BASE_WIDTH), f"Invalid base feature vector for {cid}.")
@@ -118,11 +119,12 @@ def _load_entry(entry, label, directory):
     return run
 
 
-def load_manifest(manifest, directory):
+def load_manifest(manifest, directory, *, cohort_sizes=None, schema=SIDECAR_SCHEMA,
+                  feature_names=FEATURE_NAMES):
     require(manifest.get("schema") == MANIFEST_SCHEMA and manifest.get("split") == "development",
             "Expected a development-only A/B manifest.")
     entries = manifest["runs"]
-    cohorts = _validate_cohorts(entries)
+    cohorts = _validate_cohorts(entries, cohort_sizes)
     labels = {}
     for kind, cases in cohorts.items():
         binding = {(entry["labels"], entry["labels_sha256"]) for entry in entries if entry["kind"] == kind}
@@ -132,7 +134,8 @@ def load_manifest(manifest, directory):
         require(label_file.get("split") == "development" and label_file["cases"].keys() == cases,
                 f"Expected only the declared {kind} development labels.")
         labels.update(label_file["cases"])
-    return [_load_entry(entry, labels[entry["case_id"]], directory)
+    return [_load_entry(entry, labels[entry["case_id"]], directory,
+                        schema=schema, feature_names=feature_names)
             for entry in sorted(entries, key=lambda row: (row["kind"], row["case_id"], row["backend"]))]
 
 
@@ -160,16 +163,18 @@ def _statistics(matched, predictions, references):
             "recall": matched / references}
 
 
-def cutoff_curve(held_out):
+def cutoff_curve(held_out, *, score=None):
     """Evaluate each score breakpoint, rescoring only recordings whose selections changed."""
     changes = defaultdict(list)
     selections = []
     last = []
     totals = {side: np.zeros(3, dtype=np.int64) for side in BACKENDS}
 
+    scorer = cv.score_run if score is None else score
+
     def update(position):
         run = held_out[position][0]
-        result = cv.score_run(run, selections[position])
+        result = scorer(run, selections[position])
         counts = np.array([result[key] for key in ("matched", "prediction_count", "reference_count")])
         totals[run["backend"]] += counts - last[position]
         last[position] = counts
