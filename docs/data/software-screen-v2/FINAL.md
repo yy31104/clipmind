@@ -1,8 +1,8 @@
 # Software screen ranking results
 
-The strongest method reached **16.67% weaker-backend recall** with
-at least 50% pooled precision on both backends. The next development stage
-required 40%. Software-screen ranking remains experimental.
+At the original seed, the best eligible weaker-backend recall was **16.67%**
+with at least 50% pooled precision on both backends. Software-screen ranking
+remains experimental.
 
 ## Source agreement
 
@@ -35,37 +35,61 @@ outputs of the single frozen rule set at its measured precision.
 | 2 · Base forest | 12.18% / 51.35% | 12.18% / 54.29% | 2.33% / 9.28% | 2.32% / 9.71% |
 | 2 · Line-feature forest | 7.69% / 57.14% | 7.69% / 57.14% | 1.20% / 8.25% | 1.35% / 9.31% |
 
-Method 1 compares 174 and 179 features on the same folds, each trained on
-seven software recording pairs and 21 historical slide pairs. Recurring
-views and completed edits raised weaker recall from 14.10% to 16.67%.
-Method 2 trains on the same seven software pairs in both arms. It compares
-174 rank features with 186 features, including the 12 dense line features.
-All software predictions are out of fold. The shared cutoff is chosen on
-these development predictions.
+Method 1 compares 174 and 179 features on the same folds. Both arms train on
+seven software recording pairs and 21 historical slide pairs per fold. The
+five added features track recurring views and signs of completed edits. At
+the original seed, the base forest scored 14.10% weaker recall and the context
+forest scored 16.67%.
 
-The historical software-only control trains on the same base rows as the
-Method 2 control in a different order. The seeded forest samples row
-positions, so its 20.51% weaker recall and the Method 2 base's 12.18% are
-separate deterministic runs. Both Method 2 arms share the same row order.
+Method 2 uses the same seven software pairs in the same row order for both
+arms. It compares 174 rank features with 186 features, including the 12 dense
+line features.
+At the original seed, the base forest scored 12.18% weaker recall and the line
+forest scored 7.69%, with 19 and 12 matches per backend, respectively. All
+software predictions are out of fold. The shared cutoff is chosen on these
+development predictions.
 
 The line rules emitted 1,392 Mac and 2,039 Docker predictions in the scored
 windows. After dispute handling, they matched 120 of 1,356 and 129 of 2,003
 charged predictions. At the same raw density, the clock already covered
-71.80% and 74.40% of required changes. Appending line features to the forest
-reduced the number of matches at the precision floor from 19 to 12 on each
-backend. R03 had 245 source sampling gaps longer than 0.75 seconds, leaving
-line dwell unverified across those gaps.
+71.80% and 74.40% of required changes. R03 had 245 source sampling gaps longer
+than 0.75 seconds, leaving line dwell unverified across those gaps.
 
-Each method has one scored attempt. The Docker launcher pilot exited on
+Each method has one original scored attempt. The Docker launcher pilot exited on
 argument parsing before OCR. In the scored experiment each backend made
 6,388 OCR calls, reused 401 exact decoded images, and reported zero failures.
 The experiment consumed the archived v1.6.0 boundary lists. All 42 timestamp
 sequences match the original packs and rank receipts. The optional scripts
 leave the production package untouched.
 
-The best eligible recall was below 40%, so this study ended before the
-extra development cohort or a fresh holdout. The historic slide regression
-and the original 344-label metrics remain in the earlier report.
+## Seed sensitivity
+
+Each forest arm was rerun with the 20 fixed seeds 1–20 on the same frozen
+development inputs and paired folds, using the same cutoff selection. A replay
+of the original seed, 20261129, reproduced the four forest scores above. The
+table summarizes weaker-backend recall at the 50% pooled precision floor per
+backend.
+
+| Forest | Median | Minimum | Maximum |
+| --- | ---: | ---: | ---: |
+| 1 · Base forest | 14.42% | 12.18% | 19.87% |
+| 1 · Context forest | 14.42% | 12.18% | 17.95% |
+| 2 · Base forest | 10.90% | 3.21% | 25.00% |
+| 2 · Line-feature forest | 7.69% | 4.49% | 25.00% |
+
+Paired differences (augmented forest minus base) ranged from −5.77 to +3.85
+percentage points for context and from −20.51 to +12.82 points for line features.
+The augmented forest scored higher on 9 of 20 context seeds and 10 of 20 line
+seeds. Each original-seed difference falls within its corresponding range.
+
+The earlier software-only control used the same base training rows as Method 2
+in a different order. The forest samples row positions, so ordering can change
+the fitted trees. Its 20.51% weaker recall falls within the range of Method 2's
+base forest across seeds. [Earlier control scores](agreed-screen/forest-control.json)
+
+The highest eligible recall across all seeds was 25.00%, below the 40% gate.
+The study ended on the original development cohort, before the next cohort and
+a fresh holdout.
 
 [Method 1 scores](agreed-screen/context-attempt-1.json) ·
 [Method 2 scores](agreed-screen/line-attempt-1.json) ·
