@@ -19,6 +19,8 @@ public recordings (70 minutes, English, Mandarin and German). Each backend ran o
 | Mac: MLX + Vision | 154/174 (88.51%) | 154/274 (56.20%) | 171/1675 (10.21%) |
 | Docker CPU: faster-whisper + Tesseract | 154/174 (88.51%) | 154/271 (56.83%) | 131/1675 (7.82%) |
 
+Selecting changes in software screen recordings is experimental. It has not met these targets on the eight development recordings.
+
 The scores pool all four recordings. Inkscape and C/Make still produced extra
 boundaries. [Per-recording results and earlier rounds](docs/SCREEN_QUALITY.md).
 
