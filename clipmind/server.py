@@ -428,6 +428,7 @@ class _ASRHealthProbe:
         self.result: bool | None = None
         self.closing = False
         self.frozen = getattr(sys, "frozen", False)
+        self.subprocess_command: str | None = None
         self.deadline = 0.0
 
     def status(self, provider: TranscriptProvider) -> bool | None:
@@ -435,6 +436,11 @@ class _ASRHealthProbe:
             if self.closing:
                 return False
             if self.thread is None:
+                if not self.frozen:
+                    self.subprocess_command = {
+                        "mlx-whisper": "import mlx_whisper",
+                        "faster-whisper": "import faster_whisper",
+                    }.get(provider.name)
                 self.deadline = time.monotonic() + _ASR_HEALTH_TIMEOUT
                 self.thread = Thread(target=self._check, args=(provider,), daemon=True)
                 self.thread.start()
@@ -444,15 +450,11 @@ class _ASRHealthProbe:
 
     def _check(self, provider: TranscriptProvider) -> None:
         try:
-            if self.frozen:
+            if self.subprocess_command is None:
                 ready = bool(provider.available())
             else:
-                command = {
-                    "mlx-whisper": "import mlx_whisper",
-                    "faster-whisper": "import faster_whisper",
-                }[provider.name]
                 with subprocess.Popen(
-                    [sys.executable, "-c", command], stdin=subprocess.DEVNULL,
+                    [sys.executable, "-P", "-c", self.subprocess_command], stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 ) as child:
                     with self.lock:
@@ -477,7 +479,7 @@ class _ASRHealthProbe:
             if self.process is not None:
                 self.process.kill()
         # A child still being spawned will observe closing and be reaped by its owner.
-        if self.thread is not None and not self.frozen:
+        if self.thread is not None and self.subprocess_command is not None:
             self.thread.join()
 
 
