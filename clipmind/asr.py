@@ -136,16 +136,6 @@ _faster_models: dict[str, object] = {}
 _faster_models_lock = threading.Lock()
 
 
-def _new_faster_model(model_name: str):
-    from faster_whisper import WhisperModel
-
-    from ._whisper_features import BoundedFeatureExtractor
-
-    model = WhisperModel(model_name, device="auto", compute_type="auto")
-    model.feature_extractor = BoundedFeatureExtractor(**model.feat_kwargs)
-    return model
-
-
 @dataclass(frozen=True)
 class FasterWhisperProvider:
     """Portable CPU/CUDA provider, imported only when installed."""
@@ -175,11 +165,13 @@ class FasterWhisperProvider:
             )
 
     def _transcribe_sync(self, audio: Path) -> Transcript:
+        from faster_whisper import WhisperModel
+
         model_name = self.config.faster_whisper_model
         with _faster_models_lock:
             model = _faster_models.get(model_name)
             if model is None:
-                model = _new_faster_model(model_name)
+                model = WhisperModel(model_name, device="auto", compute_type="auto")
                 _faster_models[model_name] = model
         segments, info = model.transcribe(
             str(audio),

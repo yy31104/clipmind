@@ -77,7 +77,9 @@ class ProviderWiringTests(unittest.TestCase):
         asr._faster_models.clear()
 
     def _faster(self, config: Settings) -> dict:
-        with patch.object(asr, "_new_faster_model", _RecordingFasterWhisper.WhisperModel):
+        module = types.ModuleType("faster_whisper")
+        module.WhisperModel = _RecordingFasterWhisper.WhisperModel
+        with patch.dict(sys.modules, {"faster_whisper": module}):
             asr.FasterWhisperProvider(config)._transcribe_sync(self.audio)
         return _RecordingFasterWhisper.calls[-1]
 
