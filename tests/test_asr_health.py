@@ -11,7 +11,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from clipmind import server
+from clipmind import ocr, server
 from clipmind.config import Settings
 from clipmind.jobs import JobStore
 from tests.test_result_reading import APP, HARNESS
@@ -60,7 +60,12 @@ class ASRHealthTests(unittest.IsolatedAsyncioTestCase):
         for module in ("mlx_whisper", "faster_whisper"):
             (self.root / f"{module}.py").write_text(FAKE_MODULE, encoding="utf-8")
         self.enterContext(patch.dict(os.environ, {"PYTHONPATH": str(self.root)}))
-        self.enterContext(patch.multiple(server, _ocr_health_started=True, _ocr_health_result=True))
+        exiting = threading.Event()
+        self.enterContext(patch.object(ocr, "_worker_exiting", exiting))
+        self.enterContext(patch.multiple(
+            server, _worker_exiting=exiting, _ocr_health_started=True, _ocr_health_result=True,
+        ))
+        self.addCleanup(setattr, server, "_asr_health", server._asr_health)
         self.enterContext(patch.dict(sys.modules, {"mlx_whisper": None, "faster_whisper": None}))
         self.children = []
         self.popen = subprocess.Popen
