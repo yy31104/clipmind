@@ -24,7 +24,8 @@ import queue
 import signal
 from collections import deque
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +44,8 @@ _probe_lock = threading.Lock()
 _probe_result: tuple[bool, str | None] | None = None
 _vision_lock = threading.Lock()
 _worker_lock = threading.Lock()
+_worker_cancel = ContextVar("vision_worker_cancel", default=None)
+_worker_exiting = threading.Event()
 _worker_process = _worker_connection = _worker_idle_timer = None
 _worker_reader = _worker_error_reader = _worker_replies = None
 _worker_stderr = deque(maxlen=16)
@@ -534,7 +537,18 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
     global _worker_process, _worker_connection, _worker_requests, _worker_idle_timer
     global _worker_reader, _worker_error_reader, _worker_replies, _worker_module_path
     global _vision_first_request_done
-    with _worker_lock:
+    cancel_event = _worker_cancel.get()
+
+    def interrupted() -> bool:
+        return _worker_exiting.is_set() or (cancel_event is not None and cancel_event.is_set())
+
+    with ExitStack() as stack:
+        while not _worker_lock.acquire(timeout=0.1):
+            if interrupted():
+                raise OCRError("Vision recognition cancelled")
+        stack.callback(_worker_lock.release)
+        if interrupted():
+            raise OCRError("Vision recognition cancelled")
         started = time.monotonic()
         if _worker_idle_timer is not None:
             _worker_idle_timer.cancel()
@@ -571,8 +585,16 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
             _worker_connection.write(json.dumps({"image": str(image.resolve()),
                                                  "languages": languages}) + "\n")
             _worker_connection.flush()
-            kind, value = _worker_replies.get(timeout=max(0, budget -
-                                                            (time.monotonic() - started)))
+            while not interrupted():
+                remaining = budget - (time.monotonic() - started)
+                try:
+                    kind, value = _worker_replies.get(timeout=min(0.1, max(0, remaining)))
+                    break
+                except queue.Empty:
+                    if remaining <= 0.1:
+                        raise
+            else:
+                raise OCRError("Vision recognition cancelled")
             if kind != "reply":
                 raise OCRError(value)
             if value.get("status") != "ok":
@@ -582,14 +604,14 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
                 for block in value["blocks"]))
             _worker_module_path = value.get("ocr_module")
         except (queue.Empty, BrokenPipeError, OSError, OCRError, KeyError, TypeError) as exc:
-            _vision_first_request_done = True
-            _stop_vision_worker()
             if isinstance(exc, queue.Empty):
+                _vision_first_request_done = True
                 error = OCRError(f"Vision recognition exceeded its {budget:g}-second deadline")
             elif isinstance(exc, OCRError):
                 error = exc
             else:
                 error = OCRError("Vision worker exited before returning a valid result")
+            _stop_vision_worker()
             if _worker_stderr_tail:
                 error.add_note(_worker_stderr_tail)
             raise error from exc
@@ -604,6 +626,7 @@ def _recognize_in_worker(image: Path, *, languages: tuple[str, ...]) -> OCRResul
 
 
 atexit.register(_close_vision_worker)
+atexit.register(_worker_exiting.set)  # Runs first so the active request can release its lock.
 
 
 @dataclass(frozen=True)

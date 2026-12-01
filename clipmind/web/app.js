@@ -569,7 +569,7 @@ async function openDetail(id, focus = null) {
       <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=text" download>Download text-only pack</a>
       <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=full" download>Download full pack (all screenshots)</a>
       <button class="secondary action" id="reprocess">Reprocess</button>
-      ${state.kbInbox ? `<button class="secondary action" id="send-kb">Send to knowledge base</button>` : ""}
+      <button class="secondary action" id="send-kb" ${state.kbInbox ? "" : "hidden"}>Send to knowledge base</button>
     </div>
     <p class="hint">Compact packs keep speech as text and include screenshots for charts, code, documents, and other visual content. Full packs retain all sampled frames.</p>
     <p id="handoff-status" class="hint"></p>
@@ -594,7 +594,7 @@ async function openDetail(id, focus = null) {
     </details>`;
     $("reprocess").onclick = () => reprocess(job.id, false);
     $("copy-transcript").onclick = () => copyTranscript(job.transcript || []);
-    if (state.kbInbox) $("send-kb").onclick = () => sendToKnowledgeBase(job.id);
+    $("send-kb").onclick = () => sendToKnowledgeBase(job.id);
   } else {
     $("pane-summary").innerHTML = markdown(job.note_markdown || "")
       + `<a class="secondary action" href="/api/jobs/${job.id}/note.md" download>Download legacy Markdown</a>`;
@@ -732,13 +732,13 @@ function renderSettings() {
     ["yt-dlp", health.yt_dlp, "Download linked media"],
     ["FFmpeg", health.ffmpeg, "Extract audio and frames"],
     [health.asr_provider || "ASR", health.asr, "Transcribe speech"],
-    [health.ocr_provider || "OCR", health.ocr, "Recognize on-screen text"],
+    [health.ocr_provider || "OCR", health.ocr, "Recognize on-screen text", !state.health || health.ocr_checking],
     [health.diarization_provider || "Speaker diarization", health.diarization, "Optional speaker labels"],
   ];
-  $("settings-grid").innerHTML = checks.map(([name, ready, purpose]) => `
+  $("settings-grid").innerHTML = checks.map(([name, ready, purpose, checking]) => `
     <article class="setting-row">
       <div><strong>${esc(name)}</strong><span>${esc(purpose)}</span></div>
-      <span class="status ${ready ? "ready" : "missing"}">${ready ? "Ready" : "Unavailable"}</span>
+      <span class="status ${checking ? "" : ready ? "ready" : "missing"}">${checking ? "Checking…" : ready ? "Ready" : "Unavailable"}</span>
     </article>`).join("") + `
     <article class="setting-row wide">
       <div><strong>Supported sources</strong><span>${esc(supportedSourceLabels(health.supported_sources).join(", "))}</span></div>
@@ -867,11 +867,31 @@ async function refreshJobs(attempt = 0) {
     if (state.view === "home") render();
   } catch (_error) {
     if (attempt >= 3) {
+      $("loading").hidden = true;
       showError("Unable to sync task status. Refresh the page.");
       return;
     }
     setTimeout(() => refreshJobs(attempt + 1), 500 * 2 ** attempt);
   }
+}
+
+async function refreshHealth() {
+  try {
+    const response = await fetch("/api/health", { cache: "no-store" });
+    if (response.ok) {
+      const health = await response.json();
+      state.health = health;
+      state.kbInbox = Boolean(health.knowledge_base_inbox);
+      const handoff = $("send-kb");
+      if (handoff) handoff.hidden = !state.kbInbox;
+      const sourceLabels = supportedSourceLabels(health.supported_sources);
+      if (sourceLabels.length) $("source-list").textContent = sourceLabels.join(", ");
+      if (state.view === "settings") renderSettings();
+    }
+  } catch (_error) {
+    // Retry an interrupted health request on the next poll.
+  }
+  if (!state.health || state.health.ocr_checking) setTimeout(refreshHealth, 1000);
 }
 
 $("tabs").onclick = (event) => {
@@ -939,22 +959,5 @@ events.onmessage = async (event) => {
   if (state.view === "home") render();
 };
 
-(async () => {
-  try {
-    const [jobsResponse, healthResponse] = await Promise.all([
-      fetch("/api/jobs"),
-      fetch("/api/health"),
-    ]);
-    if (!jobsResponse.ok || !healthResponse.ok) throw new Error("initial state unavailable");
-    const jobs = await jobsResponse.json();
-    state.health = await healthResponse.json();
-    const sourceLabels = supportedSourceLabels(state.health.supported_sources);
-    if (sourceLabels.length) $("source-list").textContent = sourceLabels.join(", ");
-    for (const job of jobs.jobs) state.jobs.set(job.id, job);
-    state.kbInbox = Boolean(state.health.knowledge_base_inbox);
-    render();
-  } catch (_error) {
-    $("loading").hidden = true;
-    showError("ClipMind is not ready yet. Refresh the page shortly.");
-  }
-})();
+refreshJobs();
+refreshHealth();

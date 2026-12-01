@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import sqlite3
 import tempfile
@@ -10,6 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
+from threading import Lock, Thread
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
@@ -21,6 +23,8 @@ from .config import WEB_DIR
 from .jobs import JobStore
 from .links import extract_sources, guess_title, normalize_url
 from .evidence import EvidencePackError
+from .ocr import _close_vision_worker, _worker_exiting
+from .providers import TextRecognizer
 from .sdk import PackLibrary
 from .sources import supported_sources
 
@@ -39,11 +43,14 @@ class _DownloadResponse(FileResponse):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    _worker_exiting.clear()
     store.start()
     try:
         yield
     finally:
+        _worker_exiting.set()
         await store.close()
+        await asyncio.to_thread(_close_vision_worker)
 
 
 app = FastAPI(title="ClipMind", lifespan=lifespan)
@@ -401,16 +408,39 @@ async def events():
                                       "X-Accel-Buffering": "no"})
 
 
+_ocr_health_lock = Lock()
+_ocr_health_started = False
+_ocr_health_result: bool | None = None
+
+
+def _check_ocr_health(provider: TextRecognizer) -> None:
+    global _ocr_health_result
+    try:
+        _ocr_health_result = bool(provider.available())
+    except Exception:
+        logging.getLogger(__name__).exception("OCR availability check failed")
+        _ocr_health_result = False
+
+
 @app.get("/api/health")
 async def health():
     import shutil
+
+    global _ocr_health_started
+    text = store.providers.text
+    with _ocr_health_lock:
+        if not _ocr_health_started:
+            Thread(target=_check_ocr_health, args=(text,), daemon=True).start()
+            _ocr_health_started = True
+    ocr = _ocr_health_result
     diarizer = getattr(store.providers, "diarization", None)
     return {
         "yt_dlp": bool(shutil.which("yt-dlp")),
         "ffmpeg": bool(shutil.which("ffmpeg")),
-        "ocr": store.providers.text.available(),
+        "ocr": bool(ocr),
+        "ocr_checking": ocr is None,
         "asr": store.providers.transcript.available(),
-        "ocr_provider": store.providers.text.name,
+        "ocr_provider": text.name,
         "asr_provider": store.providers.transcript.name,
         "diarization": bool(diarizer and diarizer.available()),
         "diarization_provider": diarizer.name if diarizer else "none",

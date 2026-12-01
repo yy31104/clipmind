@@ -12,6 +12,7 @@ from clipmind import ocr
 class VisionHealthBoundaryTests(unittest.TestCase):
     def setUp(self):
         ocr._close_vision_worker()
+        self.enterContext(patch.object(ocr, "_vision_first_request_done", True))
         parent_native = patch.object(
             ocr, "read_text", side_effect=AssertionError("health check bypassed the worker")
         )

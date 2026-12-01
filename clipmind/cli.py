@@ -255,6 +255,7 @@ def entrypoint(argv: list[str] | None = None) -> int:
             print(path)
             return 0
         if args.command == "doctor":
+            print("Checking OCR availability...", file=sys.stderr, flush=True)
             report = doctor()
             if args.json:
                 _print(report, as_json=True)

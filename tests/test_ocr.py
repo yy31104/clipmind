@@ -16,14 +16,20 @@ from clipmind.config import Settings
 
 
 def _controlled_vision_command():
-    code = """import json,os,pathlib,sys,time
+    code = r"""import json,os,pathlib,sys,time
 count=0
 for line in sys.stdin:
     message=json.loads(line)
-    if pathlib.Path(message['image']).name=='hang.png':
+    image=pathlib.Path(message['image'])
+    if image.name=='hang.png':
         print('controlled native stall',file=sys.stderr,flush=True)
         time.sleep(60)
-    if pathlib.Path(message['image']).name=='warmup.png':
+    if image.name=='exit.png':
+        sys.exit()
+    if image.name in ('broken.png','slow-valid.png') and not image.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
+        print(json.dumps({'status':'error','error':'invalid image'}),flush=True)
+        continue
+    if image.name in ('warmup.png','slow-valid.png'):
         time.sleep(.3)
     count+=1
     print(json.dumps({'status':'ok','blocks':[{'text':f'{os.getpid()}:{count}','bbox':[.1,.2,.3,.4]}]}),flush=True)
@@ -122,6 +128,7 @@ class VisionCompatibilityTests(unittest.TestCase):
 class VisionWorkerTests(unittest.TestCase):
     def setUp(self):
         ocr._close_vision_worker()
+        self.enterContext(patch.object(ocr, "_vision_first_request_done", True))
 
     def tearDown(self):
         ocr._close_vision_worker()
@@ -166,15 +173,58 @@ class VisionWorkerTests(unittest.TestCase):
 
     def test_first_request_waits_for_the_recognizer_to_load(self):
         # macOS loads its accurate text recognizer on first use, which can
-        # take minutes. Only that first request gets the longer deadline.
+        # take minutes. The warm deadline applies after recognition succeeds.
         with patch.object(ocr, "_vision_worker_command", _controlled_vision_command), \
-                patch.object(ocr, "_vision_first_request_done", False, create=True), \
-                patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 1.0, create=True), \
+                patch.object(ocr, "_vision_first_request_done", False), \
+                patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 1.0), \
                 patch.object(ocr, "_VISION_REQUEST_TIMEOUT", 0.1):
             first = ocr._recognize_in_worker(Path("warmup.png"), languages=("en-US",))
             self.assertTrue(first.lines[0].endswith(":1"))
             with self.assertRaisesRegex(ocr.OCRError, "0.1-second deadline"):
                 ocr._recognize_in_worker(Path("hang.png"), languages=("en-US",))
+
+    def test_bad_image_leaves_the_long_deadline_for_a_slow_valid_image(self):
+        from PIL import Image
+
+        with (tempfile.TemporaryDirectory() as folder,
+              patch.object(ocr, "_vision_worker_command", _controlled_vision_command),
+              patch.object(ocr, "_vision_first_request_done", False),
+              patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 1.0),
+              patch.object(ocr, "_VISION_REQUEST_TIMEOUT", 0.1)):
+            broken = Path(folder) / "broken.png"
+            broken.write_bytes(b"not a PNG")
+            valid = Path(folder) / "slow-valid.png"
+            Image.new("RGB", (40, 20), "white").save(valid)
+            with self.assertRaisesRegex(ocr.OCRError, "invalid image"):
+                ocr._recognize_in_worker(broken, languages=("en-US",))
+            result = ocr._recognize_in_worker(valid, languages=("en-US",))
+            self.assertTrue(result.lines[0].endswith(":1"))
+
+    def test_spawn_failure_and_early_exit_leave_the_long_deadline_available(self):
+        with (tempfile.TemporaryDirectory() as folder,
+              patch.object(ocr, "_vision_first_request_done", False),
+              patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 1.0),
+              patch.object(ocr, "_VISION_REQUEST_TIMEOUT", 0.1)):
+            with patch.object(ocr, "_vision_worker_command", return_value=[str(Path(folder) / "missing")]):
+                with self.assertRaisesRegex(ocr.OCRError, "could not start"):
+                    ocr._recognize_in_worker(Path("warmup.png"), languages=("en-US",))
+            self.assertFalse(ocr._vision_first_request_done)
+            with patch.object(ocr, "_vision_worker_command", _controlled_vision_command):
+                with self.assertRaisesRegex(ocr.OCRError, "exited before returning a result"):
+                    ocr._recognize_in_worker(Path("exit.png"), languages=("en-US",))
+                result = ocr._recognize_in_worker(Path("warmup.png"), languages=("en-US",))
+                self.assertTrue(result.lines[0].endswith(":1"))
+
+    def test_two_real_timeouts_consume_the_long_deadline_once(self):
+        with (patch.object(ocr, "_vision_worker_command", _controlled_vision_command),
+              patch.object(ocr, "_vision_first_request_done", False),
+              patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 0.35),
+              patch.object(ocr, "_VISION_REQUEST_TIMEOUT", 0.1)):
+            for budget in (r"0[.]35", r"0[.]1"):
+                with self.subTest(budget=budget), self.assertRaisesRegex(
+                    ocr.OCRError, f"{budget}-second deadline"
+                ):
+                    ocr._recognize_in_worker(Path("hang.png"), languages=("en-US",))
 
     def test_idle_child_is_reaped(self):
         with patch.object(ocr, "_vision_worker_command", _controlled_vision_command), patch.object(

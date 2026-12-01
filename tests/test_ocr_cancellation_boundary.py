@@ -28,16 +28,19 @@ class OCRCancellationBoundaryTests(unittest.IsolatedAsyncioTestCase):
             ImageDraw.Draw(original).rectangle((10, 10, 30, 20), fill="white")
             original.save(image)
             source_bytes = image.read_bytes()
-            request_log, finished = folder / "request.json", folder / "finished.json"
+            request_log = folder / "request.json"
             command = [sys.executable, "-u", "-c", """import json,pathlib,sys,time
 for line in sys.stdin:
     request=json.loads(line)
-    pathlib.Path(sys.argv[1]).write_text(json.dumps(request))
+    marker=pathlib.Path(sys.argv[1])
+    writing=marker.with_suffix('.tmp')
+    writing.write_text(json.dumps(request))
+    writing.replace(marker)
     time.sleep(.4)
-    pathlib.Path(sys.argv[2]).write_text(json.dumps({'image_exists':pathlib.Path(request['image']).exists()}))
     print(json.dumps({'status':'ok','blocks':[]}),flush=True)
-""", str(request_log), str(finished)]
-            with patch.object(ocr, "_vision_worker_command", return_value=command):
+""", str(request_log)]
+            with (patch.object(ocr, "_vision_worker_command", return_value=command),
+                  patch.object(ocr, "_vision_first_request_done", False)):
                 task = asyncio.create_task(visual_states.annotate(
                     [Frame(index=0, timestamp=0, path=image)],
                     asyncio.Semaphore(1), ocr.VisionTextRecognizer(Settings()),
@@ -49,24 +52,25 @@ for line in sys.stdin:
                 prepared = Path(json.loads(request_log.read_text())["image"])
                 self.assertNotEqual(prepared, image)
                 self.assertTrue(prepared.exists())
+                process = ocr._worker_process
+                readers = (ocr._worker_reader, ocr._worker_error_reader)
                 started = time.monotonic()
                 task.cancel()
-                await asyncio.sleep(.03)
-                self.assertFalse(task.done())
                 if repeated:
+                    await asyncio.sleep(0)
                     task.cancel()
-                    await asyncio.sleep(.03)
-                    self.assertFalse(task.done())
                 with self.assertRaises(asyncio.CancelledError):
                     await asyncio.wait_for(task, timeout=3)
-                self.assertGreater(time.monotonic() - started, .2)
-                self.assertEqual(json.loads(finished.read_text()), {"image_exists": True})
+                self.assertLess(time.monotonic() - started, 3)
+                self.assertIsNotNone(process.poll())
+                self.assertTrue(all(not reader.is_alive() for reader in readers))
+                self.assertFalse(ocr._vision_first_request_done)
                 self.assertFalse(prepared.exists())
                 self.assertFalse(prepared.parent.exists())
                 self.assertEqual(image.read_bytes(), source_bytes)
                 self.assertFalse(ocr._worker_lock.locked())
 
-    async def test_cancellation_waits_for_native_request_and_temporary_image_cleanup(self):
+    async def test_cancellation_stops_native_request_and_removes_temporary_image(self):
         await self._cancel_native_request(repeated=False)
 
     async def test_repeated_cancellation_cannot_skip_native_request_cleanup(self):
