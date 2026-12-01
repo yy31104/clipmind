@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.1
+
+- Give the first Apple Vision OCR request up to 300 seconds to load the text recognizer.
+- Open the web app while its health check runs in the background.
+- Mark change selection in software screen recordings as experimental.
+
 ## v1.6.0
 
 - Rank information changes separately from retained screenshots and show them in the frames view.

@@ -61,7 +61,7 @@ With Docker installed, one command starts the app with FFmpeg, Tesseract and
 portable speech recognition included:
 
 ```bash
-docker run --rm -p 127.0.0.1:8420:8420 -v clipmind-data:/data ghcr.io/yy31104/clipmind:v1.6.0
+docker run --rm -p 127.0.0.1:8420:8420 -v clipmind-data:/data ghcr.io/yy31104/clipmind:v1.6.1
 ```
 
 Open [127.0.0.1:8420](http://127.0.0.1:8420), paste a link or upload a local
@@ -74,7 +74,7 @@ For native Apple Silicon acceleration, or an existing Python setup, install
 Tesseract), then run:
 
 ```bash
-uv tool install --python 3.12 git+https://github.com/yy31104/clipmind.git@v1.6.0
+uv tool install --python 3.12 git+https://github.com/yy31104/clipmind.git@v1.6.1
 ```
 
 Start with `clipmind doctor`, then `clipmind serve`. Speech language is detected
@@ -129,6 +129,7 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 - [v1.6.0 holdout protocol](docs/SCREEN_V160_ROUND3.md)
 - [Default-tool comparison](docs/TOOL_COMPARISON.md)
 - [v1.4.0 review packages and facts](docs/V140_FACTS.md)
+- [v1.6.1 release notes](docs/releases/v1.6.1.md)
 - [v1.6.0 release notes](docs/releases/v1.6.0.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Evidence Pack format](docs/EVIDENCE_PACK.md)
