@@ -1,0 +1,830 @@
+{
+  "campaign_complete": true,
+  "environment": {
+    "image": "sha256:d19231e1855fde1b456c05b5d1a447a29eaf0cdb5500dfd2baf9085900a02613",
+    "platform": "linux/arm64",
+    "network": "none",
+    "cpu_quota": 4,
+    "cgroup_memory_limit_bytes": 4294967296,
+    "model_volume": "clipmind-eval-data",
+    "model_volume_read_only": true,
+    "model_alias": "large-v3-turbo",
+    "cgroup_swap_limit_bytes": 4294967296,
+    "openblas_num_threads": 1,
+    "omp_num_threads": null
+  },
+  "source": {
+    "sha256": "0584c10e2c9766425c062fb14ed8d03f508e1adf924ce8c51ab7b23bd01e500d",
+    "url": "https://media.ccc.de/v/lgm-2026-110673-live-coding-for-artists-and-designers"
+  },
+  "timing_context": {
+    "overlapping_trial": "r1-parity-baseline-a1",
+    "seed_check_workers": 2,
+    "seed_check_math_threads_per_worker": 1,
+    "seed_check_log_last_write_utc": "2026-12-01T07:30:55Z",
+    "last_write_seconds_after_overlapping_trial_started": 17,
+    "host_sleep": {
+      "trial": "r2-parity-baseline-a1",
+      "explicit_clamshell_sleep_utc": "2026-12-01T07:52:05Z",
+      "full_lid_wake_utc": "2026-12-01T11:25:32Z"
+    }
+  },
+  "fixtures": {
+    "parity": {
+      "sha256": "4c6fb327cf80edfdc86cd9246b8897069b8ced062ae88ee81f5b62fbd7672e69",
+      "bytes": 43716192,
+      "duration_seconds": 1366.122188
+    },
+    "stress": {
+      "sha256": "f432829cf001e4f2d79632619ab8cbf906fe23e508b17858913863817986b43b",
+      "bytes": 87432100,
+      "duration_seconds": 2732.244312
+    }
+  },
+  "output_parity": {
+    "parity": {
+      "completed_outputs": 6,
+      "versions_with_output": [
+        "baseline",
+        "candidate"
+      ],
+      "hash_values": {
+        "transcript_sha256": [
+          "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137"
+        ],
+        "records_sha256": [
+          "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6"
+        ],
+        "words_and_times_sha256": [
+          "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+        ]
+      }
+    },
+    "stress": {
+      "completed_outputs": 6,
+      "versions_with_output": [
+        "baseline",
+        "candidate"
+      ],
+      "hash_values": {
+        "transcript_sha256": [
+          "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947"
+        ],
+        "records_sha256": [
+          "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c"
+        ],
+        "words_and_times_sha256": [
+          "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+        ]
+      }
+    }
+  },
+  "groups": {
+    "parity-baseline": {
+      "attempts": 3,
+      "completed": 3,
+      "cgroup_oom_kills": 0,
+      "valid_repeats": [
+        1,
+        2,
+        3
+      ],
+      "memory_peak_bytes": {
+        "minimum": 3352100864,
+        "median": 3483516928,
+        "maximum": 3630206976
+      },
+      "child_elapsed_seconds": {
+        "minimum": 195.99,
+        "median": 213.33,
+        "maximum": 466.93
+      },
+      "provider_elapsed_seconds": {
+        "minimum": 194.948312,
+        "median": 212.158151,
+        "maximum": 465.825037
+      }
+    },
+    "parity-candidate": {
+      "attempts": 3,
+      "completed": 3,
+      "cgroup_oom_kills": 0,
+      "valid_repeats": [
+        1,
+        2,
+        3
+      ],
+      "memory_peak_bytes": {
+        "minimum": 3371880448,
+        "median": 3413680128,
+        "maximum": 3522482176
+      },
+      "child_elapsed_seconds": {
+        "minimum": 209.66,
+        "median": 223.64,
+        "maximum": 235.31
+      },
+      "provider_elapsed_seconds": {
+        "minimum": 208.719331,
+        "median": 222.607379,
+        "maximum": 234.189801
+      }
+    },
+    "stress-baseline": {
+      "attempts": 3,
+      "completed": 3,
+      "cgroup_oom_kills": 0,
+      "valid_repeats": [
+        1,
+        2,
+        3
+      ],
+      "memory_peak_bytes": {
+        "minimum": 4273696768,
+        "median": 4273889280,
+        "maximum": 4276178944
+      },
+      "child_elapsed_seconds": {
+        "minimum": 385.4,
+        "median": 388.64,
+        "maximum": 408.77
+      },
+      "provider_elapsed_seconds": {
+        "minimum": 384.445085,
+        "median": 387.43256,
+        "maximum": 407.746509
+      }
+    },
+    "stress-candidate": {
+      "attempts": 3,
+      "completed": 3,
+      "cgroup_oom_kills": 0,
+      "valid_repeats": [
+        1,
+        2,
+        3
+      ],
+      "memory_peak_bytes": {
+        "minimum": 3514994688,
+        "median": 3558461440,
+        "maximum": 3703808000
+      },
+      "child_elapsed_seconds": {
+        "minimum": 427.62,
+        "median": 433.71,
+        "maximum": 437.5
+      },
+      "provider_elapsed_seconds": {
+        "minimum": 426.675893,
+        "median": 432.700622,
+        "maximum": 436.529447
+      }
+    }
+  },
+  "gates": {
+    "stable_baseline_parity": true,
+    "candidate_all_parity_runs_completed": true,
+    "matching_parity_transcript_and_word_times": true,
+    "candidate_fewer_stress_oom_kills": false,
+    "candidate_all_stress_runs_completed": true,
+    "keep_bounded_fft": false
+  },
+  "trials": [
+    {
+      "id": "r1-parity-baseline-a1",
+      "repeat": 1,
+      "fixture": "parity",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T07:30:38Z",
+      "ended_at_utc": "2026-12-01T07:34:12Z",
+      "host_wall_elapsed_seconds": 214,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T07:30:39.185062629Z",
+        "finished_at_utc": "2026-12-01T07:34:12.646390673Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3483516928,
+      "memory_peak_gib": 3.244278,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 213.33,
+      "cgroup_cpu_usage_seconds": 768.676685,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 212.158151,
+        "provider_memory_peak_bytes": 3483516928,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r1-parity-candidate-a1",
+      "repeat": 1,
+      "fixture": "parity",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T07:34:12Z",
+      "ended_at_utc": "2026-12-01T07:37:42Z",
+      "host_wall_elapsed_seconds": 210,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T07:34:13.063819506Z",
+        "finished_at_utc": "2026-12-01T07:37:42.803058298Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3413680128,
+      "memory_peak_gib": 3.179237,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 209.66,
+      "cgroup_cpu_usage_seconds": 799.770017,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 208.719331,
+        "provider_memory_peak_bytes": 3413680128,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r1-stress-baseline-a1",
+      "repeat": 1,
+      "fixture": "stress",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T07:37:43Z",
+      "ended_at_utc": "2026-12-01T07:44:08Z",
+      "host_wall_elapsed_seconds": 385,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T07:37:43.119412589Z",
+        "finished_at_utc": "2026-12-01T07:44:08.593845087Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 4273889280,
+      "memory_peak_gib": 3.98037,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 385.4,
+      "cgroup_cpu_usage_seconds": 1476.788374,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 384.445085,
+        "provider_memory_peak_bytes": 4273889280,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    },
+    {
+      "id": "r1-stress-candidate-a1",
+      "repeat": 1,
+      "fixture": "stress",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T07:44:08Z",
+      "ended_at_utc": "2026-12-01T07:51:22Z",
+      "host_wall_elapsed_seconds": 434,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T07:44:08.888333504Z",
+        "finished_at_utc": "2026-12-01T07:51:22.675063052Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3703808000,
+      "memory_peak_gib": 3.44944,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 433.71,
+      "cgroup_cpu_usage_seconds": 1656.328539,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 432.700622,
+        "provider_memory_peak_bytes": 3703808000,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    },
+    {
+      "id": "r2-parity-baseline-a1",
+      "repeat": 2,
+      "fixture": "parity",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T07:51:22Z",
+      "ended_at_utc": "2026-12-01T11:27:05Z",
+      "host_wall_elapsed_seconds": 12943,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T07:51:23.009985719Z",
+        "finished_at_utc": "2026-12-01T11:27:05.008487127Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3630206976,
+      "memory_peak_gib": 3.380894,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 466.93,
+      "cgroup_cpu_usage_seconds": 1322.922888,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 465.825037,
+        "provider_memory_peak_bytes": 3630206976,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r2-parity-candidate-a1",
+      "repeat": 2,
+      "fixture": "parity",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:27:05Z",
+      "ended_at_utc": "2026-12-01T11:31:00Z",
+      "host_wall_elapsed_seconds": 235,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:27:05.409462044Z",
+        "finished_at_utc": "2026-12-01T11:31:00.809095083Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3522482176,
+      "memory_peak_gib": 3.280567,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 235.31,
+      "cgroup_cpu_usage_seconds": 877.928354,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 234.189801,
+        "provider_memory_peak_bytes": 3522482176,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r2-stress-baseline-a1",
+      "repeat": 2,
+      "fixture": "stress",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:31:01Z",
+      "ended_at_utc": "2026-12-01T11:37:50Z",
+      "host_wall_elapsed_seconds": 409,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:31:01.262212042Z",
+        "finished_at_utc": "2026-12-01T11:37:50.133228593Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 4273696768,
+      "memory_peak_gib": 3.98019,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 408.77,
+      "cgroup_cpu_usage_seconds": 1536.022227,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 407.746509,
+        "provider_memory_peak_bytes": 4273696768,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    },
+    {
+      "id": "r2-stress-candidate-a1",
+      "repeat": 2,
+      "fixture": "stress",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:37:50Z",
+      "ended_at_utc": "2026-12-01T11:44:58Z",
+      "host_wall_elapsed_seconds": 428,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:37:50.426477509Z",
+        "finished_at_utc": "2026-12-01T11:44:58.137650388Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3514994688,
+      "memory_peak_gib": 3.273594,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 427.62,
+      "cgroup_cpu_usage_seconds": 1635.277854,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 426.675893,
+        "provider_memory_peak_bytes": 3514994688,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    },
+    {
+      "id": "r3-parity-baseline-a1",
+      "repeat": 3,
+      "fixture": "parity",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:44:58Z",
+      "ended_at_utc": "2026-12-01T11:48:14Z",
+      "host_wall_elapsed_seconds": 196,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:44:58.421908638Z",
+        "finished_at_utc": "2026-12-01T11:48:14.478353006Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3352100864,
+      "memory_peak_gib": 3.121887,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 195.99,
+      "cgroup_cpu_usage_seconds": 747.692898,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 194.948312,
+        "provider_memory_peak_bytes": 3352100864,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r3-parity-candidate-a1",
+      "repeat": 3,
+      "fixture": "parity",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:48:14Z",
+      "ended_at_utc": "2026-12-01T11:51:58Z",
+      "host_wall_elapsed_seconds": 224,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:48:14.783592507Z",
+        "finished_at_utc": "2026-12-01T11:51:58.496768471Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3371880448,
+      "memory_peak_gib": 3.140308,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 223.64,
+      "cgroup_cpu_usage_seconds": 848.125105,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 222.607379,
+        "provider_memory_peak_bytes": 3371880448,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 166,
+        "word_count": 2507,
+        "transcript_sha256": "d164710322dc5142ab647601ff0a6cb9ab3e549fdcce9b643db10974ef5c2137",
+        "records_sha256": "142916f92833fa946a5e7d5e965cc3c140e9c932000311a669dc10adf26562c6",
+        "words_and_times_sha256": "be2c5a0dc02742bac26bef5e2d69627d21c57e8c172ef1ddf2bb86635e41981d"
+      }
+    },
+    {
+      "id": "r3-stress-baseline-a1",
+      "repeat": 3,
+      "fixture": "stress",
+      "version": "baseline",
+      "attempt": 1,
+      "commit": "02c842b68e46de7ed46b1d8dbf97f5e191d979c5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:51:58Z",
+      "ended_at_utc": "2026-12-01T11:58:27Z",
+      "host_wall_elapsed_seconds": 389,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:51:58.864986388Z",
+        "finished_at_utc": "2026-12-01T11:58:27.604590054Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 4276178944,
+      "memory_peak_gib": 3.982502,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 388.64,
+      "cgroup_cpu_usage_seconds": 1486.894263,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 387.43256,
+        "provider_memory_peak_bytes": 4276178944,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    },
+    {
+      "id": "r3-stress-candidate-a1",
+      "repeat": 3,
+      "fixture": "stress",
+      "version": "candidate",
+      "attempt": 1,
+      "commit": "7634390d0d82dd862be22cce2d70b9b3973741e5",
+      "status": "completed",
+      "started_at_utc": "2026-12-01T11:58:27Z",
+      "ended_at_utc": "2026-12-01T12:05:45Z",
+      "host_wall_elapsed_seconds": 438,
+      "docker_exit": 0,
+      "docker_state": {
+        "status": "exited",
+        "oom_killed": false,
+        "error": "",
+        "exit_code": 0,
+        "started_at_utc": "2026-12-01T11:58:27.906622013Z",
+        "finished_at_utc": "2026-12-01T12:05:45.486552132Z"
+      },
+      "container_removed": true,
+      "memory_peak_bytes": 3558461440,
+      "memory_peak_gib": 3.314075,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "child_elapsed_seconds": 437.5,
+      "cgroup_cpu_usage_seconds": 1676.248564,
+      "child_exit": 0,
+      "provider": {
+        "elapsed_seconds": 436.529447,
+        "provider_memory_peak_bytes": 3558461440,
+        "module": "/candidate/clipmind/asr.py",
+        "engine": "faster-whisper",
+        "model": "large-v3-turbo",
+        "language": "en",
+        "configured_language": null,
+        "vad_filter": true,
+        "hallucination_silence_threshold": 2.0,
+        "has_word_timing": true,
+        "error": null,
+        "segments": 332,
+        "word_count": 5018,
+        "transcript_sha256": "72fbb37aee6fac0e4f343ee81e07fa07e53264afff91242ba6085641cc61d947",
+        "records_sha256": "94dc40379a27ab07203eca2a87952942b2de6e64ad8fba25da0f1198e990381c",
+        "words_and_times_sha256": "17f3255e2f1615880b91be39c4c83a78497e64d0563a5f59377c9d78b3c1807c"
+      }
+    }
+  ]
+}
