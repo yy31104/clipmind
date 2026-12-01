@@ -28,6 +28,8 @@ things.
 
 ## Extraction fidelity
 
+- **Change selection in software screen recordings is experimental.** It has
+  missed the 85% recall and 50% precision targets on development recordings.
 - **Sampling is not continuous recording.** Production uses uniform 2 fps
   change detection. A checked-in 4 fps probe covered all 105 states stable for
   at least 0.5 seconds in one long code/UI source; sub-0.5-second flashes can be

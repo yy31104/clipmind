@@ -172,8 +172,8 @@ class VisionWorkerTests(unittest.TestCase):
             self.assertNotEqual(first_pid, following.lines[0].split(":")[0])
 
     def test_first_request_waits_for_the_recognizer_to_load(self):
-        # macOS loads its accurate text recognizer on first use, which can
-        # take minutes. The warm deadline applies after recognition succeeds.
+        # Slow loading was observed the first time an app identity uses Vision.
+        # The warm deadline applies after recognition succeeds.
         with patch.object(ocr, "_vision_worker_command", _controlled_vision_command), \
                 patch.object(ocr, "_vision_first_request_done", False), \
                 patch.object(ocr, "_VISION_FIRST_REQUEST_TIMEOUT", 1.0), \

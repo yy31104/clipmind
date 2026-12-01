@@ -54,8 +54,8 @@ _worker_module_path = None
 _worker_requests = 0
 _vision_first_request_done = False
 _VISION_REQUEST_TIMEOUT = 10.0
-# macOS loads the accurate text recognizer on its first use in a session and
-# that load alone can take minutes, so the first request waits much longer.
+# Slow loading was observed the first time an app identity uses Vision.
+# The first request allows more time for the recognizer to load.
 # Without this the whole run returns OCR failures on an otherwise healthy Mac.
 _VISION_FIRST_REQUEST_TIMEOUT = 300.0
 _VISION_MAX_REQUESTS = 32

@@ -47,6 +47,10 @@ Default local providers:
 | Linux | faster-whisper | Tesseract | Tesseract and desired languages |
 | Windows | faster-whisper | Tesseract | Tesseract and desired languages |
 
+On macOS, the first Vision recognition may take a few minutes. Settings shows
+**Checking** during the probe. If you install Tesseract while ClipMind is
+running, restart ClipMind to refresh its OCR status.
+
 ## System dependency setup
 
 On macOS with Homebrew, install the prerequisites before the one-line package
