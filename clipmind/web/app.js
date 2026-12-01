@@ -731,7 +731,7 @@ function renderSettings() {
   const checks = [
     ["yt-dlp", health.yt_dlp, "Download linked media"],
     ["FFmpeg", health.ffmpeg, "Extract audio and frames"],
-    [health.asr_provider || "ASR", health.asr, "Transcribe speech"],
+    [health.asr_provider || "ASR", health.asr, "Transcribe speech", !state.health || health.asr_checking],
     [health.ocr_provider || "OCR", health.ocr, "Recognize on-screen text", !state.health || health.ocr_checking],
     [health.diarization_provider || "Speaker diarization", health.diarization, "Optional speaker labels"],
   ];
@@ -891,7 +891,7 @@ async function refreshHealth() {
   } catch (_error) {
     // Retry an interrupted health request on the next poll.
   }
-  if (!state.health || state.health.ocr_checking) setTimeout(refreshHealth, 1000);
+  if (!state.health || state.health.ocr_checking || state.health.asr_checking) setTimeout(refreshHealth, 1000);
 }
 
 $("tabs").onclick = (event) => {
