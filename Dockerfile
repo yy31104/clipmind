@@ -35,7 +35,8 @@ COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY clipmind ./clipmind
 RUN python -m pip install --no-cache-dir uv==0.11.14 \
     && uv sync --frozen --no-dev --no-editable \
-    && uv cache clean
+    && uv cache clean \
+    && python -m pip uninstall -y uv pip
 
 VOLUME ["/data"]
 EXPOSE 8420
