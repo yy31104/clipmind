@@ -1,0 +1,33 @@
+{
+  "release": "v1.6.2",
+  "release_commit": "9507fdd3819060a03d8f8de7c7ba2aba22b92872",
+  "retained_build_commit": "7a75ec3ef1179822d5549033dc070d70ce7414d9",
+  "worker_introduced": "e7323ab2a8a61be9fccdad6b731278ee5cc31e8e",
+  "earliest_release_with_worker": "v1.4.0",
+  "desktop_health": {
+    "ocr": false,
+    "ocr_checking": false,
+    "asr": true,
+    "asr_checking": false
+  },
+  "health_settled_seconds": 2.083,
+  "worker_probe": {
+    "argv": [
+      "ClipMind.app/Contents/MacOS/ClipMind",
+      "-u",
+      "-P",
+      "-m",
+      "clipmind.ocr_worker"
+    ],
+    "stdin": "closed",
+    "exit_code": 2,
+    "elapsed_seconds": 1.037,
+    "stdout_bytes": 0,
+    "stderr": [
+      "usage: clipmind-app [-h] [--host HOST] [--port PORT] [--no-browser]",
+      "clipmind-app: error: unrecognized arguments: -u -P -m clipmind.ocr_worker"
+    ],
+    "executable_sha256": "f6a436b4e9802d9a4ed802bd6678c0c339ca1b69aafb37c7f9551cc7a2da094a"
+  },
+  "source_comparison": "The OCR worker command, desktop entry point, argument parser, worker module and PyInstaller spec match the v1.6.2 tag. Earlier versions were checked by Git ancestry."
+}

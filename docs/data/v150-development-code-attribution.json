@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "scope": "Every code ROI of the v1.5 development set at the v1.4.0 baseline, both backends.",
- "method": "Errors come from the frozen metric. Causes come from inspecting each source crop next to its hypothesis.",
+ "method": "Errors come from the frozen metric. Causes were assigned from the scored OCR output with visual review of a subset of the source images.",
  "annotation_status": "AI-assisted attribution; human review pending.",
  "errors_by_cause": {
   "mac": {

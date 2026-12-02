@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "scope": "Every extra information boundary of the v1.4.0 baseline on the v1.5 development set (ten 39C3 excerpts plus the three former holdout talks with corrected labels), union of both backends.",
- "method": "Each event has a retained before/after pair and measured signals (text similarity and novelty to the previous state, changed-pixel share, state duration). Events were grouped by those signals and every group's pair sheets were inspected; the cause is assigned per group and recording type. Individual pairs were not all reviewed one by one.",
+ "method": "Each event has a retained before/after pair and measured signals (text similarity and novelty to the previous state, changed-pixel share, state duration). Visual review covered 11 of 42 development boundary contact sheets, with zero coverage for the layout category. Causes are group-level estimates based on measured signals, recording type, and the reviewed sheets.",
  "annotation_status": "AI-assisted attribution; human review pending.",
  "event_count": 460,
  "causes": {
