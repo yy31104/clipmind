@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.2
+
+- Update Pillow 12.3.0 → 13.0.0, certifi 2026.7.22 → 2026.11.20, urllib3 2.7.0 → 2.8.0 and filelock 3.32.5 → 4.3.2. The release notes list the 59 advisory IDs and the separate certificate issue in the base image's pip.
+- Pillow 13 can resize in a different order. Both hashes matched on all 184 saved frames. Scene boundaries, information boundaries and screenshot times matched on two development clips on Mac and Docker. One Mac Vision request timed out. The published holdout scores are from v1.6.0.
+
+[Dependency and regression details](docs/releases/v1.6.2.md)
+
 ## v1.6.1
 
 - Settings stays responsive while speech and OCR are checked. Vision can wait up to 300 seconds on its first request.

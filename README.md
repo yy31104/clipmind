@@ -129,6 +129,7 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 - [v1.6.0 holdout protocol](docs/SCREEN_V160_ROUND3.md)
 - [Default-tool comparison](docs/TOOL_COMPARISON.md)
 - [v1.4.0 review packages and facts](docs/V140_FACTS.md)
+- [v1.6.2 release notes](docs/releases/v1.6.2.md)
 - [v1.6.1 release notes](docs/releases/v1.6.1.md)
 - [v1.6.0 release notes](docs/releases/v1.6.0.md)
 - [Architecture](docs/ARCHITECTURE.md)
