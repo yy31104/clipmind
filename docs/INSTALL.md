@@ -257,7 +257,6 @@ public repository. A package administrator must change its visibility to Public
 in the package settings. Before announcing the image, verify an anonymous pull
 with a clean Docker configuration, inspect both architecture manifests, and run
 the downloaded image. A successful push alone does not establish public access.
-The Docker command above is a publication target until that check has passed.
 
 PyPI publication would additionally require a different distribution name and a
 released dependency in place of the current direct-URL faster-whisper fix. The
@@ -269,10 +268,13 @@ GitHub installation route deliberately preserves that fix.
 ./scripts/build_macos_app.sh
 ```
 
-This creates `dist/ClipMind.app` and `dist/ClipMind.dmg`. Without
-`CODE_SIGN_IDENTITY` they are unsigned development artifacts. A public macOS
-release must be signed, hardened, notarized, and tested from the downloadable
-artifact—not merely from the source checkout.
+This creates `dist/ClipMind.app` and `dist/ClipMind.dmg` for local use. GitHub
+releases do not distribute the app or DMG.
+
+Since v1.4.0, the packaged app cannot start the Apple Vision worker. Its desktop
+entry point rejects the worker arguments, so screen text recognition is
+unavailable. Use the [native CLI installation](../README.md#run-locally) for
+Apple Vision, or [Docker](#docker) for Tesseract.
 
 ## Useful checks
 

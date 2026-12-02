@@ -26,7 +26,7 @@
       "tesseract_languages": "eng",
       "captions_available": true,
       "captions_url": "https://video.fosdem.org/2026/ub5132/BDH7G7-go-testing-synctest.vtt",
-      "captions_provenance": "Publisher subtitle file; not human-verified",
+      "captions_provenance": "Publisher subtitle file; independent review pending",
       "acquisition": {
         "method": "http",
         "original_name": "original.mp4"

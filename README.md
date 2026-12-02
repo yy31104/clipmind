@@ -120,8 +120,13 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 - New social platforms from the old draft candidates are not shipped. See the [source verification matrix](docs/PLATFORMS.md); generic URL acceptance does not guarantee extraction.
 - The web server has no authentication and binds to loopback by default. Keep it local; share exported packs only after reviewing their contents.
 
+## Project status
+
+The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/v1.6.2). No new features are scheduled. [Bug reports](https://github.com/yy31104/clipmind/issues) and [private security reports](SECURITY.md) are welcome.
+
 ## Docs
 
+- [Project facts and known issues](docs/FACTS.md)
 - [Installation and platform setup](docs/INSTALL.md)
 - [CLI, SDK, REST, and MCP usage](docs/USAGE.md)
 - [Real talk demo and MCP question answering](docs/REAL_TALK_DEMO.md)

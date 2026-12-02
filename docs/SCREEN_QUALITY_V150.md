@@ -2,6 +2,8 @@
 
 Targets, unchanged since v1.4.0: change recall at least 85%, information-boundary precision at least 50%, code character error rate (CER) at most 15%, on both paths. The table uses the original AI-assisted annotations.
 
+The annotation coverage and execution details are documented in the [benchmark errata](V150_ERRATA.md).
+
 | Set | Path | Version | Changes captured | Information precision | Code CER |
 | --- | --- | --- | ---: | ---: | ---: |
 | Development | Mac, MLX + Vision | v1.4.0 | 137/138 (99.28%) | 137/585 (23.42%) | 461/2891 (15.95%) |
@@ -17,7 +19,7 @@ On development data, recall and code CER meet their targets on both paths and pr
 
 The ten 39C3 excerpts (60 changes, 7 code regions, 593 characters) plus the three complete v1.4.0 holdout talks (78 changes, 15 code regions, 2,298 characters). The v1.4.0 holdout was scored once and is development data now. Its files, results and assets are unchanged. A [corrected copy of its labels](data/v150-development-labels.json) moves five WikiPie times to the first source frame that shows each addition and fixes one Shell comment; each correction is listed in its changelog.
 
-Before changing code, every extra boundary and code error of the v1.4.0 baseline was attributed ([boundaries](data/v150-development-boundary-attribution.json), [code](data/v150-development-code-attribution.json)). Across both paths there were 460 distinct extra boundaries: 208 speaker or people motion, 114 recognition differences on the same small-text page, 54 transition frames, 46 layout or camera changes and 38 animation frames. Code errors were mostly small text (Mac 393 of 461 errors), then background text and comment reading order (Docker 125 and 86 of 503).
+Before changing code, causes were estimated for the extra boundaries and code errors of the v1.4.0 baseline using measured evidence and partial visual review. The 460 distinct extra boundaries across both paths were attributed to speaker or people motion (208), recognition differences on the same small-text page (114), transition frames (54), layout or camera changes (46), and animation frames (38). The code attribution assigned 393 of 461 Mac errors to small text and 125 and 86 of 503 Docker errors to background text and comment reading order. [Boundary attribution](data/v150-development-boundary-attribution.json) · [Code attribution](data/v150-development-code-attribution.json)
 
 ## What each change did
 
@@ -63,7 +65,7 @@ Post-result inspection, without tuning:
 - **Precision** is lowest on the room camera (COSCUP) and in the PyCon live demo, where people, camera moves, scrolling and menus produce states that still add recognized text.
 - **Misses**: on Mac, 8 COSCUP changes (three of them within five seconds around 637–642 s), 4 PyCon changes and the FOSDEM closing terminal command; on Docker, 7 COSCUP and 2 PyCon changes.
 
-Raw [Mac](data/v150-holdout-mac-results.json) and [Docker](data/v150-holdout-docker-results.json) reports keep every prediction, match and miss; the [summary](data/v150-summary.json) also lists the final development reports. The [campaign lock](data/v150-holdout-campaign-lock.json), [runtime manifest](data/v150-holdout-runtime.json) and [execution record](data/v150-holdout-execution.json) bind them to the candidate, image and evaluator. The host slept during the Docker run, so its elapsed time is not a speed measurement; per-recording times use a monotonic clock.
+Raw [Mac](data/v150-holdout-mac-results.json) and [Docker](data/v150-holdout-docker-results.json) reports keep every prediction, match and miss; the [summary](data/v150-summary.json) also lists the final development reports. The [campaign lock](data/v150-holdout-campaign-lock.json), [runtime manifest](data/v150-holdout-runtime.json) and [execution record](data/v150-holdout-execution.json) bind them to the candidate, image and evaluator. The cause of the long Docker wall time is unverified, including whether the host slept. Per-recording times use a monotonic clock.
 
 ## Review
 

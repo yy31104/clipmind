@@ -4,6 +4,15 @@ ClipMind is conservative about what it claims. A recognized adapter, a complete
 package transaction, and a faithful copy of source evidence are different
 things.
 
+## Known issues
+
+- Since v1.4.0, the locally built macOS app cannot start the Apple Vision worker. The desktop entry point rejects the worker arguments and exits with status 2, leaving screen OCR unavailable. Releases do not ship this app. Use the [native CLI](../README.md#run-locally) for Vision or [Docker](INSTALL.md#docker) for Tesseract. [Reproduction](data/v162-macos-app-worker.json)
+- Change selection in software screen recordings is experimental. It missed the 85% recall and 50% precision targets on the eight development recordings. Small persistent marks outside a speaker pane can also be missed. [Development results](https://github.com/yy31104/clipmind/pull/55)
+- Apple Vision occasionally returns different text for the same image. [Repeat measurements](releases/v1.6.1.md)
+- The 45-minute Docker audio test peaked at about 3.98 GiB under a 4 GiB limit. Longer inputs were not measured in that test. [Memory runs](data/v161-minimal-audio/summary.json)
+- After an embedded ClipMind service shuts down, its host process cannot use Vision again until the process restarts.
+- The release-day OSV check covers Python application dependencies. System libraries, the full container base image and browsers were outside its scope. The release notes record the targeted certificate checks, optional dependency advisories and PyAV withdrawal. Dependabot can flag later advisories for tracked dependencies. [v1.6.2 audit scope](releases/v1.6.2.md)
+
 ## Source access
 
 - **Adapters are not access guarantees.** YouTube, Douyin, and local files are

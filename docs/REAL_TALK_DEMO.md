@@ -3,7 +3,7 @@
 This is an actual extraction and UI recording, not the generated silent fixture.
 The source is **Xous: A Pure-Rust Rethink of the Embedded Operating System**,
 by **bunnie and Sean “xobs” Cross**, 39C3, published by CCC under
-[CC BY 4.0](http://creativecommons.org/licenses/by/4.0).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 [Original recording](https://media.ccc.de/v/39c3-xous-a-pure-rust-rethink-of-the-embedded-operating-system).
 The recording and screenshots retain the speakers' and conference attribution.
 ClipMind UI overlays and the excerpts below are adaptations.

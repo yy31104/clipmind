@@ -26,6 +26,6 @@
     "asr_language": "auto",
     "runtime_import": "installed package in the candidate image, byte-checked before the token was reserved"
   },
-  "timing_context": "Both paths ran at the same time on an M4 Pro / 24 GB Mac. The host slept during the Docker run, so host wall time is not a speed measurement; per-recording wall_seconds in the reports use a monotonic clock.",
-  "attempts": "One per path. No rerun or replacement."
+  "timing_context": "Both paths ran at the same time on an M4 Pro / 24 GB Mac. The cause of the long Docker wall time is unverified, including whether the host slept. Per-recording wall_seconds in the reports use a monotonic clock.",
+  "attempts": "Each holdout path completed its single attempt. The first native macOS development candidate run hung and was terminated. The repeat completed and supplied the reported development results."
 }
