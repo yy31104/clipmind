@@ -122,7 +122,7 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 
 ## Project status
 
-The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/v1.6.2). No new features are scheduled. [Bug reports](https://github.com/yy31104/clipmind/issues) and [private security reports](SECURITY.md) are welcome.
+The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/v1.6.2). No new features are scheduled. [Bug reports](https://github.com/yy31104/clipmind/issues) and [private security reports](https://github.com/yy31104/clipmind/security/advisories/new) are welcome.
 
 ## Docs
 
