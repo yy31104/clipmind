@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clipmind"
-version = "1.6.1"
+version = "1.6.2"
 description = "Local-first multimodal video ingestion for humans and AI agents"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,7 +28,7 @@ dependencies = [
   # needs a real browser. Playwright drives an already-installed Chrome; when
   # no browser is present the rung reports that and the ladder continues.
   "playwright>=1.49",
-  "pillow>=10.4,<13",
+  "pillow>=13,<14",
   "numpy>=2,<3",
   "opencv-python-headless>=4.10,<5",
   "pyobjc-framework-Vision>=10.3; sys_platform == 'darwin'",
@@ -41,7 +41,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["fastapi>=0.115,<1", "numpy>=2,<3", "pillow>=10.4,<13", "python-dotenv>=1,<2"]
+test = ["fastapi>=0.115,<1", "numpy>=2,<3", "pillow>=13,<14", "python-dotenv>=1,<2"]
 build = ["build>=1.2", "pyinstaller>=6.11"]
 portable = ["faster-whisper @ https://github.com/SYSTRAN/faster-whisper/archive/f6ef59b5e3b70d58e46641417894c3b73eaddb7a.tar.gz", "pytesseract>=0.3.13"]
 diarization = ["pyannote.audio>=3.3,<4"]

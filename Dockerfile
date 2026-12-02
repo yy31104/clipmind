@@ -1,6 +1,6 @@
 FROM python:3.12-slim-bookworm
 
-ARG VERSION=1.6.1
+ARG VERSION=1.6.2
 ARG VCS_REF=unknown
 
 LABEL org.opencontainers.image.title="ClipMind" \

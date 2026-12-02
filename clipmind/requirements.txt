@@ -3,7 +3,7 @@ uvicorn[standard]>=0.32
 python-dotenv>=1.0
 yt-dlp>=2025.1.1
 playwright>=1.49
-pillow>=10.4
+pillow>=13,<14
 numpy>=2.0
 opencv-python-headless>=4.10,<5
 pyobjc-framework-Vision>=10.3; sys_platform == "darwin"
