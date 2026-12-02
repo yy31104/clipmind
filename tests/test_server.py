@@ -1,6 +1,7 @@
 import asyncio
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -25,6 +26,61 @@ def sse_payload(chunk: str | bytes) -> dict:
 
 
 class ServerEventTests(unittest.IsolatedAsyncioTestCase):
+    async def test_health_checks_ocr_once_without_stalling_jobs(self) -> None:
+        def detect_ocr():
+            if probe.call_count == 1:
+                time.sleep(4)
+            return True
+
+        async def timed_health():
+            before = time.monotonic()
+            status = await server.health()
+            return time.monotonic() - before, status
+
+        async def timed_jobs():
+            await asyncio.sleep(0.05)
+            self.assertEqual((await server.listing())["jobs"], [])
+            return time.monotonic() - started
+
+        with tempfile.TemporaryDirectory() as tempdir:
+            test_store = JobStore(Path(tempdir) / "out", config=Settings())
+            with (
+                patch.object(server, "store", test_store),
+                patch.multiple(
+                    server, _ocr_health_started=False, _ocr_health_result=None, create=True
+                ),
+                patch.object(
+                    type(test_store.providers.text), "available", side_effect=detect_ocr
+                ) as probe,
+                patch.object(server._asr_health, "status", return_value=True),
+            ):
+                await server.listing()
+                probe.assert_not_called()
+                started = time.monotonic()
+                jobs_elapsed, (first_elapsed, first), (second_elapsed, second) = await asyncio.gather(
+                    timed_jobs(), timed_health(), timed_health()
+                )
+                final = second
+                while final.get("ocr_checking") and time.monotonic() - started < 6:
+                    await asyncio.sleep(0.05)
+                    _, final = await timed_health()
+                print(
+                    f"health={first_elapsed:.3f}s concurrent_health={second_elapsed:.3f}s "
+                    f"jobs={jobs_elapsed:.3f}s pending_ocr={first['ocr']} "
+                    f"pending_checking={first.get('ocr_checking')} final_ocr={final['ocr']} "
+                    f"final_checking={final.get('ocr_checking')} probes={probe.call_count}",
+                    flush=True,
+                )
+                self.assertLess(first_elapsed, 1)
+                self.assertLess(second_elapsed, 1)
+                self.assertLess(jobs_elapsed, 1)
+                for pending in first, second:
+                    self.assertIs(pending["ocr"], False)
+                    self.assertIs(pending["ocr_checking"], True)
+                self.assertIs(final["ocr"], True)
+                self.assertIs(final["ocr_checking"], False)
+                probe.assert_called_once_with()
+
     async def test_sse_serializes_resync_and_keeps_subscription(self) -> None:
         with tempfile.TemporaryDirectory() as tempdir:
             test_store = JobStore(Path(tempdir) / "out")
@@ -90,7 +146,7 @@ class ServerEventTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("TikTok", html)
         self.assertNotIn('\u5c0f\u7ea2\u4e66', html)
         self.assertIn('/static/style.css?v=8', html)
-        self.assertIn('/static/app.js?v=11', html)
+        self.assertIn('/static/app.js?v=13', html)
         self.assertIn('SOURCE_LABEL[item.platform] || item.platform', javascript)
         self.assertIn('supportedSourceLabels(health.supported_sources)', javascript)
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.1
+
+- Settings stays responsive while speech and OCR are checked. Vision can wait up to 300 seconds on its first request.
+- On macOS 27.2 (26B123), nine v1.6.0 Vision requests timed out. The candidate passed all nine. First requests took 30.83, 29.86, 30.22 seconds; the other six took 0.03 seconds each.
+- Those six groups used renamed Python executables with new app identities (one-minute load 25.46–39.68). Reboot behavior remains untested. Vision can read the same image differently across runs, including in v1.6.0.
+- On Mac, the slowest health and jobs responses went from 25.525/25.525 seconds to 0.026/0.026 seconds (candidate load 22.01–32.62). Docker took 0.018/0.018 seconds.
+- Change selection in software screen recordings remains experimental.
+
+[Vision repeat results](docs/data/v161-vision-variance.json).
+
 ## v1.6.0
 
 - Rank information changes separately from retained screenshots and show them in the frames view.

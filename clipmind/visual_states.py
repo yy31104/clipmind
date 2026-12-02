@@ -11,6 +11,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from functools import cache
 from pathlib import Path
+from threading import Event
 from typing import Iterable
 
 import numpy as np
@@ -634,10 +635,14 @@ async def annotate(
             try:
                 rich_reader = getattr(recognizer, "recognize", None)
                 reader = rich_reader or (recognizer.read_text if recognizer is not None else ocr.read_text)
+                cancelled = Event()
+                token = ocr._worker_cancel.set(cancelled)
                 reading = asyncio.create_task(asyncio.to_thread(reader, frame.path))
+                ocr._worker_cancel.reset(token)
                 try:
                     value = await asyncio.shield(reading)
                 except asyncio.CancelledError:
+                    cancelled.set()
                     # The thread owns temporary OCR images until it returns.
                     # Repeated cancellation must not race their cleanup.
                     while not reading.done():

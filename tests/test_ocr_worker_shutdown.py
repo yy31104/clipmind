@@ -13,6 +13,7 @@ from clipmind import ocr
 class VisionWorkerShutdownTests(unittest.TestCase):
     def setUp(self):
         ocr._close_vision_worker()
+        self.enterContext(patch.object(ocr, "_vision_first_request_done", True))
 
     def tearDown(self):
         ocr._close_vision_worker()

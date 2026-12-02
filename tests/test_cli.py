@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,6 +14,37 @@ from clipmind.jobs import JobStore
 
 
 class CLITests(unittest.IsolatedAsyncioTestCase):
+    def test_doctor_reports_progress_before_waiting_for_ocr(self) -> None:
+        stdout, stderr = StringIO(), StringIO()
+        progress = "Checking OCR availability...\n"
+
+        def detect_ocr():
+            self.assertEqual(stderr.getvalue(), progress)
+            self.assertEqual(stdout.getvalue(), "")
+            return True
+
+        providers = SimpleNamespace(
+            transcript=SimpleNamespace(name="test-asr", available=lambda: True),
+            text=SimpleNamespace(name="test-ocr", available=detect_ocr),
+        )
+        with (
+            patch.object(cli, "default_providers", return_value=providers),
+            patch.object(cli.shutil, "which", return_value="/tool"),
+            patch.object(cli.os, "access", return_value=True),
+            redirect_stdout(stdout), redirect_stderr(stderr),
+        ):
+            status = cli.entrypoint(["doctor", "--json"])
+
+        self.assertEqual(status, 0)
+        self.assertEqual(stderr.getvalue(), progress)
+        self.assertEqual(json.loads(stdout.getvalue()), {
+            "ready": True,
+            "checks": dict.fromkeys(("ffmpeg", "yt_dlp", "asr", "ocr", "library_writable"), True),
+            "providers": {"asr": "test-asr", "ocr": "test-ocr"},
+            "library": str(cli.OUT_DIR),
+            "sources": cli.supported_sources(),
+        })
+
     async def test_cli_reuses_a_complete_pack_unless_reprocess_is_requested(self) -> None:
         with tempfile.TemporaryDirectory() as tempdir:
             test_store = JobStore(Path(tempdir) / "out")

@@ -3,13 +3,18 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
+import time
 import uuid
 from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
+from threading import Lock, Thread
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
@@ -21,6 +26,8 @@ from .config import WEB_DIR
 from .jobs import JobStore
 from .links import extract_sources, guess_title, normalize_url
 from .evidence import EvidencePackError
+from .ocr import _close_vision_worker, _worker_exiting
+from .providers import TextRecognizer, TranscriptProvider
 from .sdk import PackLibrary
 from .sources import supported_sources
 
@@ -39,11 +46,17 @@ class _DownloadResponse(FileResponse):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global _asr_health
+    _asr_health = _ASRHealthProbe()
+    _worker_exiting.clear()
     store.start()
     try:
         yield
     finally:
+        _worker_exiting.set()
+        await asyncio.to_thread(_asr_health.close)
         await store.close()
+        await asyncio.to_thread(_close_vision_worker)
 
 
 app = FastAPI(title="ClipMind", lifespan=lifespan)
@@ -401,16 +414,108 @@ async def events():
                                       "X-Accel-Buffering": "no"})
 
 
+_ocr_health_lock = Lock()
+_ocr_health_started = False
+_ocr_health_result: bool | None = None
+_ASR_HEALTH_TIMEOUT = 300
+
+
+class _ASRHealthProbe:
+    def __init__(self):
+        self.lock = Lock()
+        self.thread: Thread | None = None
+        self.process: subprocess.Popen | None = None
+        self.result: bool | None = None
+        self.closing = False
+        self.frozen = getattr(sys, "frozen", False)
+        self.subprocess_command: str | None = None
+        self.deadline = 0.0
+
+    def status(self, provider: TranscriptProvider) -> bool | None:
+        with self.lock:
+            if self.closing:
+                return False
+            if self.thread is None:
+                if not self.frozen:
+                    self.subprocess_command = {
+                        "mlx-whisper": "import mlx_whisper",
+                        "faster-whisper": "import faster_whisper",
+                    }.get(provider.name)
+                self.deadline = time.monotonic() + _ASR_HEALTH_TIMEOUT
+                self.thread = Thread(target=self._check, args=(provider,), daemon=True)
+                self.thread.start()
+            if self.result is None and time.monotonic() >= self.deadline:
+                return False
+            return self.result
+
+    def _check(self, provider: TranscriptProvider) -> None:
+        try:
+            if self.subprocess_command is None:
+                ready = bool(provider.available())
+            else:
+                with subprocess.Popen(
+                    [sys.executable, "-P", "-c", self.subprocess_command], stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                ) as child:
+                    with self.lock:
+                        self.process = child
+                        if self.closing:
+                            child.kill()
+                    try:
+                        ready = child.wait(timeout=max(0, self.deadline - time.monotonic())) == 0
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        ready = False
+        except Exception:
+            logging.getLogger(__name__).exception("ASR availability check failed")
+            ready = False
+        with self.lock:
+            self.result = ready and time.monotonic() < self.deadline
+            self.process = None
+
+    def close(self) -> None:
+        with self.lock:
+            self.closing = True
+            if self.process is not None:
+                self.process.kill()
+        # A child still being spawned will observe closing and be reaped by its owner.
+        if self.thread is not None and self.subprocess_command is not None:
+            self.thread.join()
+
+
+_asr_health = _ASRHealthProbe()
+
+
+def _check_ocr_health(provider: TextRecognizer) -> None:
+    global _ocr_health_result
+    try:
+        _ocr_health_result = bool(provider.available())
+    except Exception:
+        logging.getLogger(__name__).exception("OCR availability check failed")
+        _ocr_health_result = False
+
+
 @app.get("/api/health")
 async def health():
     import shutil
+
+    global _ocr_health_started
+    text = store.providers.text
+    with _ocr_health_lock:
+        if not _ocr_health_started:
+            Thread(target=_check_ocr_health, args=(text,), daemon=True).start()
+            _ocr_health_started = True
+    ocr = _ocr_health_result
+    asr = _asr_health.status(store.providers.transcript)
     diarizer = getattr(store.providers, "diarization", None)
     return {
         "yt_dlp": bool(shutil.which("yt-dlp")),
         "ffmpeg": bool(shutil.which("ffmpeg")),
-        "ocr": store.providers.text.available(),
-        "asr": store.providers.transcript.available(),
-        "ocr_provider": store.providers.text.name,
+        "ocr": bool(ocr),
+        "ocr_checking": ocr is None,
+        "asr": bool(asr),
+        "asr_checking": asr is None,
+        "ocr_provider": text.name,
         "asr_provider": store.providers.transcript.name,
         "diarization": bool(diarizer and diarizer.available()),
         "diarization_provider": diarizer.name if diarizer else "none",
