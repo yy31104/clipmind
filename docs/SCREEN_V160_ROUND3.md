@@ -38,4 +38,5 @@ A failed or missing reference keeps its full denominator.
 [Scoring labels](data/v160-round3-labels.json) ·
 [Independent agreement](data/v160-round3-label-agreement.json) ·
 [Native clocks and adjudication checksums](data/v160-round3-native-evidence.json) ·
-[Publisher credits and media links](data/v160-round3-sources.json)
+[Publisher credits and media links](data/v160-round3-sources.json) ·
+[December 2026 annotation review](HOLDOUT_V160_ROUND3_REVIEW.md)

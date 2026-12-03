@@ -15,7 +15,7 @@ v1.6.0 processed four complete recordings totaling 70 minutes 28 seconds. The ta
 | Mac, Apple Vision | 88.51% | 56.20% | 10.21% |
 | Docker, Tesseract | 88.51% | 56.83% | 7.82% |
 
-The first two holdout rounds missed their targets. A single slide talk supplied 69 of the final round’s 174 changes. Software-screen change selection still misses edits and produces extra boundaries. AI-assisted annotations; human review pending. [Results by recording](SCREEN_QUALITY.md) · [v1.5.0 annotation errata](V150_ERRATA.md)
+The first two holdout rounds missed their targets. A single slide talk supplied 69 of the final round’s 174 changes. Software-screen change selection still misses edits and produces extra boundaries. Two independent models supported 172 of the 174 round-three changes and agreed on all 15 code regions after normalization. [Annotation review](HOLDOUT_V160_ROUND3_REVIEW.md) · [Results by recording](SCREEN_QUALITY.md) · [v1.5.0 annotation errata](V150_ERRATA.md)
 
 ## Maintenance updates
 

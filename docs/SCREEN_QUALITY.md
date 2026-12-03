@@ -27,6 +27,7 @@ code CER covers 15 regions from two recordings.
 
 - [Round 3 results and raw run records](HOLDOUT_V160_ROUND3_RESULTS.md)
 - [Round 3 sources, labels and independent agreement](SCREEN_V160_ROUND3.md)
+- [December 2026 round 3 annotation review](HOLDOUT_V160_ROUND3_REVIEW.md)
 - [Round 1 results](HOLDOUT_V160_RESULTS.md) and [round 2 results](HOLDOUT_V160_ROUND2_RESULTS.md)
 - [Development comparisons on matching inputs](SCREEN_V160_DEVELOPMENT.md)
 - [v1.5.0 results](SCREEN_QUALITY_V150.md) and [scores with revised labels](SCREEN_REFERENCE_COMPARISON.md)

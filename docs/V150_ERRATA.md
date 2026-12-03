@@ -12,4 +12,4 @@ Visual review covered 11 of the 42 development boundary contact sheets. Coverage
 
 The first native macOS development candidate run hung and was terminated. The repeat completed and supplied the reported development results. Each holdout path completed its single attempt. The cause of the long Docker wall time is unverified, including whether the host slept. Per-recording times use a monotonic clock. [Execution record](data/v150-holdout-execution.json)
 
-AI-assisted annotations; human review pending.
+The v1.5.0 reference labels are AI-assisted.

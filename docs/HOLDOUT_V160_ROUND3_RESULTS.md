@@ -58,4 +58,4 @@ Canonical boundary precision was 164/465 (35.27%). All OCR calls
 completed without errors, and no temporary media remained.
 [Full results](data/v160-round3-docker-results.json) · [Attempt receipt](data/v160-round3-docker-once.json)
 
-[Machine-readable summary](data/v160-round3-summary.json)
+[Machine-readable summary](data/v160-round3-summary.json) · [December 2026 annotation review](HOLDOUT_V160_ROUND3_REVIEW.md)
