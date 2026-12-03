@@ -73,8 +73,8 @@ the actual duration and preserves source/caption SHA256 values.
 All 30 one-second contact sheets were inspected independently of production
 outputs; ambiguous points and code references were checked on source frames.
 The [frozen labels](data/real-talk-labels.json) contain source hashes, boundaries,
-normalized OCR ROIs and exclusions. **AI-assisted annotations; human review
-pending.** These labels can contain mistakes. A camera-obscured slide change
+normalized OCR ROIs and exclusions. These AI-assisted annotations can contain
+mistakes. A camera-obscured slide change
 is labeled when first visible, without guessing its hidden time.
 
 Publisher VTT files are hosted by CCC and identify **transcribee** generation.

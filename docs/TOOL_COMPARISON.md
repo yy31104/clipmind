@@ -1,6 +1,6 @@
 # Default-tool comparison on the development set
 
-Three independent tools ran on the same ten SHA256-bound 180-second 39C3 excerpts. No held-out input was used. The three comparators use their default visual and recognition settings. ClipMind uses the declared English development protocol; both Docker runs specify English, while the new Mac run detects speech language automatically. These are AI-assisted source annotations; human review is pending.
+Three independent tools ran on the same ten SHA256-bound 180-second 39C3 excerpts. No held-out input was used. The three comparators use their default visual and recognition settings. ClipMind uses the declared English development protocol; both Docker runs specify English, while the new Mac run detects speech language automatically. The source annotations are AI-assisted.
 
 | Tool and pinned version | Informational changes matched | Boundary precision | Output | Measured wall time |
 | --- | --- | --- | --- | --- |
@@ -58,6 +58,6 @@ PATH="$TASK/envs/mcp-whisper/bin:$PATH" node comparators/mcp-video-analyzer/dist
 
 The runner clears inherited credentials and confines models, language data, temporary media and caches to the task directory. The archive includes every command, exit status, input hash, timestamp, dependency version and output. It excludes duplicate input media and model caches. No comparator implementation was copied into ClipMind.
 
-Recordings and derived images are CC BY 4.0, credited to the talk authors and CCC in the source manifest. Tool code remains under its respective MIT license. Raw outputs and code/build examples remain available for inspection; they are not substitutes for the pending manual annotation review.
+Recordings and derived images are CC BY 4.0, credited to the talk authors and CCC in the source manifest. Tool code remains under its respective MIT license. The archive contains the raw outputs and code/build examples.
 
 [Download the complete records and images](https://github.com/yy31104/clipmind/releases/download/v1.4.0/clipmind-v1.4.0-comparators.zip). [Release checksums](https://github.com/yy31104/clipmind/releases/download/v1.4.0/SCREEN_SHA256SUMS).

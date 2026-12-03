@@ -23,8 +23,7 @@ of spoken language; use the publisher's description and source audio.
 
 Annotations use source frames only. Inspect every one-second contact-sheet cell
 across each full input, then inspect full-size frames around changes and code.
-Labels are AI-assisted; human review is pending. They are fallible reference
-annotations, not human ground truth.
+Use AI-assisted reference labels and record uncertainty in the source evidence.
 
 A primary change is the first source-visible occurrence of persistent new
 information in a slide, diagram, code listing, terminal, or document. Every
@@ -75,10 +74,8 @@ Publisher captions are unavailable for these selected source files. Speech
 recognition is still part of full extraction, but holdout transcript agreement is
 not applicable. The separate development-set caption comparison remains visible.
 
-## Human review
+## Annotation review
 
-The review archive provides every change's before/after images, every code crop,
-timestamps, source links, and editable CSV decisions. Review can change the
-published annotation assessment later, with the previous labels and scores kept.
-Until the completed review is returned, all reports must retain the label
-provenance: original AI-assisted annotations.
+The v1.4.0 review archive provides before/after images, code crops, timestamps,
+source links, and editable CSV decisions. A later review should cite its own
+assessment alongside the original labels and scores.

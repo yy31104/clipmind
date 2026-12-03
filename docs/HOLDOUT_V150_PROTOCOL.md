@@ -59,7 +59,7 @@ from the source is marked N/A with a reason rather than guessed: the COSCUP
 room camera shows one SPARQL screenshot whose text is blurred even in the
 1080p original.
 
-Annotations are AI-assisted; human review is pending.
+The v1.5.0 reference labels are AI-assisted. See the [annotation errata](V150_ERRATA.md).
 
 ## Single campaign
 

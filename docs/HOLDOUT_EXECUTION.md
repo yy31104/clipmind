@@ -34,7 +34,7 @@ Before transcription and OCR, ClipMind shows a broad planning range. It excludes
 
 The published v1.3.0 Docker image processed the complete 39:24 Xous recording in 450.892 seconds with the resource limits above: 382.773 seconds of ASR, 66.159 seconds of OCR and 61.794 seconds of sampling. Speech and OCR overlap, so their stage times should not be added to predict elapsed time. The model download took another 92.120 seconds and was measured separately. This development recording informed the portable estimate's lower range; no holdout result is used to tune it.
 
-Annotations remain AI-assisted; human review is pending. Source review packages are separate from model outputs and contain editable owner-review tables.
+The v1.4.0 annotations are AI-assisted. The source review archive contains the frames and editable decision tables, separate from the model outputs.
 
 ## Recorded campaign
 

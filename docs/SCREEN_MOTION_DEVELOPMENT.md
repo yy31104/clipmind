@@ -1,6 +1,6 @@
 # Screen motion development
 
-The selected stationary-stroke rule plus supported speaker-pane typing matches **59 of 60** fixed development references with **228 predictions**: **98.33% recall and 25.88% precision**. Recall exceeds the 85% target; precision remains below the 50% target. These are development measurements, not held-out quality claims. Annotations are AI-assisted; human review is pending.
+The selected stationary-stroke rule plus supported speaker-pane typing matches **59 of 60** fixed development references with **228 predictions**: **98.33% recall and 25.88% precision**. Recall exceeds the 85% target; precision remains below the 50% target. These are development measurements, not held-out quality claims. The development references are AI-assisted.
 
 | Saved-frame measurement | Matched / 60 | Predictions | Precision |
 | --- | ---: | ---: | ---: |

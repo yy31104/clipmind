@@ -118,5 +118,5 @@ not universal quality. More languages, platforms, multi-speaker conversations,
 whiteboards, very long sources, vertical live streams, and low-quality archival
 footage remain important corpus gaps. The [v1.3.0 real-talk run](REAL_TALK_BENCHMARK.md)
 adds ten English 180-second windows and a separate complete talk demo. Its
-source annotations are AI-assisted and await independent human review; the
-publisher captions are ASR-generated rather than human ground truth.
+source annotations are AI-assisted, and its caption comparison uses
+publisher-provided ASR captions. The [December 2026 annotation review](HOLDOUT_V160_ROUND3_REVIEW.md) covers the four v1.6.0 round-three recordings.

@@ -1,6 +1,6 @@
 # OCR source-frame development diagnostics
 
-These measurements use exact source frames, not production-selected representatives. They isolate OCR from retention; they are not the end-to-end benchmark or the held-out result. All ten frozen development references were tested: seven code ROIs, one prose ROI and two diagram-label ROIs. Annotations are AI-assisted; human review is pending.
+These measurements use exact source frames, not production-selected representatives. They isolate OCR from retention; they are not the end-to-end benchmark or the held-out result. All ten frozen development references were tested: seven code ROIs, one prose ROI and two diagram-label ROIs. The ten development references are AI-assisted.
 
 Apple Vision ran locally. Tesseract 5.5.4 ran natively on the Mac with English language data. This is not a Linux/Docker quality result. Source images remained unchanged. Timings include background development activity and are not isolated performance measurements.
 
