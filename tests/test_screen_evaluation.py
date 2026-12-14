@@ -215,7 +215,7 @@ class SourceReviewTests(unittest.TestCase):
             for row in rows:
                 row["images"] = {"before": "before.jpg", "after": "after.jpg"}
             html = review.render_html(rows)
-            self.assertIn("AI-assisted annotations; human review pending", html)
+            self.assertIn("Model-assisted reference labels without independent human validation", html)
             self.assertNotIn('你好")\n</script>', html)
             self.assertIn("\\u003c/script>", html)
 

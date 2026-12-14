@@ -80,10 +80,9 @@ See the [release notes](docs/releases/v1.3.0.md) for evidence and limitations.
 
 - No new social-platform adapter is promoted to verified support. See
   [platform evidence](docs/PLATFORMS.md).
-- The ten-talk quality measurements use AI-assisted source annotations awaiting
-  human review, and publisher-generated captions rather than human ASR gold
-  transcripts. Complete packs do not imply perfect transcription or frame
-  coverage.
+- The ten-talk benchmark compares predictions with model-assisted annotations
+  and publisher captions. These references have no independent human grading.
+  Complete packs can still contain transcription or frame selection errors.
 - Temporary acquisition media are cleaned; saved results, exported ZIPs and
   model caches remain. Library removal moves data to `.trash` and does not
   itself free disk space.

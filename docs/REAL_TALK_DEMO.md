@@ -1,6 +1,6 @@
 # Search a real talk, then ask an agent
 
-This is an actual extraction and UI recording, not the generated silent fixture.
+The recording shows ClipMind indexing a conference talk and locating a code slide.
 The source is **Xous: A Pure-Rust Rethink of the Embedded Operating System**,
 by **bunnie and Sean “xobs” Cross**, 39C3, published by CCC under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -51,12 +51,7 @@ uv run --frozen python scripts/record_real_demo.py --url http://127.0.0.1:8420 -
 Question: **How does Xous transfer memory between processes while preserving
 Rust ownership?**
 
-Codex CLI, authenticated with an existing ChatGPT subscription, made **11 actual
-MCP tool calls**: lexical searches, bounded visual-timeline reads, and two frame
-reads. No browser search, new extraction, shell access or API-key billing was
-used to answer. The client allowlisted only `search_evidence`,
-`get_visual_timeline` and `get_frame`. It first tried a query with no results, refined
-the query, and then inspected the saved evidence.
+The MCP client answered from the saved video index in **11 calls** using three tools, `search_evidence`, `get_visual_timeline` and `get_frame`. The first search returned no matches. A more specific query found the relevant sections, and the client checked two frames against the transcript.
 
 [Captured calls and final answer](data/real-talk-mcp-demo.json) contains the real
 arguments, status and result excerpts. Large images are represented by their

@@ -58,7 +58,7 @@ def build_package(report_file: Path, labels_file: Path, workdir: Path, output: P
             raise ValueError(f"{case['case_id']}: source bytes differ from annotations")
     output.mkdir(parents=True, exist_ok=False)
     result = {"schema_version": 1, "metric_protocol": PROTOCOL,
-              "annotation_status": "AI-assisted annotations; human review pending",
+              "annotation_status": "Model-assisted reference labels without independent human validation",
               "baseline_report_sha256": sha256(report_file), "labels_sha256": sha256(labels_file),
               "status": "building", "cases": cases}
     path = output / "inventory.json"

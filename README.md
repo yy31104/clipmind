@@ -3,36 +3,31 @@
 ![Python](https://img.shields.io/badge/Python-3.12-2E7D6E?style=flat-square&labelColor=25292E)
 [![CI](https://github.com/yy31104/clipmind/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/yy31104/clipmind/actions/workflows/tests.yml?query=branch%3Amain)
 
-A transcript misses the code, charts, and documents shown on screen.
+Search a video by what someone said or what appeared on screen. ClipMind indexes speech, slide text and timestamped frames on your machine. It accepts local files and supported video links. You can browse the results in a web app or query the same index from Python, the CLI, a REST client or an MCP client.
 
-ClipMind turns YouTube and Douyin links or local media into timestamped transcripts, screen text, and frames. It keeps the extracted evidence in a local folder that you can browse, search, or pass to another tool through the CLI, REST API, Python SDK, or MCP server.
+[Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
 
-Personal project. Built with AI assistance.
+![Search a real Xous talk and jump to the corresponding code slide](docs/images/real-talk-search.gif)
 
-[Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [Agent demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
+Search for **“a string that is moved”** to jump to **12:01** and see the matching slide on Rust ownership.
+The 39-minute recording took 6 minutes and 8 seconds to process on an Apple M4 Pro. The linked demo also shows how an MCP client found the matching slide using the local index. [Source, attribution, captured calls and reproduction](docs/REAL_TALK_DEMO.md).
 
-v1.6.0 met all three screen-quality targets on a fresh holdout of four complete
-public recordings (70 minutes, English, Mandarin and German). Each backend ran once.
+In **Frames**, choose **Information changes** to browse the marked changes.
+All retained frames stay available, and search still uses their recognized text.
+
+## Screen recognition results
+
+The v1.6.0 benchmark covers four held-out public talks in English, Mandarin and German (70 minutes total). Each backend ran once. The [label review](docs/HOLDOUT_V160_ROUND3_REVIEW.md) describes the model-assisted reference labels and sensitivity checks.
 
 | Backend | Change recall | Boundary precision | Code character error rate |
 | --- | ---: | ---: | ---: |
 | Mac: MLX + Vision | 154/174 (88.51%) | 154/274 (56.20%) | 171/1675 (10.21%) |
 | Docker CPU: faster-whisper + Tesseract | 154/174 (88.51%) | 154/271 (56.83%) | 131/1675 (7.82%) |
 
-Selecting changes in software screen recordings is experimental. It has not met these targets on the eight development recordings.
+Rapid screen changes in software tutorials are harder to separate. On eight development recordings the detector fell short of the target metrics.
 
 The scores pool all four recordings. Inkscape and C/Make still produced extra
 boundaries. [Per-recording results and earlier rounds](docs/SCREEN_QUALITY.md).
-
-![Search a real Xous talk and jump to the corresponding code slide](docs/images/real-talk-search.gif)
-
-Search **“a string that is moved”** → speech at **12:01** → its ownership slide.
-This recording uses a complete public 39-minute talk, not a generated fixture.
-An agent also answered a question using the saved transcript, timeline and images
-through MCP. [Source, attribution, captured calls and reproduction](docs/REAL_TALK_DEMO.md).
-
-In **Frames**, choose **Information changes** to browse the marked changes.
-All retained frames stay available, and search still uses their recognized text.
 
 ## How it works
 
@@ -117,12 +112,12 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 
 - Source sites can reject downloads, change their responses, or remove media. Browser cookies are optional and grant access to the configured cookie store; see [privacy](docs/PRIVACY.md).
 - OCR, speech recognition, and preview selection can miss information. Full packs contain states retained by sampling and deduplication; brief changes can be missed. The retained set is uncapped, so long videos can require substantial time and disk space.
-- New social platforms from the old draft candidates are not shipped. See the [source verification matrix](docs/PLATFORMS.md); generic URL acceptance does not guarantee extraction.
+- Check [source support](docs/PLATFORMS.md) before relying on extraction from a particular site.
 - The web server has no authentication and binds to loopback by default. Keep it local; share exported packs only after reviewing their contents.
 
-## Project status
+## Releases
 
-The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/v1.6.2). No new features are scheduled. [Bug reports](https://github.com/yy31104/clipmind/issues) and [private security reports](https://github.com/yy31104/clipmind/security/advisories/new) are welcome.
+The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/v1.6.2). [Bug reports](https://github.com/yy31104/clipmind/issues) and [private security reports](https://github.com/yy31104/clipmind/security/advisories/new) are welcome.
 
 ## Docs
 

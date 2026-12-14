@@ -3,7 +3,7 @@
 
 No extraction models run. Each change gets an immediate source pair and optional
 wider context; each OCR reference also gets the exact frame and native-size ROI.
-The CSV is blank for the project owner to complete.
+The CSV stores reviewer decisions separately from the fixed source labels.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from scripts.screen_evaluation import sha256, case_source_url
 
 FIELDS = ("annotation_id", "case_id", "kind", "clip_seconds", "source_seconds",
           "description", "reference_text", "decision", "corrected_seconds", "corrected_text", "notes")
-REVIEW_STATUS = "AI-assisted annotations; human review pending"
+REVIEW_STATUS = "Model-assisted reference labels without independent human validation"
 
 
 def change_description(label: dict, position: int, timestamp: float) -> str:
