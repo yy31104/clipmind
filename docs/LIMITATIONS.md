@@ -6,7 +6,7 @@ things.
 
 ## Known issues
 
-- Since v1.4.0, the locally built macOS app cannot start the Apple Vision worker. The desktop entry point rejects the worker arguments and exits with status 2, leaving screen OCR unavailable. Releases do not ship this app. Use the [native CLI](../README.md#run-locally) for Vision or [Docker](INSTALL.md#docker) for Tesseract. [Reproduction](data/v162-macos-app-worker.json)
+- Local macOS bundles built from v1.4.0 through v1.6.2 could not start Apple Vision. The [source preview](DESKTOP_PREVIEW.md) routes requests to an internal worker. Releases do not ship this app. Use the [native CLI](../README.md#run-locally) for Vision or [Docker](INSTALL.md#docker) for Tesseract. [Reproduction](data/v162-macos-app-worker.json)
 - Change selection in software screen recordings is experimental. It missed the 85% recall and 50% precision targets on the eight development recordings. Small persistent marks outside a speaker pane can also be missed. [Development results](https://github.com/yy31104/clipmind/pull/55)
 - Apple Vision occasionally returns different text for the same image. [Repeat measurements](releases/v1.6.1.md)
 - The 45-minute Docker audio test peaked at about 3.98 GiB under a 4 GiB limit. Longer inputs were not measured in that test. [Memory runs](data/v161-minimal-audio/summary.json)

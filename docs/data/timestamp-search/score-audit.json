@@ -1,0 +1,32 @@
+{
+  "dev": {
+    "input": "21b489ae1458a2f17373ca74176f97af4ec5bd39ead5b1f19d1a338e937069b4",
+    "intents": 26,
+    "new_top3": [
+      "queue-lab / retry_limit",
+      "harbor / berth",
+      "harbor / tide",
+      "arrays / snapshot",
+      "arrays / snapshot["
+    ],
+    "lost_top3": [],
+    "new_false_jumps": []
+  },
+  "held": {
+    "input": "986f573592185f1df9c3b6b8b7298cfd137d873366665e7fdf5fee0624b7af90",
+    "intents": 25,
+    "new_top3": [
+      "thermostat / target",
+      "iterator / delta",
+      "iterator / delta =",
+      "revenue / Forecast"
+    ],
+    "lost_top3": [],
+    "new_false_jumps": []
+  },
+  "same_development_jumps_after_sdk_instrumentation": true,
+  "held_execution_utc": [
+    "2026-12-19T16:01:21Z",
+    "2026-12-19T16:01:25Z"
+  ]
+}

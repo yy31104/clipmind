@@ -7,7 +7,7 @@ ClipMind finds the moment a word was spoken or appeared on screen. It transcribe
 
 Open a local file or a supported video link in the web app. Search for a phrase, inspect the matching frame and jump to the timestamp. Python, CLI, REST and MCP clients can query the same index.
 
-[Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
+[Try the offline demo](site/index.html) · [First video](docs/FIRST_VIDEO.md) · [Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
 
 ![Search a real Xous talk and jump to the corresponding code slide](docs/images/real-talk-search.gif)
 
@@ -16,6 +16,16 @@ The 39-minute recording took 6 minutes and 8 seconds to process on an Apple M4 P
 
 In **Frames**, choose **Information changes** to browse the marked changes.
 All retained frames stay available, and search still uses their recognized text.
+
+## Try the preview
+
+Open `site/index.html` in a browser from a local checkout. Search for `retry_limit` and compare 00:04 with 00:36. The sample works offline.
+
+In the [source build](docs/FIRST_VIDEO.md), mix links and files in one batch. Keep a transcript, screen text, quick frames or a full pack. Export matching timestamps to Obsidian, Anki or JSON. These controls are newer than the v1.6.2 release.
+
+On four scripted test lessons, the intended moment landed in the first three jumps for **18 of 20** queries, up from 14. First-hit accuracy stayed at 13 of 20. [Results and limits](docs/PRODUCT_MEASUREMENTS.md)
+
+[Desktop previews](docs/DESKTOP_PREVIEW.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 ## Screen recognition results
 

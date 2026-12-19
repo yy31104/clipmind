@@ -1,0 +1,26 @@
+{
+  "base": "2754e297ac9b1e114b5088083f0818b0c92ad5eb",
+  "utc": "2026-12-19T16:01:16.589860+00:00",
+  "tree": "d1b4ffbb4823c967ceedc4c3791d118d4ed5d7c3",
+  "patch_sha256": "83cad6a7a12bb2f974db3e05972980c7de29f23b2c1769a4b291508b8dcd2fab",
+  "files": {
+    "clipmind/index.py": "3dfa49689510876319539f91bf68442100f07ce087b1246d4911a55aca9c1318",
+    "clipmind/jobs.py": "f573f9ab9be90804b1e4d6b42eaaa98332195c8ab133c5b00f961a7df92f224d",
+    "clipmind/sdk.py": "a72f7444e44227d642153bc0a1889870d548ab4c61c2a72e3d25ade19d18bdc1",
+    "clipmind/server.py": "38f7c0393fa55338acbffa6d2664d98c54165f42190d263e45459c9bfc23f491",
+    "clipmind/web/app.js": "f6667490adde0c4466dd07db9b829d554467175b0b5606944aa8a994289aa999",
+    "clipmind/web/index.html": "8761d1837c0b44f33781dc32a965205d4e64519add38286a0ddf19188d9f7d9a",
+    "docs/TIMESTAMP_SEARCH.md": "12e0772abe69db928c848818e516178faac1c9cf7f13347499b27efb40f0b64e",
+    "eval/timestamp_search.json": "9e64b4b7f8206ebf6683440cf60a230310a449eaacbabbbe2907566c85392415",
+    "scripts/benchmark_timestamp_search.py": "e840ef0147794f5c8040f37b2fdb63adb6ef143fc52f25265dfc1d1d898a082f",
+    "scripts/check_search_ui.py": "f096815e62e045e78f66ebc1f5e34f6d42a6472c3e74acc6d7fbc5d6f1bd6cf4",
+    "scripts/timestamp_fixture.py": "adfd9245fe9547553cedbb3e1f610fa25f25fdfb9c12355f729f12c2b7ef57ac",
+    "tests/test_server.py": "fb2d56c6fa75d7501f6b2fbf2531ebe3e731d7e1cc0f72ab8828d6804fe2b48f",
+    "tests/test_timestamp_interfaces.py": "ed7c0d252d523d1440c042bdf58a1db3f40f53b853a8b594370f782c21577218",
+    "tests/test_timestamp_search.py": "33753e60ed1f6d416dfbc169fe580e2dcbc8be69c694339eff1181a2785a10db"
+  },
+  "policy": "Keep first of consecutive identical matching OCR rows within 5 seconds of the retained first row. Scores, speech and raw scoped matches unchanged.",
+  "motivation": "5 of 7 combined development top-three misses lost the intended jump to a five-row OCR burst.",
+  "criterion": "Prefer candidate if combined held top three improves with no previously satisfied intent lost, no top-one regression, and no new false jump. No post-result tuning.",
+  "controls": "One baseline and one candidate measurement per held split. Identical pack files and query order. Each mode uses a separate database. One cold and 20 warm index lookups per intent, plus one cold and three warm SDK calls for combined."
+}
