@@ -37,6 +37,16 @@ class OutputTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(pack["completeness"]["visual_states"], "skipped")
         self.assertFalse(list(self.root.rglob("*.jpg")))
 
+    async def test_missing_audio_is_distinct_from_skipping_speech(self):
+        store = JobStore(self.root)
+        with (patch.object(pipeline, "fetch", return_value=self.item),
+              patch.object(pipeline.media, "extract_audio", return_value=None)):
+            await pipeline.process("file", self.root, store.pools, lambda *args: None,
+                                   providers=store.providers, options={"outputs": ["speech"]})
+        pack = evidence.load_complete_pack(self.root)
+        self.assertEqual(pack["completeness"]["transcript"], "unavailable")
+        self.assertEqual(pack["diagnostics"]["asr_error"], "no audio track")
+
     async def test_keyframes_bounded_without_asr_or_ocr(self):
         store = JobStore(self.root)
         frames = []

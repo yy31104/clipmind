@@ -194,7 +194,7 @@ async def process(
         )
 
         async def speech():
-            if audio_path is None:
+            if "speech" not in wanted:
                 return Transcript([], engine="skipped"), 0.0
             async with pools.asr:
                 report("analysing", base + 0.05, "transcribing speech")
