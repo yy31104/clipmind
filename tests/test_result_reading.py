@@ -25,18 +25,20 @@ const element = (id) => {
   if (!elements.has(id)) elements.set(id, {
     id, value: '', hidden: false, innerHTML: '', textContent: '', dataset: {}, classList: classes(),
     addEventListener(name, fn) { this[name] = fn; }, showModal() { this.open = true; },
-    close() { this.open = false; }, setAttribute() {}, focus() {},
+    prepend() {}, append() {}, add() {}, close() { this.open = false; }, setAttribute() {}, focus() {},
   });
   return elements.get(id);
 };
 const rows = {};
 const row = (at) => ({ dataset: { at: String(at) }, classList: classes(), scrollIntoView() { this.scrolled = true; } });
 const context = vm.createContext({
-  document: { getElementById: element, querySelectorAll: (selector) => rows[selector] || [] },
+  Option: class {},
+  document: { createElement: (name) => element(Symbol(name)), getElementById: element, querySelectorAll: (selector) => rows[selector] || [] },
   window: { scrollY: 0, scrollTo(options) { this.scrolledTo = options; }, addEventListener() {}, matchMedia: () => ({ matches: false }) },
   navigator: {}, EventSource: class {},
   fetch: () => new Promise(() => {}), setTimeout, clearTimeout, console,
 });
+vm.runInContext(fs.readFileSync(require("path").join(require("path").dirname(process.argv[1]), "exports.js"), "utf8"), context);
 vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
 vm.runInContext('render = () => {};', context);
 const run = (code) => vm.runInContext(code, context);

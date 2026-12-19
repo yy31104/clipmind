@@ -312,6 +312,8 @@ def write_pack(
     preflight_result: dict | None = None,
     preview_algorithm: str = PREVIEW_ALGORITHM,
     boundary_algorithm: str = INFORMATION_BOUNDARY_ALGORITHM,
+    outputs: tuple[str, ...] = ("speech", "ocr", "frames"),
+    effective_fps: float | None = None,
 ) -> dict:
     """Write every canonical artifact, with manifest.json written last."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -322,7 +324,7 @@ def write_pack(
         visual_preview, key=lambda frame: (frame.timestamp, frame.index)
     )
     transcript_records = _transcript_records(transcript)
-    ocr_records = _ocr_records(canonical)
+    ocr_records = _ocr_records(canonical) if "ocr" in outputs else []
     timeline_records = _timeline_records(
         canonical,
         preview,
@@ -343,6 +345,9 @@ def write_pack(
         "source_adapter": item.info.get("_clipmind_source_adapter"),
     }
     _write_json(dest / "source.json", source)
+    if "ocr" not in outputs:
+        for record in timeline_records:
+            record["ocr_ref"] = None
     _write_jsonl(dest / "transcript.jsonl", transcript_records)
     (dest / "transcript.md").write_text(
         _transcript_markdown(item, transcript), encoding="utf-8"
@@ -397,7 +402,7 @@ def write_pack(
         },
         "timings": dict(sorted((timings or {}).items())),
         "configuration": {
-            "sample_fps": config.sample_fps,
+            "sample_fps": config.sample_fps if effective_fps is None else effective_fps,
             "change_detection_width": config.sample_width,
             "evidence_width": config.evidence_width,
             "dedupe_threshold": config.dedupe_threshold,
@@ -411,5 +416,13 @@ def write_pack(
             "preflight": preflight_result,
         },
     }
+    if len(outputs) < 3:
+        manifest["configuration"]["outputs"] = list(outputs)
+        status = manifest["completeness"]
+        if "speech" not in outputs:
+            status.update(transcript="skipped", word_timing="skipped", speaker_diarization="skipped")
+        if "ocr" not in outputs:
+            status.update(ocr="skipped", visual_states="compact" if canonical else "skipped")
+            manifest["configuration"]["information_boundary_algorithm"] = "skipped"
     _write_json(dest / "manifest.json", manifest)
     return manifest

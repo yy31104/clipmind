@@ -40,6 +40,18 @@ logger = logging.getLogger(__name__)
 logger.addHandler(logging.NullHandler())
 
 
+def _probe_worker_command() -> list[str]:
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--probe-worker"]
+    return [sys.executable, str(Path(__file__).with_name("probe_worker.py"))]
+
+
+def _downloader_command() -> list[str]:
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--download-worker"]
+    return ["yt-dlp"]
+
+
 class FetchError(SourceError):
     pass
 
@@ -291,7 +303,7 @@ class CookieRung:
 
         code, out, err = await _run(
             [
-                "yt-dlp",
+                *_downloader_command(),
                 "--ignore-config",
                 "--no-config-locations",
                 "--no-warnings",
@@ -466,7 +478,7 @@ async def fetch(
 
     # Checked here rather than inside the rung: a missing dependency is worth
     # saying once, not once per rung behind a ladder of failures.
-    if not shutil.which("yt-dlp"):
+    if not getattr(sys, "frozen", False) and not shutil.which("yt-dlp"):
         raise FetchError(
             "missing_dependency",
             "yt-dlp is not installed.",
@@ -640,7 +652,7 @@ async def probe(url: str, *, config: Settings = settings) -> ProbeResult:
             strategy="local file",
         )
 
-    if not shutil.which("yt-dlp"):
+    if not getattr(sys, "frozen", False) and not shutil.which("yt-dlp"):
         return ProbeResult(
             status="unknown", platform=adapter.platform, failure_code="missing_dependency"
         )
@@ -704,7 +716,7 @@ async def _probe_strategies(
 
         try:
             code, out, err = await _run_budgeted(
-                [sys.executable, str(Path(__file__).with_name("probe_worker.py")),
+                [*_probe_worker_command(),
                  str(byte_limit), str(request_limit), *_probe_args(url, cookie_args, config)[1:]],
                 remaining,
                 output_limit=_PROBE_OUTPUT_LIMIT,

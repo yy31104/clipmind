@@ -22,6 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import compact, handoff
+from .outputs import Output, selected
 from .config import WEB_DIR
 from .jobs import JobStore
 from .links import extract_sources, guess_title, normalize_url
@@ -63,6 +64,7 @@ app = FastAPI(title="ClipMind", lifespan=lifespan)
 
 
 class SubmitBody(BaseModel):
+    outputs: list[Output] | None = Field(default=None, min_length=1)
     text: str
     reprocess: bool = False
     force: bool = False
@@ -129,10 +131,11 @@ async def submit(body: SubmitBody):
     urls = extract_sources(body.text)
     if not urls:
         raise HTTPException(400, "No supported URL or local media source was found.")
+    outputs = selected(body.outputs)
     active = {
         normalize_url(j.url)
         for j in store.jobs.values()
-        if j.status in ("queued", "running")
+        if j.status in ("queued", "running") and selected(j.options.get("outputs")) == outputs
     }
     jobs, skipped, reused = [], 0, 0
     for url in urls:
@@ -140,7 +143,7 @@ async def submit(body: SubmitBody):
         if cache_key in active:
             skipped += 1
             continue
-        cached = None if body.reprocess else store.reusable(url)
+        cached = None if body.reprocess else store.reusable(url, outputs=outputs)
         if cached is not None:
             jobs.append(cached.public())
             reused += 1
@@ -149,7 +152,7 @@ async def submit(body: SubmitBody):
             store.submit(
                 url,
                 guess_title(body.text, url) or url,
-                options={"force": body.force},
+                options={"force": body.force, "outputs": list(outputs)},
             ).public()
         )
         active.add(cache_key)
@@ -162,8 +165,12 @@ async def submit(body: SubmitBody):
 
 
 @app.post("/api/uploads")
-async def upload(request: Request, filename: str, force: bool = False):
+async def upload(request: Request, filename: str, force: bool = False, outputs: str | None = None):
     """Stream one browser-selected local file into the durable local library."""
+    try:
+        selection = selected(outputs.split(",") if outputs is not None else None)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     safe_name = Path(filename).name
     suffix = Path(safe_name).suffix.casefold()
     if not safe_name or suffix not in MEDIA_EXTENSIONS:
@@ -191,7 +198,7 @@ async def upload(request: Request, filename: str, force: bool = False):
         job = store.submit(
             str(destination),
             Path(safe_name).stem,
-            options={"force": force, "uploaded_filename": safe_name},
+            options={"force": force, "uploaded_filename": safe_name, "outputs": list(selection)},
         )
         return job.public()
     except Exception:
@@ -209,7 +216,7 @@ async def reprocess(job_id: str, body: ReprocessBody | None = None):
     return store.submit(
         source.url,
         source.title,
-        options={"force": bool(body and body.force)},
+        options={**source.options, "force": bool(body and body.force)},
     ).public()
 
 
@@ -513,7 +520,7 @@ async def health():
     asr = _asr_health.status(store.providers.transcript)
     diarizer = getattr(store.providers, "diarization", None)
     return {
-        "yt_dlp": bool(shutil.which("yt-dlp")),
+        "yt_dlp": bool(getattr(sys, "frozen", False) or shutil.which("yt-dlp")),
         "ffmpeg": bool(shutil.which("ffmpeg")),
         "ocr": bool(ocr),
         "ocr_checking": ocr is None,

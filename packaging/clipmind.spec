@@ -1,4 +1,6 @@
 from pathlib import Path
+import shutil
+import cv2
 
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
@@ -17,9 +19,11 @@ hidden = (
 analysis = Analysis(
     [str(root / "packaging" / "desktop_entry.py")],
     pathex=[str(root)],
-    binaries=[*mlx_binaries, *whisper_binaries],
+    binaries=[*mlx_binaries, *whisper_binaries,
+              *((shutil.which(tool), "tools") for tool in ("ffmpeg", "ffprobe"))],
     datas=[
         (str(root / "clipmind" / "web"), "clipmind/web"),
+        (str(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"), "cv2/data"),
         *mlx_data,
         *whisper_data,
     ],
@@ -27,7 +31,8 @@ analysis = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    # MLX uses native weights. Keep optional trainers and unrelated build tools out.
+    excludes=["torch", "mlx_whisper.torch_whisper", "twine", "pytest"],
     noarchive=False,
 )
 archive = PYZ(analysis.pure)

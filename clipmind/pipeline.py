@@ -7,13 +7,15 @@ from __future__ import annotations
 import asyncio
 import shutil
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from urllib.parse import quote
 
 from . import acquisition, evidence, media, preflight, render, screen_rank, visual_content, visual_states
 from .config import Settings, settings
 from .fetch import fetch
+from .asr import Transcript
+from . import outputs
 from .providers import ProviderBundle, default_providers
 
 # (label, share of the bar) - fetch and the two analysis legs dominate.
@@ -98,15 +100,23 @@ async def process(
     timings: dict[str, float] = {}
     providers = providers or default_providers(config)
     options = dict(options or {})
+    wanted = outputs.selected(options.get("outputs"))
+    read_text = "ocr" in wanted
+    sample = read_text or "frames" in wanted
+    compact = sample and not read_text
 
     try:
         report("fetching", base, "resolving link")
         stage_started = time.perf_counter()
+        acquisition_config = config
+        if not sample and config.fetch_format == Settings.fetch_format:
+            # Prefer an audio stream. Direct video URLs may only offer a muxed file.
+            acquisition_config = replace(config, fetch_format="ba/b")
         async with pools.fetch:
             item = await fetch(
                 url, workdir,
                 on_note=lambda n: report("fetching", base, n),
-                config=config,
+                config=acquisition_config,
             )
         _apply_uploaded_filename(item, options)
         timings["acquisition_seconds"] = round(time.perf_counter() - stage_started, 3)
@@ -114,22 +124,27 @@ async def process(
         report("sampling", base, item.title)
 
         stage_started = time.perf_counter()
+        fps = config.sample_fps
+        if compact:
+            fps = min(fps, 0.5, 240 / max(1.0, item.duration))
         candidates = await media.sample_frames(
             item.video_path,
             workdir / "samples",
-            fps=config.sample_fps,
+            fps=fps,
             width=config.sample_width,
-        )
+        ) if sample else []
         source_samples = [(frame.timestamp, frame.path) for frame in candidates]
         unique = media.dedupe(candidates, threshold=config.dedupe_threshold)
+        if compact:
+            unique = outputs.compact_frames(unique)
         estimate = preflight.estimate(
             item.duration,
             candidates,
             unique,
             config,
             forced=bool(options.get("force")),
-            asr_provider=providers.transcript.name,
-            ocr_provider=providers.text.name,
+            asr_provider=providers.transcript.name if "speech" in wanted else "skipped",
+            ocr_provider=providers.text.name if read_text else "skipped",
         )
         preflight.write(workdir, estimate)
         report(
@@ -144,16 +159,18 @@ async def process(
 
         native_onsets = workdir / "native_onsets"
         try:
-            await media.refine_native_onsets(item.video_path, source_samples, unique, native_onsets)
+            if read_text:
+                await media.refine_native_onsets(item.video_path, source_samples, unique, native_onsets)
         finally:
             shutil.rmtree(native_onsets, ignore_errors=True)
-        audio_path = await media.extract_audio(item.video_path, workdir / "audio.wav")
+        audio_path = (await media.extract_audio(item.video_path, workdir / "audio.wav")
+                      if "speech" in wanted else None)
         evidence_candidates = await media.sample_frames(
             item.video_path,
             workdir / "evidence_samples",
             fps=config.sample_fps,
             width=config.evidence_width,
-        )
+        ) if read_text else []
         canonical = visual_states.retain_all(
             unique,
             workdir / "visual_states" / "all",
@@ -177,6 +194,8 @@ async def process(
         )
 
         async def speech():
+            if audio_path is None:
+                return Transcript([], engine="skipped"), 0.0
             async with pools.asr:
                 report("analysing", base + 0.05, "transcribing speech")
                 started = time.perf_counter()
@@ -187,6 +206,8 @@ async def process(
                 return value, round(time.perf_counter() - started, 3)
 
         async def vision():
+            if not read_text:
+                return [], [], None, 0.0
             started = time.perf_counter()
             problem = await visual_states.annotate(
                 canonical, pools.ocr, providers.text
@@ -210,20 +231,25 @@ async def process(
         )
         # Measured on canonical states, never used to decide canonical
         # membership: an ASR or OCR slip must not be able to delete evidence.
-        visual_states.annotate_transcript_alignment(canonical, spoken)
-        visual_states.annotate_structure(canonical, spoken_intervals=spoken)
-        visual_states.annotate_change_kinds(canonical)
-        selected = visual_content.select_content_frames(canonical, spoken_intervals=spoken)
+        selected = canonical if compact else []
+        if read_text:
+            visual_states.annotate_transcript_alignment(canonical, spoken)
+            visual_states.annotate_structure(canonical, spoken_intervals=spoken)
+            visual_states.annotate_change_kinds(canonical)
+            if "frames" in wanted:
+                selected = visual_content.select_content_frames(canonical, spoken_intervals=spoken)
         preview = visual_states.materialize_preview(
             selected,
             workdir / "visual_states" / "preview",
         )
         preview_seconds = round(time.perf_counter() - stage_started, 3)
         rank_started = time.perf_counter()
-        async with pools.ocr:
-            ranked = await asyncio.to_thread(
-                screen_rank.annotate_information_boundaries, canonical, item.duration,
-            )
+        ranked = False
+        if read_text:
+            async with pools.ocr:
+                ranked = await asyncio.to_thread(
+                    screen_rank.annotate_information_boundaries, canonical, item.duration,
+                )
         timings.update(
             boundary_rank_seconds=round(time.perf_counter()-rank_started,3),
             asr_seconds=asr_seconds,
@@ -243,7 +269,10 @@ async def process(
             timings=timings,
             config=config,
             preflight_result=estimate.public(),
-            preview_algorithm=visual_content.CONTENT_ALGORITHM,
+            outputs=wanted,
+            effective_fps=fps if sample else 0,
+            preview_algorithm=("compact-24" if compact else visual_content.CONTENT_ALGORITHM)
+                              if "frames" in wanted else "skipped",
             boundary_algorithm=(screen_rank.ALGORITHM if ranked
                                 else visual_states.INFORMATION_BOUNDARY_ALGORITHM),
         )

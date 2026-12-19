@@ -195,7 +195,7 @@ function markdown(source) {
 function groupPacks(done) {
   const groups = new Map();
   for (const job of done) {
-    const key = `${job.result?.platform || "source"}:${job.result?.id || job.id}`;
+    const key = `${job.result?.platform || "source"}:${job.result?.id || job.id}:${(job.options?.outputs || ["speech","ocr","frames"]).join(",")}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(job);
   }
@@ -218,6 +218,7 @@ function render() {
   $("library-label").hidden = false;
   $("library-label").textContent = libraryMode ? "Library" : "Recent Evidence Packs";
   $("library").innerHTML = packs.map(libraryCard).join("");
+  $("library-manage").hidden = !packs.length;
   $("library-manage").innerHTML = managementBar("library", packs.flat());
   $("library").hidden = false;
   $("search-results").hidden = true;
@@ -345,12 +346,13 @@ function libraryCard(group) {
   const [current, ...superseded] = group;
   const modern = Array.isArray(current.result?.visual_preview);
   const frames = modern ? current.result.visual_preview : (current.result?.keyframes || []);
-  const cover = frames.length
-    ? `<img class="thumb" loading="lazy" src="${frameUrl(current.id, frames[Math.floor(frames.length / 2)], modern)}" alt="">`
+  const coverFrames = frames.length ? frames : (current.result?.visual_states || []);
+  const cover = coverFrames.length
+    ? `<img class="thumb" loading="lazy" src="${frameUrl(current.id, coverFrames[Math.floor(coverFrames.length / 2)], modern, frames.length ? null : "visual_states/all")}" alt="">`
     : `<div class="thumb empty-thumb">${esc((current.result?.platform || "video").toUpperCase())}</div>`;
   const metadata = [
     clock(current.result?.duration || 0),
-    `Preview frames: ${frames.length}`,
+    current.options?.outputs?.length < 3 ? current.options.outputs.join(" + ") : `Preview frames: ${frames.length}`,
     dateLabel(current.finished_at || current.created_at),
   ].filter(Boolean).join(" / ");
   return `<article class="pack-entry"><button class="card" data-open="${current.id}">
@@ -547,7 +549,7 @@ async function openDetail(id, focus = null) {
     states: modernFrames && Array.isArray(metadata.visual_states)
       ? metadata.visual_states.filter((item) => item && item.file)
       : [],
-    frameView: "selected",
+    frameView: frames.length ? "selected" : "all",
   };
   const sourceUrl = /^https?:\/\//i.test(metadata.url || "") ? metadata.url : "";
   $("d-title").textContent = job.title;
@@ -562,7 +564,7 @@ async function openDetail(id, focus = null) {
   if (metadata.evidence_pack) {
     const complete = metadata.evidence_pack.completeness || {};
     const preflight = metadata.preflight || {};
-    const ocrWarning = complete.ocr && complete.ocr !== "complete"
+    const ocrWarning = complete.ocr && complete.ocr !== "complete" && complete.ocr !== "skipped"
       ? `<aside class="quality-warning"><strong>Some on-screen text was not recognized</strong><p>All screenshots are retained, but search, notes, and selected frames may miss text. Restart with the latest version, then reprocess, or use the local OCR repair tool to recognize existing screenshots again.</p></aside>`
       : "";
     $("pane-summary").innerHTML = `${ocrWarning}<p class="summary-lead">Saved ${(job.transcript || []).length} speech segments, ${state.detail.states.length || frames.length} full frames, and ${frames.length} selected previews. Open a screenshot to see on-screen text and nearby speech together.</p>
@@ -600,6 +602,7 @@ async function openDetail(id, focus = null) {
       <p class="hint">Agents can run <code>clipmind mcp</code> to read the local library over stdio MCP.</p>
     </details>`;
     $("reprocess").onclick = () => reprocess(job.id, false);
+    $("copy-transcript").disabled = !(job.transcript || []).length;
     $("copy-transcript").onclick = () => copyTranscript(job.transcript || []);
     $("send-kb").onclick = () => sendToKnowledgeBase(job.id);
   } else {
@@ -611,6 +614,7 @@ async function openDetail(id, focus = null) {
 
   $("pane-transcript").innerHTML = (job.transcript || []).length
     ? job.transcript.map((segment) => `<div class="line" data-at="${Number(segment.start) || 0}"><span class="ts">${clock(segment.start)}</span><span>${esc(segment.text)}</span></div>`).join("")
+    : metadata.evidence_pack?.completeness?.transcript === "skipped" ? `<p class="hint">Transcript was not requested.</p>`
     : `<p class="hint">This media has no speech to transcribe.${metadata.asr_error ? esc(` (${metadata.asr_error})`) : ""}</p>`;
 
   $("pane-timeline").innerHTML = timeline(job, frames, modernFrames);
@@ -760,60 +764,95 @@ function showError(message) {
   $("error").hidden = false;
 }
 
-async function analyze() {
-  const text = $("input").value.trim();
-  if (!text) return;
-  $("analyze").disabled = true;
-  $("error").hidden = true;
-  try {
-    const response = await fetch("/api/jobs", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "Unable to submit");
-    for (const job of data.jobs) state.jobs.set(job.id, job);
-    $("input").value = "";
-    $("detected").textContent = data.reused
-      ? `Reused Evidence Packs: ${data.reused}`
-      : data.skipped ? `Already processing: ${data.skipped}` : "Queued";
-    $("detected").classList.remove("ready");
-    render();
-  } catch (error) {
-    showError(error.message);
-  } finally {
-    $("analyze").disabled = false;
+let batchFiles = [];
+let busy = false;
+const choices = () => [...document.querySelectorAll("#outputs input:checked")].map((x) => x.value);
+
+function refreshBatch() {
+  const links = [...new Set($("input").value.match(/https?:\/\/[^\s<>"'，。；！？、（）【】]+/gi) || [])];
+  const count = links.length + batchFiles.length;
+  const outputs = choices();
+  const hosts = new Map();
+  for (const link of links) {
+    try {
+      const host = new URL(link).hostname.replace(/^www\./, "");
+      hosts.set(host, (hosts.get(host) || 0) + 1);
+    } catch { /* The server validates each source separately. */ }
   }
+  $("batch-list").innerHTML = [...hosts].map(([host, n]) =>
+    `<span>${esc(host)} × ${n}</span>`).join("") + batchFiles.map((file, i) =>
+    `<button type="button" aria-label="Remove ${esc(file.name)}" data-remove-file="${i}" ${busy ? "disabled" : ""}>${esc(file.name)} ×</button>`).join("");
+  for (const button of document.querySelectorAll("[data-preset]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.preset === outputs.join(",")));
+  }
+  $("output-help").textContent = !outputs.length ? "Select at least one output."
+    : outputs.includes("ocr") ? "Screen text keeps its source frames for checking. " +
+      (outputs.includes("speech") ? "" : "Speech recognition is off.")
+    : outputs.includes("frames") ? "Up to 24 frames at reduced resolution. Short changes may be missed. No OCR."
+    : "Audio only. Skips screenshots and on-screen text recognition.";
+  $("analyze").disabled = busy || !outputs.length || (!count && !$("input").value.trim());
+  $("analyze").textContent = busy ? "Adding…" : count > 1 ? `Extract ${count}` : "Extract";
+  $("detected").textContent = count ? `${links.length} link${links.length === 1 ? "" : "s"} · ${batchFiles.length} file${batchFiles.length === 1 ? "" : "s"}` : "Waiting for links or files";
 }
 
-async function uploadFiles(files) {
-  if (!files.length) return;
-  $("error").hidden = true;
-  $("choose-file").disabled = true;
-  let completed = 0;
-  try {
-    for (const file of files) {
-      $("detected").textContent = `Adding ${file.name}`;
-      const response = await fetch(`/api/uploads?filename=${encodeURIComponent(file.name)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: file,
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.detail || `Unable to add ${file.name}`);
-      state.jobs.set(result.id, result);
-      completed += 1;
-    }
-    $("detected").textContent = `Local files added: ${completed}`;
-    setMode("inbox");
-  } catch (error) {
-    showError(error.message);
-  } finally {
-    $("choose-file").disabled = false;
-    $("file-input").value = "";
-    render();
+function stageFiles(files) {
+  if (busy) return;
+  for (const file of files) {
+    if (!batchFiles.some((f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified))
+      batchFiles.push(file);
   }
+  $("file-input").value = "";
+  refreshBatch();
+}
+
+async function analyze() {
+  const text = $("input").value.trim();
+  const outputs = choices();
+  if (busy || !outputs.length || (!text && !batchFiles.length)) return;
+  busy = true;
+  $("composer").setAttribute("aria-busy", "true");
+  for (const id of ["input", "outputs", "choose-file"]) $(id).disabled = true;
+  $("error").hidden = true;
+  refreshBatch();
+  const errors = [];
+  let added = 0, reused = 0, skipped = 0;
+  if (text) {
+    try {
+      const response = await fetch("/api/jobs", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, outputs }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Unable to submit links");
+      for (const job of data.jobs) state.jobs.set(job.id, job);
+      reused = data.reused;
+      skipped = data.skipped;
+      added += data.jobs.length - reused;
+      $("input").value = "";
+    } catch (error) { errors.push(error.message); }
+  }
+  // Send one file at a time. Leave failures in the queue for a deliberate retry.
+  for (const file of [...batchFiles]) {
+    try {
+      $("detected").textContent = `Adding ${file.name}`;
+      const params = new URLSearchParams({ filename: file.name, outputs: outputs.join(",") });
+      const response = await fetch(`/api/uploads?${params}`, {
+        method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file,
+      });
+      const job = await response.json();
+      if (!response.ok) throw new Error(job.detail || "Upload failed");
+      state.jobs.set(job.id, job);
+      batchFiles = batchFiles.filter((other) => other !== file);
+      added++;
+    } catch (error) { errors.push(`${file.name} — ${error.message}`); }
+  }
+  busy = false;
+  $("composer").setAttribute("aria-busy", "false");
+  for (const id of ["input", "outputs", "choose-file"]) $(id).disabled = false;
+  refreshBatch();
+  if (errors.length) showError(errors.join(" · "));
+  else $("detected").textContent = `${added} queued · ${reused} reused · ${skipped} already running`;
+  render();
 }
 
 let searchTimer = null;
@@ -860,6 +899,7 @@ function renderSearchResults() {
       </button>`;
     }).join("")}<div class="pack-selection">${(visiblePackGroups().find((group) => group.some((job) => job.id === result.job_id)) || [])
       .map((job, index) => selectionControl(job, "library", `${index ? "Older version" : "Current version"} · ${dateLabel(job.finished_at || job.created_at)}`)).join("")}</div></article>`).join("");
+  ClipMindExports.mount(container, state.searchQuery, state.searchResults, clock);
   wireDynamicActions();
 }
 
@@ -921,18 +961,29 @@ for (const item of document.querySelectorAll("[data-mode]")) {
   item.onclick = () => setMode(item.dataset.mode);
 }
 
-const URL_RE = /https?:\/\/[^\s<>"']+/g;
-$("input").addEventListener("input", () => {
-  const count = new Set($("input").value.match(URL_RE) || []).size;
-  $("detected").textContent = count ? `Links detected: ${count}` : "Waiting for links or files";
-  $("detected").classList.toggle("ready", count > 0);
-});
+$("batch-list").onclick = (event) => {
+  const remove = event.target.closest("[data-remove-file]");
+  if (!busy && remove) {
+    batchFiles.splice(Number(remove.dataset.removeFile), 1);
+    refreshBatch();
+  }
+};
+for (const button of document.querySelectorAll("[data-preset]")) {
+  button.onclick = () => {
+    const values = button.dataset.preset.split(",");
+    for (const input of document.querySelectorAll("#outputs input")) input.checked = values.includes(input.value);
+    refreshBatch();
+  };
+}
+$("outputs").onchange = refreshBatch;
+$("input").addEventListener("input", refreshBatch);
+refreshBatch();
 $("analyze").onclick = analyze;
 $("input").addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key === "Enter") analyze();
 });
 $("choose-file").onclick = () => $("file-input").click();
-$("file-input").onchange = () => uploadFiles([...$("file-input").files]);
+$("file-input").onchange = () => stageFiles([...$("file-input").files]);
 
 for (const eventName of ["dragenter", "dragover"]) {
   $("composer").addEventListener(eventName, (event) => {
@@ -948,7 +999,7 @@ for (const eventName of ["dragleave", "drop"]) {
     $("drop-message").hidden = true;
   });
 }
-$("composer").addEventListener("drop", (event) => uploadFiles([...event.dataTransfer.files]));
+$("composer").addEventListener("drop", (event) => stageFiles([...event.dataTransfer.files]));
 $("library-search").addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(searchEvidence, 180);

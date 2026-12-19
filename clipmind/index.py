@@ -35,6 +35,7 @@ class EvidenceIndex:
                 CREATE TABLE IF NOT EXISTS packs (
                     job_id TEXT PRIMARY KEY,
                     fingerprint TEXT NOT NULL,
+                    selection TEXT NOT NULL DEFAULT '',
                     title TEXT NOT NULL,
                     platform TEXT NOT NULL,
                     source_id TEXT NOT NULL DEFAULT '',
@@ -67,6 +68,9 @@ class EvidenceIndex:
                     "ALTER TABLE packs ADD COLUMN updated_ns INTEGER NOT NULL DEFAULT 0"
                 )
                 migrated = True
+            if "selection" not in columns:
+                database.execute("ALTER TABLE packs ADD COLUMN selection TEXT NOT NULL DEFAULT ''")
+                migrated = True
             if migrated:
                 # Existing rows must be re-read from their canonical source.json.
                 database.execute("UPDATE packs SET fingerprint = ''")
@@ -94,17 +98,18 @@ class EvidenceIndex:
     def sync(self, job_id: str, workdir: Path) -> bool:
         """Index one complete pack. Returns False when no work was needed."""
         try:
-            load_complete_pack(workdir)
+            metadata = load_complete_pack(workdir)
+            config = metadata.get("configuration")
+            selection = json.dumps(config.get("outputs", []) if isinstance(config, dict) else [])
             manifest = workdir / "manifest.json"
             stat = manifest.stat()
-            fingerprint = f"{stat.st_mtime_ns}:{stat.st_size}"
-            source = _json(workdir / "source.json")
-            transcript = _jsonl(workdir / "transcript.jsonl")
-            ocr = _jsonl(workdir / "ocr.jsonl")
-            if not isinstance(source, dict) or any(
-                not isinstance(row, dict) for rows in (transcript, ocr) for row in rows
-            ):
-                raise EvidencePackError("Invalid search records")
+            # Repairs can replace a JSONL without touching the manifest.
+            stats = [stat, *((workdir / name).stat() for name in
+                             ("source.json", "transcript.jsonl", "ocr.jsonl"))]
+            fingerprint = "|".join(
+                f"{s.st_ino}:{s.st_ctime_ns}:{s.st_mtime_ns}:{s.st_size}" for s in stats
+            )
+
         except (EvidencePackError, OSError, json.JSONDecodeError, UnicodeError, TypeError):
             # A previously complete pack can disappear or become unreadable.
             self.remove(job_id)
@@ -116,10 +121,21 @@ class EvidenceIndex:
             ).fetchone()
             if current and current["fingerprint"] == fingerprint:
                 return False
+            try:
+                source = _json(workdir / "source.json")
+                transcript = _jsonl(workdir / "transcript.jsonl")
+                ocr = _jsonl(workdir / "ocr.jsonl")
+                if not isinstance(source, dict) or any(
+                    not isinstance(row, dict) for rows in (transcript, ocr) for row in rows
+                ):
+                    raise EvidencePackError("Invalid search records")
+            except (EvidencePackError, OSError, json.JSONDecodeError, UnicodeError, TypeError):
+                database.execute("DELETE FROM packs WHERE job_id = ?", (job_id,))
+                return False
             database.execute("DELETE FROM packs WHERE job_id = ?", (job_id,))
             database.execute(
                 "INSERT INTO packs(job_id, fingerprint, title, platform, source_id, "
-                "updated_ns, source_url) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "updated_ns, source_url, selection) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     job_id,
                     fingerprint,
@@ -128,6 +144,7 @@ class EvidenceIndex:
                     str(source.get("source_id") or ""),
                     stat.st_mtime_ns,
                     source.get("url"),
+                    selection,
                 ),
             )
             documents = [
@@ -167,7 +184,7 @@ class EvidenceIndex:
         with self._database() as database:
             packs = database.execute(
                 """
-                SELECT job_id, title, platform, source_id, source_url, updated_ns
+                SELECT job_id, title, platform, source_id, source_url, updated_ns, selection
                 FROM packs
                 ORDER BY updated_ns DESC, job_id DESC
                 """
@@ -185,7 +202,7 @@ class EvidenceIndex:
                 (needle,),
             ).fetchall()
 
-        newest: dict[str, sqlite3.Row] = {}
+        newest: dict[tuple[str, str], sqlite3.Row] = {}
         for pack in packs:
             if eligible_ids is not None and pack["job_id"] not in eligible_ids:
                 continue
@@ -194,10 +211,11 @@ class EvidenceIndex:
                 if pack["source_id"]
                 else f'job:{pack["job_id"]}'
             )
-            newest.setdefault(source_key, pack)
+            # A later frames-only run must not suppress a searchable transcript.
+            newest.setdefault((source_key, pack["selection"]), pack)
 
-        grouped: dict[str, dict] = {}
-        selected_jobs: dict[str, str] = {}
+        grouped: dict[tuple[str, str], dict] = {}
+        selected_jobs: dict[str, tuple[str, str]] = {}
         for source_key, pack in newest.items():
             selected_jobs[pack["job_id"]] = source_key
             if needle not in pack["title"].casefold():

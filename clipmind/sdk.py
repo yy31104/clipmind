@@ -12,6 +12,7 @@ from .evidence import EvidencePackError, load_complete_pack
 from .handoff import export_zip
 from .index import EvidenceIndex
 from .jobs import JobStore
+from .outputs import selected
 from .links import extract_sources, guess_title
 from .providers import ProviderBundle
 
@@ -238,7 +239,9 @@ class ClipMind:
         reprocess: bool = False,
         force: bool = False,
         progress: ProgressCallback | None = None,
+        outputs: list[str] | None = None,
     ) -> list[EvidencePack]:
+        selection = selected(outputs)
         sources = extract_sources(text)
         if not sources:
             raise ClipMindError(
@@ -258,14 +261,14 @@ class ClipMind:
         pending: set[str] = set()
         try:
             for position, source in enumerate(sources):
-                cached = None if reprocess else store.reusable(source)
+                cached = None if reprocess else store.reusable(source, outputs=selection)
                 if cached is not None:
                     completed[position] = self.library.get(cached.id)
                     continue
                 job = store.submit(
                     source,
                     guess_title(text, source) or source,
-                    options={"force": force},
+                    options={"force": force, "outputs": list(selection)},
                 )
                 positions[job.id] = position
                 pending.add(job.id)

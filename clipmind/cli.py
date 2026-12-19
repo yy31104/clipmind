@@ -14,6 +14,7 @@ from .config import OUT_DIR, Settings
 from .evidence import EvidencePackError
 from .demo import build_sample_video
 from .jobs import JobStore
+from .outputs import ALL, selected
 from .links import extract_sources, guess_title
 from .providers import default_providers
 from .sdk import PackLibrary
@@ -26,6 +27,7 @@ async def main(
     reprocess: bool = False,
     force: bool = False,
     json_output: bool = False,
+    outputs: list[str] | None = None,
 ) -> int:
     """Analyze sources and stream durable job progress to stdout."""
     urls = extract_sources(text)
@@ -41,7 +43,7 @@ async def main(
     pending: set[str] = set()
     succeeded = 0
     for index, url in enumerate(urls, start=1):
-        cached = None if reprocess else store.reusable(url)
+        cached = None if reprocess else store.reusable(url, outputs=outputs)
         if cached is not None:
             succeeded += 1
             value = {"status": "reused", "pack_id": cached.id, "path": str(OUT_DIR / cached.id)}
@@ -50,7 +52,7 @@ async def main(
         job = store.submit(
             url,
             guess_title(text, url) or url,
-            options={"force": force},
+            options={"force": force, "outputs": list(selected(outputs))},
         )
         labels[job.id] = f"[{index}]"
         pending.add(job.id)
@@ -130,6 +132,8 @@ def _parser() -> argparse.ArgumentParser:
 
     analyze = commands.add_parser("analyze", help="extract one or more complete Evidence Packs")
     analyze.add_argument("text", nargs="*")
+    analyze.add_argument("--output", dest="outputs", choices=ALL, action="append",
+                         help="select one or more outputs (repeat flag, default: all)")
     analyze.add_argument("--reprocess", action="store_true")
     analyze.add_argument("--force", action="store_true", help="process the complete source despite a cost refusal")
     analyze.add_argument("--json", action="store_true", dest="json_output")
@@ -202,6 +206,7 @@ def entrypoint(argv: list[str] | None = None) -> int:
                 main(
                     source,
                     reprocess=args.reprocess,
+                    outputs=args.outputs,
                     force=args.force,
                     json_output=args.json_output,
                 )

@@ -13,6 +13,7 @@ from . import acquisition, evidence
 from .config import OUT_DIR, Settings, settings
 from .links import normalize_url, source_id_from_url
 from .index import EvidenceIndex
+from .outputs import selected
 from .pipeline import Pools, cleanup_temporary, process
 from .providers import ProviderBundle, default_providers
 from .sources.identity import allows_source_reuse
@@ -159,7 +160,7 @@ class JobStore:
         self._publish(job)
         return job
 
-    def reusable(self, url: str) -> Job | None:
+    def reusable(self, url: str, *, outputs=None) -> Job | None:
         """Find the newest complete Evidence Pack for the same known source."""
         key = normalize_url(url)
         source_id = source_id_from_url(url)
@@ -169,6 +170,8 @@ class JobStore:
             reverse=True,
         )
         for job in candidates:
+            if selected(job.options.get("outputs")) != selected(outputs):
+                continue
             media_id = str((job.result or {}).get("id") or "")
             same_url = normalize_url(job.url) == key
             if not allows_source_reuse(url, job.url, media_id, same_canonical=same_url):
