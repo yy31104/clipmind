@@ -3,7 +3,9 @@
 ![Python](https://img.shields.io/badge/Python-3.12-2E7D6E?style=flat-square&labelColor=25292E)
 [![CI](https://github.com/yy31104/clipmind/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/yy31104/clipmind/actions/workflows/tests.yml?query=branch%3Amain)
 
-Search a video by what someone said or what appeared on screen. ClipMind indexes speech, slide text and timestamped frames on your machine. It accepts local files and supported video links. You can browse the results in a web app or query the same index from Python, the CLI, a REST client or an MCP client.
+ClipMind finds the moment a word was spoken or appeared on screen. It transcribes the audio, reads text from video frames and saves a searchable index on your machine.
+
+Open a local file or a supported video link in the web app. Search for a phrase, inspect the matching frame and jump to the timestamp. Python, CLI, REST and MCP clients can query the same index.
 
 [Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
 
@@ -98,7 +100,7 @@ make test
 make eval-synthetic
 ```
 
-The synthetic OCR check has recorded passes with macOS Vision and Linux Tesseract. See the [Linux fixture repair](docs/BENCHMARK.md#synthetic-silent-slides-on-linux-with-tesseract) and [real Whisper comparison](docs/BENCHMARK.md#real-whisper-three-setting-comparison) for results and limits.
+The synthetic slide test passed with both macOS Vision and Linux Tesseract. See the [Linux fixture repair](docs/BENCHMARK.md#synthetic-silent-slides-on-linux-with-tesseract) and [real Whisper comparison](docs/BENCHMARK.md#real-whisper-three-setting-comparison) for results and limits.
 
 ## Design notes
 
