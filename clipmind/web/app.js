@@ -427,17 +427,25 @@ function stateAt(detail, at) {
   return index < 0 ? null : { item: items[index], collection: canonical ? "visual_states/all" : null };
 }
 
+function revealEvidenceRow(row) {
+  if (!row) return;
+  row.tabIndex = -1;
+  row.focus?.({ preventScroll: true });
+  row.scrollIntoView?.({ block: "center" });
+}
+
 function focusRow(selector, at) {
   for (const row of document.querySelectorAll(".focus")) row.classList.remove("focus");
   const rows = [...document.querySelectorAll(selector)];
   const index = coveringIndex(rows.map((row) => row.dataset.at), at);
   if (index < 0) return null;
-  rows[index].classList.add("focus");
-  rows[index].scrollIntoView?.({ block: "center" });
-  return rows[index];
+  const row = rows[index];
+  row.classList.add("focus");
+  revealEvidenceRow(row);
+  return row;
 }
 
-function openFrameContext(at) {
+function openFrameContext(at, returnRow = null) {
   const detail = state.detail;
   const found = detail && stateAt(detail, at);
   if (!found) return;
@@ -459,24 +467,23 @@ function openFrameContext(at) {
   $("frame-dialog-transcript").onclick = () => {
     dialog.close();
     selectTab("transcript");
-    focusRow("#pane-transcript .line[data-at]", at);
+    returnRow = focusRow("#pane-transcript .line[data-at]", at);
   };
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    dialog.addEventListener("close", () => revealEvidenceRow(returnRow), { once: true });
+    dialog.showModal();
+  }
 }
 
 function showEvidenceAt(kind, at) {
-  if (kind === "ocr") {
-    selectTab("frames");
-    if (state.detail?.states.length) {
-      state.detail.frameView = "all";
-      renderDetailFrames();
-    }
-    focusRow("#pane-frames .frame[data-at]", at);
-  } else {
-    selectTab("transcript");
-    focusRow("#pane-transcript .line[data-at]", at);
+  const isFrame = kind === "ocr";
+  selectTab(isFrame ? "frames" : "transcript");
+  if (isFrame && state.detail?.states.length) {
+    state.detail.frameView = "all";
+    renderDetailFrames();
   }
-  openFrameContext(at);
+  const selector = isFrame ? "#pane-frames .frame[data-at]" : "#pane-transcript .line[data-at]";
+  openFrameContext(at, focusRow(selector, at));
 }
 
 function renderDetailFrames() {

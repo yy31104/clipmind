@@ -101,7 +101,13 @@ class EvidenceIndex:
             source = _json(workdir / "source.json")
             transcript = _jsonl(workdir / "transcript.jsonl")
             ocr = _jsonl(workdir / "ocr.jsonl")
-        except (EvidencePackError, OSError, json.JSONDecodeError, TypeError):
+            if not isinstance(source, dict) or any(
+                not isinstance(row, dict) for rows in (transcript, ocr) for row in rows
+            ):
+                raise EvidencePackError("Invalid search records")
+        except (EvidencePackError, OSError, json.JSONDecodeError, UnicodeError, TypeError):
+            # A previously complete pack can disappear or become unreadable.
+            self.remove(job_id)
             return False
 
         with self._database() as database:
@@ -152,7 +158,9 @@ class EvidenceIndex:
             )
         return True
 
-    def search(self, query: str, *, limit: int = 20) -> list[dict]:
+    def search(
+        self, query: str, *, limit: int = 20, eligible_ids: set[str] | None = None,
+    ) -> list[dict]:
         needle = query.strip().casefold()
         if not needle:
             return []
@@ -179,6 +187,8 @@ class EvidenceIndex:
 
         newest: dict[str, sqlite3.Row] = {}
         for pack in packs:
+            if eligible_ids is not None and pack["job_id"] not in eligible_ids:
+                continue
             source_key = (
                 f'{pack["platform"]}:{pack["source_id"]}'
                 if pack["source_id"]
@@ -218,8 +228,17 @@ class EvidenceIndex:
             )
             occurrences = max(row["text"].casefold().count(needle), 1)
             result["score"] += occurrences
-            if len(result["hits"]) < 5:
-                result["hits"].append(
+            hits = result["hits"]
+            if len(hits) < 5:
+                # Keep the first jump in a burst. Anchor to the displayed hit so
+                # a long run cannot hide the same text indefinitely.
+                if (hits and row["kind"] == hits[-1]["kind"] == "ocr"
+                        and row["text"] == hits[-1]["text"]
+                        and isinstance(row["timestamp"], (float, int))
+                        and isinstance(hits[-1]["timestamp"], (float, int))
+                        and 0 <= row["timestamp"] - hits[-1]["timestamp"] <= 5):
+                    continue
+                hits.append(
                     {
                         "kind": row["kind"],
                         "ref": row["ref"],

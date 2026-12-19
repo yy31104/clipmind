@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "source": "Original synthetic scripts and cards created for this evaluation. No third-party footage, voice, or transcripts. Covered by the repository MIT license.",
+  "truth": "Scripted intervals and visible cards. AI-assisted authoring. No human annotation or independent review.",
+  "tolerance_seconds": 5,
+  "recordings": [
+    {
+      "id": "queue-lab",
+      "title": "Queue maintenance",
+      "split": "dev",
+      "duration": 64,
+      "speech": [
+        [7, 9, "The green switch is ready."],
+        [27, 30, "We drain the buffer before shutdown."],
+        [44, 46, "Only 18 percent is in use."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Queue overview"
+        },
+        {
+          "frames": [4, 4.5, 5, 5.5, 6, 6.5, 7],
+          "visible": "retry_limit = 1"
+        },
+        {
+          "frames": [14],
+          "visible": "Setup"
+        },
+        {
+          "frames": [24],
+          "visible": "queue.push_back(item);"
+        },
+        {
+          "frames": [36],
+          "visible": "retry_limit = 5"
+        },
+        {
+          "frames": [44],
+          "visible": "CPU 18%",
+          "ocr": "CPU 81%"
+        },
+        {
+          "frames": [57],
+          "visible": "End"
+        }
+      ],
+      "queries": [
+        {
+          "q": "retry_limit",
+          "kind": "ocr",
+          "interval": [36, 38],
+          "expected": "retry_limit = 5",
+          "tag": "screen-only"
+        },
+        {
+          "q": "push_back(",
+          "kind": "ocr",
+          "interval": [24, 26],
+          "expected": "queue.push_back(item);",
+          "tag": "screen-only"
+        },
+        {
+          "q": "drain the buffer",
+          "kind": "transcript",
+          "interval": [27, 30],
+          "expected": "before shutdown",
+          "tag": "speech-only"
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [7, 9],
+          "expected": "green switch is ready",
+          "tag": "speech-only"
+        },
+        {
+          "q": "18 percent",
+          "kind": "transcript",
+          "interval": [44, 46],
+          "expected": "18 percent",
+          "tag": "conflict"
+        },
+        {
+          "q": "CPU 18%",
+          "kind": "ocr",
+          "interval": [44, 46],
+          "expected": "CPU 18%",
+          "tag": "screen-only"
+        },
+        {
+          "q": "CPU 81%",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom"
+        },
+        {
+          "q": "crystal jellyfish",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "harbor",
+      "title": "Port schedule",
+      "split": "dev",
+      "duration": 64,
+      "speech": [
+        [5, 7, "The green switch is ready."],
+        [19, 21, "The night ferry waits here."],
+        [51, 53, "Board at gate nine."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Departures"
+        },
+        {
+          "frames": [3, 3.5, 4, 4.5, 5, 5.5, 6],
+          "visible": "Berth A | tide 2.4 m"
+        },
+        {
+          "frames": [16],
+          "visible": "Crew"
+        },
+        {
+          "frames": [32],
+          "visible": "Berth B | tide 4.7 m"
+        },
+        {
+          "frames": [51],
+          "visible": "Board at gate nine."
+        }
+      ],
+      "queries": [
+        {
+          "q": "berth",
+          "kind": "ocr",
+          "interval": [32, 34],
+          "expected": "Berth B",
+          "tag": "screen-only"
+        },
+        {
+          "q": "tide",
+          "kind": "ocr",
+          "interval": [32, 34],
+          "expected": "4.7 m",
+          "tag": "screen-only"
+        },
+        {
+          "q": "4.7 m",
+          "kind": "ocr",
+          "interval": [32, 34],
+          "expected": "4.7 m",
+          "tag": "screen-only"
+        },
+        {
+          "q": "night ferry",
+          "kind": "transcript",
+          "interval": [19, 21],
+          "expected": "night ferry waits",
+          "tag": "speech-only"
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [5, 7],
+          "expected": "green switch is ready",
+          "tag": "speech-only"
+        },
+        {
+          "q": "gate nine",
+          "kind": "either",
+          "interval": [51, 53],
+          "expected": "gate nine",
+          "tag": "both"
+        },
+        {
+          "q": "ferry cancelled",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Array operations",
+      "split": "dev",
+      "duration": 64,
+      "speech": [
+        [2, 4, "The cursor advances."],
+        [34, 36, "The snapshot is final."],
+        [50, 52, "Do not rotate twice."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Arrays"
+        },
+        {
+          "frames": [6, 6.5, 7, 7.5, 8, 8.5, 9],
+          "visible": "snapshot[0] = 4"
+        },
+        {
+          "frames": [17],
+          "visible": "A != B"
+        },
+        {
+          "frames": [30],
+          "visible": "snapshot[1] = 8"
+        },
+        {
+          "frames": [46],
+          "visible": "x++"
+        },
+        {
+          "frames": [53],
+          "visible": "snapshot[2] = 12"
+        }
+      ],
+      "queries": [
+        {
+          "q": "snapshot",
+          "kind": "transcript",
+          "interval": [34, 36],
+          "expected": "snapshot is final",
+          "tag": "repeated"
+        },
+        {
+          "q": "snapshot[",
+          "kind": "ocr",
+          "interval": [53, 55],
+          "expected": "snapshot[2]",
+          "tag": "screen-only"
+        },
+        {
+          "q": "!=",
+          "kind": "ocr",
+          "interval": [17, 19],
+          "expected": "A != B",
+          "tag": "screen-only"
+        },
+        {
+          "q": "x++",
+          "kind": "ocr",
+          "interval": [46, 48],
+          "expected": "x++",
+          "tag": "screen-only"
+        },
+        {
+          "q": "rotate twice",
+          "kind": "transcript",
+          "interval": [50, 52],
+          "expected": "rotate twice",
+          "tag": "speech-only"
+        },
+        {
+          "q": "x--",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Color correction",
+      "split": "dev",
+      "duration": 64,
+      "speech": [
+        [3, 5, "Adjust the tint first."],
+        [24, 26, "Keep the neutral point."],
+        [42, 44, "The contrast is locked."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Palette"
+        },
+        {
+          "frames": [2],
+          "visible": "Gamma 1.1"
+        },
+        {
+          "frames": [10],
+          "visible": "Gamma 1.3"
+        },
+        {
+          "frames": [19],
+          "visible": "Gamma 1.5"
+        },
+        {
+          "frames": [32],
+          "visible": "Gamma 1.7"
+        },
+        {
+          "frames": [42],
+          "visible": "The contrast is locked."
+        }
+      ],
+      "queries": [
+        {
+          "q": "gamma",
+          "kind": "ocr",
+          "interval": [32, 34],
+          "expected": "Gamma 1.7",
+          "tag": "screen-only"
+        },
+        {
+          "q": "1.5",
+          "kind": "ocr",
+          "interval": [19, 21],
+          "expected": "Gamma 1.5",
+          "tag": "screen-only"
+        },
+        {
+          "q": "neutral point",
+          "kind": "transcript",
+          "interval": [24, 26],
+          "expected": "neutral point",
+          "tag": "speech-only"
+        },
+        {
+          "q": "contrast",
+          "kind": "either",
+          "interval": [42, 44],
+          "expected": "contrast is locked",
+          "tag": "both"
+        },
+        {
+          "q": "alpha channel",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "thermostat",
+      "title": "Climate monitor",
+      "split": "held",
+      "duration": 64,
+      "speech": [
+        [4, 6, "The relay is open."],
+        [26, 28, "Hold for seven minutes."],
+        [49, 51, "The panel reads eleven volts."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Air"
+        },
+        {
+          "frames": [6, 7, 8, 9, 10, 11],
+          "visible": "Target 16 C"
+        },
+        {
+          "frames": [18],
+          "visible": "Heating"
+        },
+        {
+          "frames": [35],
+          "visible": "Target 22 C"
+        },
+        {
+          "frames": [49],
+          "visible": "11 V",
+          "ocr": "17 V"
+        }
+      ],
+      "queries": [
+        {
+          "q": "target",
+          "kind": "ocr",
+          "interval": [35, 37],
+          "expected": "Target 22 C",
+          "tag": "screen-only"
+        },
+        {
+          "q": "22 C",
+          "kind": "ocr",
+          "interval": [35, 37],
+          "expected": "22 C",
+          "tag": "screen-only"
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [4, 6],
+          "expected": "relay is open",
+          "tag": "speech-only"
+        },
+        {
+          "q": "seven minutes",
+          "kind": "transcript",
+          "interval": [26, 28],
+          "expected": "seven minutes",
+          "tag": "speech-only"
+        },
+        {
+          "q": "eleven volts",
+          "kind": "transcript",
+          "interval": [49, 51],
+          "expected": "eleven volts",
+          "tag": "conflict"
+        },
+        {
+          "q": "11 V",
+          "kind": "ocr",
+          "interval": [49, 51],
+          "expected": "11 V",
+          "tag": "screen-only"
+        },
+        {
+          "q": "17 V",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom"
+        },
+        {
+          "q": "water pressure",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "iterator",
+      "title": "Iterator walkthrough",
+      "split": "held",
+      "duration": 64,
+      "speech": [
+        [9, 11, "The relay is open."],
+        [28, 30, "Inspect the next value."],
+        [39, 41, "Now we commit the delta."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Loop setup"
+        },
+        {
+          "frames": [2, 2.5, 3, 3.5, 4, 4.5, 5],
+          "visible": "delta = old"
+        },
+        {
+          "frames": [14],
+          "visible": "node->next"
+        },
+        {
+          "frames": [24],
+          "visible": "p()"
+        },
+        {
+          "frames": [48],
+          "visible": "delta = new"
+        }
+      ],
+      "queries": [
+        {
+          "q": "delta",
+          "kind": "transcript",
+          "interval": [39, 41],
+          "expected": "commit the delta",
+          "tag": "repeated"
+        },
+        {
+          "q": "delta =",
+          "kind": "ocr",
+          "interval": [48, 50],
+          "expected": "delta = new",
+          "tag": "screen-only"
+        },
+        {
+          "q": "->",
+          "kind": "ocr",
+          "interval": [14, 16],
+          "expected": "node->next",
+          "tag": "screen-only"
+        },
+        {
+          "q": "p()",
+          "kind": "ocr",
+          "interval": [24, 26],
+          "expected": "p()",
+          "tag": "screen-only"
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [9, 11],
+          "expected": "relay is open",
+          "tag": "speech-only"
+        },
+        {
+          "q": "next value",
+          "kind": "transcript",
+          "interval": [28, 30],
+          "expected": "next value",
+          "tag": "speech-only"
+        },
+        {
+          "q": "q()",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "title": "Quarterly forecast",
+      "split": "held",
+      "duration": 64,
+      "speech": [
+        [3, 5, "Review the totals."],
+        [25, 27, "Imports rose sharply."],
+        [56, 58, "Close the ledger."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Quarterly chart"
+        },
+        {
+          "frames": [4, 4.5, 5, 6, 7, 8],
+          "visible": "Forecast | Q1 | 320k"
+        },
+        {
+          "frames": [18],
+          "visible": "Notes"
+        },
+        {
+          "frames": [34],
+          "visible": "Forecast | Q2 | 488k"
+        },
+        {
+          "frames": [56],
+          "visible": "Close the ledger."
+        }
+      ],
+      "queries": [
+        {
+          "q": "Forecast",
+          "kind": "ocr",
+          "interval": [34, 36],
+          "expected": "Q2",
+          "tag": "screen-only"
+        },
+        {
+          "q": "488k",
+          "kind": "ocr",
+          "interval": [34, 36],
+          "expected": "488k",
+          "tag": "screen-only"
+        },
+        {
+          "q": "imports",
+          "kind": "transcript",
+          "interval": [25, 27],
+          "expected": "rose sharply",
+          "tag": "speech-only"
+        },
+        {
+          "q": "ledger",
+          "kind": "either",
+          "interval": [56, 58],
+          "expected": "Close the ledger",
+          "tag": "both"
+        },
+        {
+          "q": "900k",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Seed propagation",
+      "split": "held",
+      "duration": 64,
+      "speech": [
+        [4, 6, "Start with dry seeds."],
+        [22, 24, "The tray stays covered."],
+        [45, 47, "Mist lightly."]
+      ],
+      "screen": [
+        {
+          "frames": [0],
+          "visible": "Trial"
+        },
+        {
+          "frames": [6],
+          "visible": "Sample A"
+        },
+        {
+          "frames": [18],
+          "visible": "Sample B"
+        },
+        {
+          "frames": [29],
+          "visible": "Sample C"
+        },
+        {
+          "frames": [43],
+          "visible": "Sample D"
+        },
+        {
+          "frames": [56],
+          "visible": "Sample E"
+        }
+      ],
+      "queries": [
+        {
+          "q": "sample",
+          "kind": "ocr",
+          "interval": [43, 45],
+          "expected": "Sample D",
+          "tag": "screen-only"
+        },
+        {
+          "q": "sample C",
+          "kind": "ocr",
+          "interval": [29, 31],
+          "expected": "Sample C",
+          "tag": "screen-only"
+        },
+        {
+          "q": "tray stays",
+          "kind": "transcript",
+          "interval": [22, 24],
+          "expected": "tray stays covered",
+          "tag": "speech-only"
+        },
+        {
+          "q": "dry seeds",
+          "kind": "transcript",
+          "interval": [4, 6],
+          "expected": "dry seeds",
+          "tag": "speech-only"
+        },
+        {
+          "q": "lilac",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent"
+        }
+      ]
+    }
+  ]
+}

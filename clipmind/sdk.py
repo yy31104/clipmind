@@ -207,9 +207,10 @@ class PackLibrary:
 
     def search(self, query: str, *, limit: int = 20) -> list[dict]:
         index = EvidenceIndex(self.root / ".evidence-index.sqlite3")
-        for pack in self.list():
+        packs = self.list()
+        for pack in packs:
             index.sync(pack.id, pack.root)
-        return index.search(query, limit=limit)
+        return index.search(query, limit=limit, eligible_ids={p.id for p in packs})
 
 
 ProgressCallback = Callable[[dict], None]

@@ -251,10 +251,14 @@ async def pack_ocr(pack_id: str):
 @app.get("/api/packs/{pack_id}/search")
 async def pack_search(pack_id: str, q: str, limit: int = 50):
     pack = _pack(pack_id)
+    try:
+        hits = pack.search(q, limit=limit)
+    except EvidencePackError as exc:
+        raise HTTPException(422, "Invalid search evidence in this pack") from exc
     return {
         "pack_id": pack.id,
         "query": q,
-        "hits": pack.search(q, limit=limit),
+        "hits": hits,
     }
 
 

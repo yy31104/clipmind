@@ -291,10 +291,12 @@ class JobStore:
         return self.storage.workdir(job_id)
 
     def search(self, query: str, *, limit: int = 20) -> list[dict]:
+        eligible = set()
         for job in self.jobs.values():
             if job.status == "done":
                 self._sync_index(job)
-        return self.index.search(query, limit=limit)
+                eligible.add(job.id)
+        return self.index.search(query, limit=limit, eligible_ids=eligible)
 
     def _sync_index(self, job: Job) -> None:
         try:
