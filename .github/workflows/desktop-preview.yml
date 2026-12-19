@@ -1,0 +1,60 @@
+name: Desktop preview
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/desktop-preview.yml"
+      - "packaging/windows.nsi"
+      - "scripts/build_windows_installer.py"
+      - "clipmind/desktop.py"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile the per-user setup program
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $compiler)) { choco install nsis -y --no-progress }
+          $wheel = Join-Path $env:RUNNER_TEMP "uv.whl"
+          Invoke-WebRequest "https://files.pythonhosted.org/packages/94/5d/f8905f9af5cd46af2a688b2246dbb5a4d95b8557eeffd7f241e037659d9e/uv-0.11.14-py3-none-win_amd64.whl" -OutFile $wheel
+          python scripts/build_windows_installer.py $wheel --compiler $compiler
+      - name: Install, start the UI, and uninstall without touching the library
+        shell: pwsh
+        run: |
+          $env:CLIPMIND_OUT = Join-Path $env:RUNNER_TEMP "test-library"
+          $homeDir = Join-Path $env:LOCALAPPDATA "Programs\ClipMind"
+          $setup = Start-Process "dist\ClipMind-Windows-x64-Setup.exe" -ArgumentList "/S" -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw "Setup failed with exit code $($setup.ExitCode)" }
+          $app = Join-Path $homeDir "env\Scripts\clipmind-app.exe"
+          $server = Start-Process $app -ArgumentList "--no-browser --port 18519" -PassThru -WorkingDirectory $env:RUNNER_TEMP
+          try {
+            $ready = $false
+            for ($n=0; $n -lt 40; $n++) {
+              if ($server.HasExited) { throw "App exited before startup" }
+              try {
+                $page = Invoke-WebRequest "http://127.0.0.1:18519/" -TimeoutSec 3
+                if ($page.Content.Contains("Quick frames")) { $ready = $true; break }
+              } catch { Start-Sleep 1 }
+            }
+            if (!$ready) { throw "Missing batch controls" }
+            Set-Content -Path "$env:CLIPMIND_OUT\preserve.txt" -Value "keep"
+          } finally {
+            if (!$server.HasExited) { taskkill /PID $server.Id /T /F }
+          }
+          $uninstall = Start-Process "$homeDir\Uninstall.exe" -ArgumentList "/S" -PassThru -Wait
+          if ($uninstall.ExitCode -or (Test-Path $app) -or !(Test-Path "$env:CLIPMIND_OUT\preserve.txt")) {
+            throw "Check uninstall and library retention"
+          }
