@@ -4,9 +4,38 @@ These are local builds. GitHub releases still provide Python packages and a cont
 
 ## Apple Silicon
 
-Install FFmpeg, uv and Python 3.12. Run `./scripts/build_macos_app.sh` from the checkout. Open the DMG and drag ClipMind to Applications. Launch it, open **Settings** and wait for the local checks. The browser connects to 127.0.0.1. Quit the application to stop the server. Your library stays under `~/Library/Application Support/ClipMind`.
+Install Xcode Command Line Tools and uv. Run `./scripts/build_macos_app.sh` from
+the checkout. It uses Python 3.12 in a disposable build environment. Open the DMG,
+drag ClipMind to Applications and launch it. **Settings** shows the local checks.
+The browser connects to 127.0.0.1. Quit the app to stop the server. Your library
+stays under `~/Library/Application Support/ClipMind`.
 
-The bundle includes FFmpeg, ffprobe and their libraries. It uses Apple Vision and MLX Whisper. The first transcription downloads model weights. Frozen workers run through dedicated entry points. An Apple Silicon build with a local signature processed a generated spoken slide video with four transcript segments and twelve OCR records. An earlier build logged a semaphore warning after transcription on SIGTERM. The Mac server now uses a process-local progress lock. The same shutdown completed without that warning. The mounted DMG also processed an upload and a loopback HTTP video, created two valid ZIPs and removed both temporary copies. These checks cover local video input and direct links. A public build still needs a dependency and license review, a distribution certificate and notarization.
+The app uses Vision and MLX Whisper. The first transcription downloads model
+weights. FFmpeg 9.0.1 and ffprobe are built with shared libraries under
+LGPL 2.1 or later. The build disables GPL, nonfree, x264 and x265 components.
+It also builds the locked OpenCV source without video I/O, since the macOS
+wheel can bring its own copy of those codecs. No system FFmpeg is copied.
+
+The DMG includes the FFmpeg license. In Finder, choose **Show Package Contents**
+and open `Contents/Resources/FFmpeg` for the upstream source archive,
+checksum, license, configure flags and rebuild script. [Build notes](../packaging/FFMPEG.txt)
+
+To reuse verified sources, set `CLIPMIND_FFMPEG_ARCHIVE` and
+`CLIPMIND_OPENCV_ARCHIVE` to local archives matching the [build script](../scripts/build_macos_ffmpeg.sh)
+and `uv.lock`. The [bundle check](../scripts/check_macos_bundle.py) runs both
+tools, checks the packaged source digest and fails if x264 or x265 libraries
+are present anywhere in the app.
+
+The mounted DMG produced all 63 [quick frames](PRODUCT_MEASUREMENTS.md#quick-frames-on-a-16-minute-talk)
+from a 16-minute lecture, byte-for-byte identical to the CLI images. Full
+extraction produced 305 speech segments and 221 OCR records. The test also
+exercised a direct HTTP video, an upload and a page without media. No temporary
+media remained. Numba's optional OpenMP backend lacks libomp in the app.
+The tested Mac completed extraction without it.
+
+This is a local preview with an ad-hoc signature. Public distribution still
+needs a review of the remaining dependencies, a Developer ID signature and
+Apple notarization.
 
 ## Windows x64
 

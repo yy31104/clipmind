@@ -1,0 +1,24 @@
+FFmpeg and ffprobe · macOS preview
+
+ClipMind runs the FFmpeg tools as separate processes. FFmpeg and its shared
+libraries are copyright the FFmpeg developers, distributed under the GNU
+Lesser General Public License, version 2.1 or later. These components come
+without warranty. See COPYING.LGPLv2.1 and LICENSE.md for terms.
+
+Source and build
+https://ffmpeg.org/releases/
+https://ffmpeg.org/legal.html
+
+In Finder, choose Show Package Contents on ClipMind.app. Open
+Contents/Resources/FFmpeg for the unmodified source archive, SHA256SUMS,
+license texts, both tools' build configurations and the exact build script.
+To rebuild, copy that folder to a writable location. With Xcode Command Line
+Tools installed, open a terminal there and run
+
+    shasum -a 256 -c SHA256SUMS
+    CLIPMIND_FFMPEG_ARCHIVE="$(echo ffmpeg-*.tar.xz)" sh build_macos_ffmpeg.sh ./rebuilt
+
+The tools and libraries are under rebuilt/clipmind-ffmpeg. Use the ClipMind
+source build script with your rebuilt or modified toolchain to make a local
+app copy. On macOS changing executable files invalidates the app signature.
+The FFmpeg license permits modification and debugging of those changes.

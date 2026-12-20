@@ -271,9 +271,10 @@ GitHub installation route deliberately preserves that fix.
 This creates `dist/ClipMind.app` and `dist/ClipMind.dmg` for local use. GitHub
 releases do not distribute the app or DMG.
 
-The [desktop preview](DESKTOP_PREVIEW.md) bundles FFmpeg and starts Vision through
-an internal worker. Older source builds from v1.4.0 through v1.6.2 rejected the
-worker arguments. For stable releases use the [native CLI](../README.md#run-locally)
+The [desktop preview](DESKTOP_PREVIEW.md) builds LGPL FFmpeg and an image-only
+OpenCV from source. Install Xcode Command Line Tools and uv before building.
+The app starts Vision through an internal worker. Older source builds from
+v1.4.0 through v1.6.2 rejected the worker arguments. For stable releases use the [native CLI](../README.md#run-locally)
 for Apple Vision or [Docker](#docker) for Tesseract.
 
 ## Useful checks
