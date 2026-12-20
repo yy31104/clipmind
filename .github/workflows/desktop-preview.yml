@@ -8,6 +8,7 @@ on:
       - "scripts/build_windows_installer.py"
       - "scripts/check_installed_preview.py"
       - "clipmind/desktop.py"
+      - "clipmind/demo.py"
       - "clipmind/web/**"
       - "site/**"
       - "scripts/build_offline_demo.py"
@@ -56,11 +57,29 @@ jobs:
           $wheel = Join-Path $env:RUNNER_TEMP "uv.whl"
           Invoke-WebRequest "https://files.pythonhosted.org/packages/94/5d/f8905f9af5cd46af2a688b2246dbb5a4d95b8557eeffd7f241e037659d9e/uv-0.11.14-py3-none-win_amd64.whl" -OutFile $wheel
           python scripts/build_windows_installer.py $wheel --compiler $compiler
-      - name: Install, extract quick frames, check the ZIP and preserve the library on uninstall
+      - name: Stage Tesseract for the English slide test
+        shell: pwsh
+        run: |
+          # Hash from the WinGet UB-Mannheim.TesseractOCR 5.4.0.20240606 manifest.
+          $ocr = Join-Path $env:RUNNER_TEMP "ocr.exe"
+          $dest = Join-Path $env:RUNNER_TEMP "ocr"
+          Invoke-WebRequest "https://github.com/UB-Mannheim/tesseract/releases/download/v5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe" -OutFile $ocr
+          if ((Get-FileHash $ocr -Algorithm SHA256).Hash -ne "C885FFF6998E0608BA4BB8AB51436E1C6775C2BAFC2559A19B423E18678B60C9") {
+            throw "Unexpected OCR installer digest"
+          }
+          7z x $ocr "-o$dest" -y | Out-Null
+          if ($LASTEXITCODE) { throw "Cannot unpack the OCR fixture dependency" }
+          $exe = Get-ChildItem $dest -Recurse -Filter "tesseract.exe" | Select-Object -First 1
+          $data = Get-ChildItem $dest -Recurse -Filter "eng.traineddata" | Select-Object -First 1
+          if (!$exe -or !$data) { throw "Missing Tesseract or English data" }
+          $exe.DirectoryName >> $env:GITHUB_PATH
+          "TESSDATA_PREFIX=$($data.DirectoryName)" >> $env:GITHUB_ENV
+      - name: Check quick frames, English OCR, exports and library preservation
         shell: pwsh
         run: |
           $env:CLIPMIND_OUT = Join-Path $env:RUNNER_TEMP "test-library"
           $env:CLIPMIND_COOKIE_SOURCES = "-"
+          $env:CLIPMIND_TESSERACT_LANGUAGES = "eng"
           $env:CLIPMIND_DOUYIN_BROWSER = "0"
           $env:PYTHON_DOTENV_DISABLED = "1"
           if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
@@ -82,7 +101,7 @@ jobs:
               } catch { Start-Sleep 1 }
             }
             if (!$ready) { throw "Missing batch controls" }
-            python scripts/check_installed_preview.py --port 18519 --library "$env:CLIPMIND_OUT"
+            & "$homeDir\env\Scripts\python.exe" -I scripts/check_installed_preview.py --port 18519 --library "$env:CLIPMIND_OUT" --check-ocr
             if ($LASTEXITCODE) { throw "Media or ZIP check failed" }
             Set-Content -Path "$env:CLIPMIND_OUT\preserve.txt" -Value "keep"
           } finally {

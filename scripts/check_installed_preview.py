@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 
-def check(port: int, library: Path) -> None:
+def check(port: int, library: Path, check_ocr: bool = False) -> None:
     origin = f"http://127.0.0.1:{port}"
 
     def request(endpoint, body=None, content_type="application/octet-stream"):
@@ -23,7 +23,7 @@ def check(port: int, library: Path) -> None:
         with urlopen(req, timeout=15) as response:
             return response.read()
 
-    def verify_job(job_id):
+    def verify_job(job_id, headings=()):
         for _ in range(120):
             result = json.loads(request("/api/jobs/" + job_id))
             if result["status"] in ("done", "error", "interrupted"):
@@ -35,11 +35,21 @@ def check(port: int, library: Path) -> None:
         with zipfile.ZipFile(BytesIO(archive)) as pack:
             assert pack.testzip() is None
             manifest = json.loads(pack.read(job_id + "/manifest.json"))
+            assert manifest["completeness"]["transcript"] == "skipped"
+            assert not any(name.endswith((".mp4", ".wav")) for name in pack.namelist())
+            if headings:
+                assert manifest["configuration"]["outputs"] == ["ocr"]
+                assert manifest["completeness"]["ocr"] == "complete", manifest["diagnostics"]
+                records = pack.read(job_id + "/ocr.jsonl").splitlines()
+                text = " ".join(json.loads(record)["text"] for record in records).upper()
+                missing = [word for word in headings if word not in text]
+                assert not missing, (missing, text)
+                print(f"Found all {len(headings)} slide keywords in the screen-text ZIP.")
+                return
             assert manifest["configuration"]["outputs"] == ["frames"]
-            assert manifest["completeness"]["ocr"] == manifest["completeness"]["transcript"] == "skipped"
+            assert manifest["completeness"]["ocr"] == "skipped"
             frames = [name for name in pack.namelist() if name.endswith(".jpg")]
             assert 0 < len(frames) == manifest["counts"]["preview_visual_states"] <= 24
-            assert not any(name.endswith((".mp4", ".wav")) for name in pack.namelist())
             print(f"Extracted {len(frames)} images. ZIP checked. No temporary media remained.")
 
     if json.loads(request("/api/jobs?summary=true"))["jobs"]:
@@ -72,10 +82,20 @@ def check(port: int, library: Path) -> None:
                 thread.join(5)
         assert path.read_bytes() == body
 
+        if check_ocr:
+            from clipmind.demo import SLIDES, build_sample_video
+            slide_video = build_sample_video(Path(work) / "Teacher's first lesson")
+            slides = json.loads(request(
+                "/api/uploads?filename=slides.mp4&outputs=ocr&temporary=true",
+                slide_video.read_bytes(),
+            ))
+            verify_job(slides["id"], [title.split()[0] for title, _ in SLIDES])
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--library", type=Path, required=True)
+    parser.add_argument("--check-ocr", action="store_true", help="Run with the installed ClipMind interpreter")
     args = parser.parse_args()
-    check(args.port, args.library)
+    check(args.port, args.library, args.check_ocr)

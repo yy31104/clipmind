@@ -18,7 +18,7 @@ To reproduce the build, use Python 3.12, Git and NSIS 3 with `makensis` on PATH.
 python scripts/build_windows_installer.py uv.whl
 ```
 
-The builder checks the wheel's SHA-256, includes the uv license files and stages tracked application sources only. [Windows CI](../.github/workflows/desktop-preview.yml) exercises silent setup, starts the installed server, extracts quick frames from a six-second upload and a direct link to the same fixture, checks both ZIPs and uninstalls while preserving a library marker. It supplies FFmpeg separately. SmartScreen, interactive WinGet prompts, GPU support and Windows recognition quality still need a clean desktop trial.
+The builder checks the wheel's SHA-256, includes the uv license files and stages tracked application sources only. [Windows CI](../.github/workflows/desktop-preview.yml) exercises silent setup, starts the installed server, extracts quick frames from a six-second upload and a direct link to the same fixture, checks both ZIPs and uninstalls while preserving a library marker. The runner supplies FFmpeg and [Tesseract](https://github.com/microsoft/winget-pkgs/blob/master/manifests/u/UB-Mannheim/TesseractOCR/5.4.0.20240606/UB-Mannheim.TesseractOCR.installer.yaml) separately and checks for four English keywords in an OCR-only ZIP. SmartScreen, interactive WinGet prompts, GPU support, Windows speech and multilingual OCR still need a clean desktop trial.
 
 ## Other distribution experiments
 
