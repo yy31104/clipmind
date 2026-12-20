@@ -1,6 +1,7 @@
 import asyncio
 import json
 import tempfile
+import threading
 import unittest
 from contextlib import ExitStack
 from pathlib import Path
@@ -198,6 +199,54 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
         timeline = [json.loads(line) for line in (self.workdir / "visual_timeline.jsonl").read_text(encoding="utf-8").splitlines()]
         self.assertEqual(timeline[0]["scene_id"], "scene-00001")
         self.assertEqual(timeline[0]["file"], "visual_states/all/00-00-00000.jpg")
+
+    async def test_quick_dedupe_and_preview_leave_the_service_responsive(self) -> None:
+        main_thread = threading.get_ident()
+        calls = []
+
+        def dedupe(frames, **kwargs):
+            calls.append(("dedupe", threading.get_ident()))
+            return frames
+
+        def select(frames, **kwargs):
+            calls.append(("preview", threading.get_ident()))
+            return frames
+
+        with self.patched_pipeline(dedupe=dedupe, select_content=select):
+            for selection in (["frames"], ["ocr", "frames"]):
+                await pipeline.process("file", self.workdir, self.pools(), lambda *args: None,
+                                       options={"outputs": selection})
+        self.assertEqual([name for name, _ in calls], ["dedupe", "dedupe", "preview"])
+        self.assertNotIn(main_thread, [thread for _, thread in calls])
+
+    async def test_cancel_during_frame_work_waits_before_removing_samples(self) -> None:
+        loop = asyncio.get_running_loop()
+        started = asyncio.Event()
+        release = threading.Event()
+        observations = []
+
+        def dedupe(frames, **kwargs):
+            loop.call_soon_threadsafe(started.set)
+            if release.wait(timeout=3):
+                observations.append(frames[0].path.exists())
+            return frames
+
+        with self.patched_pipeline(dedupe=dedupe):
+            task = asyncio.create_task(pipeline.process(
+                "file", self.workdir, self.pools(), lambda *args: None, options={"outputs": ["frames"]}
+            ))
+            try:
+                await asyncio.wait_for(started.wait(), timeout=2)
+                for _ in range(2):
+                    task.cancel()
+                    await asyncio.sleep(0)
+                self.assertFalse(task.done())
+            finally:
+                release.set()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+        self.assertEqual(observations, [True])
+        self.assertFalse(self.sample_path.exists())
 
     async def test_speech_and_vision_overlap_and_join_before_the_pack(self) -> None:
         speech_started = asyncio.Event()

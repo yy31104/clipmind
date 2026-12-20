@@ -31,7 +31,7 @@ TOOLS = [
                 "outputs": {
                     "type": "array", "items": {"type": "string", "enum": list(ALL)},
                     "uniqueItems": True, "minItems": 1,
-                    "description": "Speech, screen text with source images, or frames. Frames without OCR are limited to 24.",
+                    "description": "Speech, screen text with source images, or frames. With OCR off, the frame budget grows with duration (24 to 720).",
                 },
                 "serial": {"type": "boolean", "default": False},
                 "reprocess": {"type": "boolean", "default": False},

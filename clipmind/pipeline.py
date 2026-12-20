@@ -8,6 +8,7 @@ import asyncio
 import shutil
 import time
 from dataclasses import dataclass, field, replace
+from functools import partial
 from pathlib import Path
 from urllib.parse import quote
 
@@ -82,6 +83,33 @@ def cleanup_temporary(workdir: Path, keep_source: bool = False) -> None:
             pass
 
 
+async def _frame_work(function, *args, **kwargs):
+    """Keep long image scans off the server loop and join before file cleanup."""
+    loop = asyncio.get_running_loop()
+    work = loop.run_in_executor(None, partial(function, *args, **kwargs))
+    try:
+        return await asyncio.shield(work)
+    except asyncio.CancelledError:
+        # A cancelled await cannot stop the native reader. Keep its input files
+        # alive even if a second cancellation arrives during shutdown.
+        while not work.done():
+            try:
+                await asyncio.wait({work})
+            except asyncio.CancelledError:
+                continue
+        if not work.cancelled():
+            work.exception()
+        raise
+
+
+def _select_preview(canonical, spoken, include_frames):
+    # These measurements never decide which source images are retained.
+    visual_states.annotate_transcript_alignment(canonical, spoken)
+    visual_states.annotate_structure(canonical, spoken_intervals=spoken)
+    visual_states.annotate_change_kinds(canonical)
+    return visual_content.select_content_frames(canonical, spoken_intervals=spoken) if include_frames else []
+
+
 async def process(
     url: str,
     workdir: Path,
@@ -126,7 +154,7 @@ async def process(
         stage_started = time.perf_counter()
         fps = config.sample_fps
         if compact:
-            fps = min(fps, 0.5, 240 / max(1.0, item.duration))
+            fps = outputs.quick_sample_fps(item.duration, fps)
         candidates = await media.sample_frames(
             item.video_path,
             workdir / "samples",
@@ -134,9 +162,12 @@ async def process(
             width=config.sample_width,
         ) if sample else []
         source_samples = [(frame.timestamp, frame.path) for frame in candidates]
-        unique = media.dedupe(candidates, threshold=config.dedupe_threshold)
+        unique = []
+        if candidates:
+            async with pools.ocr:
+                unique = await _frame_work(media.dedupe, candidates, threshold=config.dedupe_threshold)
         if compact:
-            unique = outputs.compact_frames(unique)
+            unique = outputs.compact_frames(unique, outputs.quick_frame_limit(item.duration))
         estimate = preflight.estimate(
             item.duration,
             candidates,
@@ -229,15 +260,11 @@ async def process(
             (segment.start, segment.end, segment.text)
             for segment in transcript.segments
         )
-        # Measured on canonical states, never used to decide canonical
-        # membership: an ASR or OCR slip must not be able to delete evidence.
         selected = canonical if compact else []
         if read_text:
-            visual_states.annotate_transcript_alignment(canonical, spoken)
-            visual_states.annotate_structure(canonical, spoken_intervals=spoken)
-            visual_states.annotate_change_kinds(canonical)
-            if "frames" in wanted:
-                selected = visual_content.select_content_frames(canonical, spoken_intervals=spoken)
+            report("analysing", base + STAGES[2][1] * 0.8, "Organizing screen changes")
+            async with pools.ocr:
+                selected = await _frame_work(_select_preview, canonical, spoken, "frames" in wanted)
         preview_dir = workdir / "visual_states" / "preview"
         if compact:
             preview_dir.mkdir(parents=True, exist_ok=True)
@@ -249,7 +276,7 @@ async def process(
         ranked = False
         if read_text:
             async with pools.ocr:
-                ranked = await asyncio.to_thread(
+                ranked = await _frame_work(
                     screen_rank.annotate_information_boundaries, canonical, item.duration,
                 )
         timings.update(
@@ -273,7 +300,7 @@ async def process(
             preflight_result=estimate.public(),
             outputs=wanted,
             effective_fps=fps if sample else 0,
-            preview_algorithm=("compact-24" if compact else visual_content.CONTENT_ALGORITHM)
+            preview_algorithm=(outputs.QUICK_ALGORITHM if compact else visual_content.CONTENT_ALGORITHM)
                               if "frames" in wanted else "skipped",
             boundary_algorithm=(screen_rank.ALGORITHM if ranked
                                 else visual_states.INFORMATION_BOUNDARY_ALGORITHM),

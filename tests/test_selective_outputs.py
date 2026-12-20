@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from clipmind import evidence, pipeline, server
+from clipmind import evidence, outputs, pipeline, server
 from clipmind.asr import Segment, Transcript
 from clipmind.fetch import Media
 from clipmind.index import EvidenceIndex
@@ -67,6 +67,73 @@ class OutputTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(pack["completeness"]["ocr"], "skipped")
         self.assertEqual(pack["completeness"]["transcript"], "skipped")
         self.assertEqual(pack["configuration"]["preflight"]["estimated_ocr_seconds"], 0)
+
+    async def test_quick_frames_keep_every_distinct_slide_when_they_fit(self):
+        store = JobStore(self.root)
+        frames = []
+        for i in range(65):
+            image = self.root / f"{i}.jpg"
+            image.write_bytes(b"image")
+            frames.append(Frame(14 * i, i, image))
+        item = Media(self.root / "source.mp4", {"duration": 960, "title": "Lecture"})
+        with (patch.object(pipeline, "fetch", return_value=item),
+              patch.object(pipeline.media, "sample_frames", return_value=frames) as sample,
+              patch.object(pipeline.media, "extract_audio", side_effect=AssertionError),
+              patch.object(pipeline.visual_states, "annotate", side_effect=AssertionError)):
+            await pipeline.process("file", self.root, store.pools, lambda *args: None,
+                                   providers=store.providers, options={"outputs": ["frames"]})
+        sample.assert_awaited_once()
+        self.assertAlmostEqual(sample.await_args.kwargs["fps"], 0.25)
+        pack = evidence.load_complete_pack(self.root)
+        self.assertEqual(pack["counts"]["preview_visual_states"], 65)
+        self.assertEqual(pack["counts"]["canonical_visual_states"], 65)
+        self.assertEqual(pack["configuration"]["preview_algorithm"], outputs.QUICK_ALGORITHM)
+        self.assertEqual(pack["completeness"]["ocr"], "skipped")
+        self.assertEqual(len(list((self.root / "visual_states").rglob("*.jpg"))), 65)
+
+    def test_quick_budget_scales_and_caps_dense_video(self):
+        for seconds, cap in [(0, 24), (90, 24), (240, 24), (241, 25), (960, 96),
+                             (3600, 360), (36000, 720)]:
+            self.assertEqual(outputs.quick_frame_limit(seconds), cap)
+        for seconds in (60, 960, 3600, 36000):
+            rate = outputs.quick_sample_fps(seconds, 2)
+            self.assertLessEqual(rate, 0.5)
+            self.assertLessEqual(seconds * rate, 1440)
+            self.assertLessEqual(outputs.quick_sample_fps(seconds, 0.05), 0.05)
+        self.assertGreater(outputs.quick_sample_fps(3600, 2) * 3600, 240)
+        for bad_duration in (float("nan"), float("inf"), -1):
+            self.assertEqual(outputs.quick_frame_limit(bad_duration), 24)
+            self.assertEqual(outputs.quick_sample_fps(bad_duration, 2), 0.5)
+        dense = [Frame(i, i, self.root / f"{i}.jpg") for i in range(901)]
+        with self.assertRaises(ValueError):
+            outputs.compact_frames(dense, 1)
+        for cap in (24, 96, 720):
+            kept = outputs.compact_frames(dense, cap)
+            times = [frame.timestamp for frame in kept]
+            self.assertEqual(len(kept), cap)
+            self.assertEqual(times, sorted(set(times)))
+            self.assertEqual((times[0], times[-1]), (0, 900))
+            self.assertEqual(outputs.compact_frames(dense[:cap], cap), dense[:cap])
+
+    async def test_old_24_frame_pack_remains_readable_but_is_not_reused(self):
+        store = JobStore(self.root)
+        url = "https://youtu.be/dZ8P7zevuGw"
+        for wanted in (["frames"], ["speech", "frames"]):
+            with patch.object(server, "store", store), patch.object(store, "_schedule"):
+                batch = await server.submit(server.SubmitBody(text=url, outputs=wanted))
+            job = store.jobs[batch["jobs"][0]["id"]]
+            job.status = "done"
+            folder = make_complete_pack(self.root / "cached", name=job.id)
+            store.workdir = lambda name: self.root / "cached" / name
+            manifest = folder / "manifest.json"
+            pack = json.loads(manifest.read_text())
+            pack["configuration"].update(outputs=wanted, preview_algorithm="compact-24")
+            manifest.write_text(json.dumps(pack))
+            self.assertEqual(evidence.load_complete_pack(folder)["status"], "complete")
+            self.assertIsNone(store.reusable(url, outputs=wanted))
+            pack["configuration"]["preview_algorithm"] = outputs.QUICK_ALGORITHM
+            manifest.write_text(json.dumps(pack))
+            self.assertIs(store.reusable(url, outputs=wanted), job)
 
     async def test_mixed_batch_and_reuse(self):
         store = JobStore(self.root)

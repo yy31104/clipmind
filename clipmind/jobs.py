@@ -14,7 +14,7 @@ from . import acquisition, evidence
 from .config import OUT_DIR, Settings, settings
 from .links import cache_identity, source_id_from_url
 from .index import EvidenceIndex
-from .outputs import selected
+from .outputs import QUICK_ALGORITHM, selected
 from .pipeline import Pools, cleanup_temporary, process
 from .providers import ProviderBundle, default_providers
 from .sources.identity import allows_source_reuse
@@ -250,8 +250,9 @@ class JobStore:
             key=lambda job: job.finished_at or 0,
             reverse=True,
         )
+        wanted = selected(outputs)
         for job in candidates:
-            if selected(job.options.get("outputs")) != selected(outputs):
+            if selected(job.options.get("outputs")) != wanted:
                 continue
             media_id = str((job.result or {}).get("id") or "")
             try:
@@ -274,7 +275,10 @@ class JobStore:
                 config = manifest.get("configuration", {})
                 if not isinstance(config, dict) or "compact" in config:
                     continue
-                if "outputs" in config and selected(config["outputs"]) != selected(outputs):
+                if "outputs" in config and selected(config["outputs"]) != wanted:
+                    continue
+                if ("frames" in wanted and "ocr" not in wanted
+                        and config.get("preview_algorithm") != QUICK_ALGORITHM):
                     continue
             except (evidence.EvidencePackError, ValueError):
                 continue

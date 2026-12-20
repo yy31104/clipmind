@@ -38,6 +38,53 @@ We repeated the comparison in four pairs, switching which build ran first in eac
 
 The browser now fetches a cover and counts for each card. The detail view requests the full job only when opened. Run `python -m scripts.measure_product --listing` to serialize 24 synthetic jobs with 400 states each. The [summary measurement](data/timestamp-search/listing-v14.json) used 11,559 bytes of JSON instead of 2,759,583. Peak Python allocations during serialization fell from 5,538,392 to 34,857 bytes. This covers serialization alone. [Earlier run](data/timestamp-search/library-cards.json)
 
+## Quick frames on a 16-minute talk
+
+Quick frames captured **23 of 23 distinct labeled pages**, up from **15 of 23**.
+Counting repeat visits, coverage rose from **16/25 to 24/25**. The title
+flashed back for one second at 15:01 between two samples. Both runs missed it.
+
+| Same local input, frames only | Samples | Saved JPEGs | JPEG bytes |
+| --- | ---: | ---: | ---: |
+| Fixed cap of 24 (`44aa0cc`) | 240 | 24 | 381,727 |
+| Duration-based cap of 97 | 240 | 63 | 1,033,060 |
+
+This is a development check of page presence, not change detection within
+one second. Both runs skipped OCR and speech. The deduplicator kept 63
+states, including some speaker views and near-duplicates. Keeping them
+all used more disk space.
+
+[Source](https://commons.wikimedia.org/wiki/File:OSMxWikidata_COSCUP_2020_04.webm)
+by Mok, Wikidata Taiwan, COSCUP 2020, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The existing [annotations](data/v140-holdout-labels.json) mark 25 slide visits
+in `coscup2020-python`, including a second visit to the title and closing slides.
+We counted image timestamps from each onset up to the next, excluding the
+blank projector at 47–49 s and the desktop from 933 s. We also checked
+the retained frames against a contact sheet. This does not measure text legibility.
+Use `python scripts/check_quick_frames.py BEFORE_PACK AFTER_PACK` with
+frames-only packs from the [same input](data/quick-frames-coscup.json).
+The script checks its SHA-256 against the label file.
+
+### Waiting for a long job
+
+The first full run from the mounted Mac app stopped when a progress request
+exceeded the test client's ten-second timeout. The next run allowed the
+request to finish. Preview selection took 10.52 s and held up the server.
+Deduplication and preview analysis now run off the server loop. Cancellation
+waits for readers to finish before deleting their input files.
+
+| Same COSCUP upload | Wall time | Slowest job status request | Status requests |
+| --- | ---: | ---: | ---: |
+| Full, synchronous preview | 73.63 s | 10.226 s | 62 |
+| Full, background preview | 77.02 s | 0.3093 s | 77 |
+| Quick frames, background deduplication | 7.16 s | 0.0088 s | 8 |
+
+Both full runs kept the same 221 image timestamps, 221 OCR records and 305
+speech segments. We measured one completed run per row on an M4 Pro.
+The later build also disabled two optional OpenCV build dependencies.
+The interface responded sooner but total extraction time did not improve.
+[Per-request times and timestamp checksums](data/coscup-desktop.json)
+
 ## Public links
 
 A Chrome batch on macOS with yt-dlp 2026.8.19 and browser cookies disabled produced three ZIPs in 4.61 seconds. The input was two public direct links, a duplicate of the first link and a temporary upload of the local sample deck. The repeat produced no extra job. Each run used **Quick frames** and **Process one video at a time**. [Both runs](data/timestamp-search/public-links.json)

@@ -41,7 +41,10 @@ not run is `unavailable`. Empty JSONL files keep the directory layout stable.
 
 - Without speech, transcript, word timing and diarization are skipped.
 - Speech alone skips frame sampling. With OCR off, quick frames use a lower
-  sample rate and retain at most 24 images. A quick timeline reports
+  sample rate. The budget is six images per minute rounded up, with a minimum
+  budget of 24 and a maximum of 720. It keeps all deduplicated frames that fit.
+  Above the limit it keeps both ends and picks stable frames across the middle.
+  A quick timeline reports
   `visual_states: "compact"`, sets each `ocr_ref` to null and points
   `preview_file` to the same JPEG as `file`.
 - Screen text keeps images for checking OCR. Leaving keyframes off disables
