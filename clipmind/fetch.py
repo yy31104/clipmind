@@ -91,6 +91,11 @@ _RANK = {code: index for index, code in enumerate(_RANKED_CODES)}
 
 
 def _message_for(code: str, platform: str) -> tuple[str, str]:
+    if code == "link_unavailable" and platform == "web":
+        return (
+            "ClipMind couldn’t find an accessible recording at this address.",
+            "Try a direct link to a video or audio file, or choose a local recording.",
+        )
     return {
         "live_stream_unsupported": (
             "This is a live or scheduled stream, not a finished video.",

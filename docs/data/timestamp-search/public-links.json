@@ -1,0 +1,142 @@
+{
+  "commit": "8e80a8623eab570baf740cabb27e7421aeb9d3be",
+  "yt_dlp": "2026.8.19",
+  "test": "Preview server and Chrome on macOS, one occurrence of the first URL repeated. Serial quick frames, one temporary local upload. No browser cookies.",
+  "source_license": "CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+  "direct": {
+    "fixtures": [
+      [
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html",
+        "MDN"
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/7/74/Elephant.webm",
+        "https://commons.wikimedia.org/wiki/File:Elephant.webm",
+        "OJjnr / Wikimedia Commons"
+      ]
+    ],
+    "mode": "frames",
+    "cookie_sources": "-",
+    "jobs": [
+      {
+        "input": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "status": "done",
+        "error_code": null,
+        "serial": true,
+        "duration_s": 5.055,
+        "residual_media": 0,
+        "leftover_workdirs": [],
+        "images": 3,
+        "zip_ok": true,
+        "outputs": [
+          "frames"
+        ],
+        "asr": "skipped",
+        "ocr": "skipped"
+      },
+      {
+        "input": "https://upload.wikimedia.org/wikipedia/commons/7/74/Elephant.webm",
+        "status": "done",
+        "error_code": null,
+        "serial": true,
+        "duration_s": 6.6,
+        "residual_media": 0,
+        "leftover_workdirs": [],
+        "images": 3,
+        "zip_ok": true,
+        "outputs": [
+          "frames"
+        ],
+        "asr": "skipped",
+        "ocr": "skipped"
+      },
+      {
+        "input": "local slide fixture",
+        "status": "done",
+        "error_code": null,
+        "serial": true,
+        "duration_s": 7.466667,
+        "residual_media": 0,
+        "leftover_workdirs": [],
+        "images": 4,
+        "zip_ok": true,
+        "outputs": [
+          "frames"
+        ],
+        "asr": "skipped",
+        "ocr": "skipped"
+      }
+    ],
+    "seconds": 4.607,
+    "original_unchanged": true,
+    "persisted_uploads": false,
+    "temporary_library_removed": true,
+    "passed": true
+  },
+  "pages": {
+    "fixtures": [
+      [
+        "https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html",
+        "https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html",
+        "MDN"
+      ],
+      [
+        "https://commons.wikimedia.org/wiki/File:Elephant.webm",
+        "https://commons.wikimedia.org/wiki/File:Elephant.webm",
+        "OJjnr / Wikimedia Commons"
+      ]
+    ],
+    "mode": "frames",
+    "cookie_sources": "-",
+    "jobs": [
+      {
+        "input": "https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html",
+        "status": "error",
+        "error_code": "link_unavailable",
+        "serial": true,
+        "duration_s": null,
+        "residual_media": 0,
+        "leftover_workdirs": []
+      },
+      {
+        "input": "https://commons.wikimedia.org/wiki/File:Elephant.webm",
+        "status": "done",
+        "error_code": null,
+        "serial": true,
+        "duration_s": 6.6000000000000005,
+        "residual_media": 0,
+        "leftover_workdirs": [],
+        "images": 3,
+        "zip_ok": true,
+        "outputs": [
+          "frames"
+        ],
+        "asr": "skipped",
+        "ocr": "skipped"
+      },
+      {
+        "input": "local slide fixture",
+        "status": "done",
+        "error_code": null,
+        "serial": true,
+        "duration_s": 7.466667,
+        "residual_media": 0,
+        "leftover_workdirs": [],
+        "images": 4,
+        "zip_ok": true,
+        "outputs": [
+          "frames"
+        ],
+        "asr": "skipped",
+        "ocr": "skipped"
+      }
+    ],
+    "seconds": 4.583,
+    "original_unchanged": true,
+    "persisted_uploads": false,
+    "temporary_library_removed": true,
+    "passed": false
+  },
+  "page_diagnostic": "yt-dlp reported Unsupported URL on the MDN HTML example. The other jobs finished."
+}

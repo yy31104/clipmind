@@ -40,6 +40,8 @@ For files, check **Discard upload copies after processing** to avoid keeping a s
 
 Choose **Extract**. Files transfer one at a time to the local service. A failed transfer stays in the file list. For audio files choose **Transcript only**.
 
+For a small public example, try [MDN’s flower clip](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4) and [OJjnr’s elephant video on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elephant.webm) with **Quick frames**. Paste the actual link addresses on separate lines. The [live checks](PRODUCT_MEASUREMENTS.md#public-links) include a page that did not work. Set `CLIPMIND_COOKIE_SOURCES=-` before starting the server to try these without browser cookies.
+
 YouTube, Douyin and local files have dedicated adapters. Other HTTP(S) links use yt-dlp. A site can require a login or refuse access. Playlists and live streams are outside this workflow. [Sources](PLATFORMS.md) · [Cookies and privacy](PRIVACY.md)
 
 ## Search and take notes

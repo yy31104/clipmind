@@ -38,6 +38,18 @@ We repeated the comparison in four pairs, switching which build ran first in eac
 
 The browser now fetches a cover and counts for each card. The detail view requests the full job only when opened. Run `python -m scripts.measure_product --listing` to serialize 24 synthetic jobs with 400 states each. The [summary measurement](data/timestamp-search/listing-v14.json) used 11,559 bytes of JSON instead of 2,759,583. Peak Python allocations during serialization fell from 5,538,392 to 34,857 bytes. This covers serialization alone. [Earlier run](data/timestamp-search/library-cards.json)
 
+## Public links
+
+A Chrome batch on macOS with yt-dlp 2026.8.19 and browser cookies disabled produced three ZIPs in 4.61 seconds. The input was two public direct links, a duplicate of the first link and a temporary upload of the local sample deck. The repeat produced no extra job. Each run used **Quick frames** and **Process one video at a time**. [Both runs](data/timestamp-search/public-links.json)
+
+| Input | Direct file | Page URL for the same clip |
+| --- | --- | --- |
+| [MDN flower MP4](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4) | 3 images | [HTML example](https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html) failed with `link_unavailable` |
+| [OJjnr’s Elephant WebM](https://upload.wikimedia.org/wikipedia/commons/7/74/Elephant.webm) | 3 images | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elephant.webm) produced 3 images |
+| Local sample upload | 4 images | 4 images |
+
+The page run changed only the two links. yt-dlp reported an unsupported URL for the MDN code example. The other jobs finished. Both batches left the local file intact and no temporary media in the job directories. The two public clips are [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The checks cover acquisition and ZIP integrity. They skip transcription and OCR and do not establish platform-wide support.
+
 ## How much work do the checkboxes skip?
 
 One 22.4-second generated clip, four repeating slides and local synthesized English speech. Each row used a fresh Python process on the same Mac, with cached model files and default MLX Whisper and Apple Vision. Runs are listed in order.

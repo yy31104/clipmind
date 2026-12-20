@@ -8,6 +8,14 @@ from clipmind.config import Settings
 
 
 class FetchErrorTests(unittest.TestCase):
+    def test_generic_page_failure_suggests_a_direct_video_or_file(self) -> None:
+        error = fetch._fetch_error(["ERROR: Unsupported URL: https://example.org/demo"], platform="web")
+        self.assertEqual(error.code, "link_unavailable")
+        self.assertNotIn("expired", error.user_message)
+        self.assertIn("direct", error.action)
+        self.assertIn("local", error.action)
+        self.assertNotIn("example.org", error.user_message + error.action)
+
     def test_fresh_cookie_failure_is_safe_and_actionable(self) -> None:
         error = fetch._fetch_error(
             [
