@@ -21,6 +21,7 @@ from clipmind.outputs import ALL
 from clipmind.sdk import EvidencePack, PackLibrary
 from clipmind.index import EvidenceIndex
 from tests.pack_fixture import make_complete_pack
+from scripts.rebuild_preview import rebuild
 
 
 class SelectionMatrixTests(unittest.IsolatedAsyncioTestCase):
@@ -63,7 +64,22 @@ class SelectionMatrixTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue((pack / frame["file"]).is_file())
         return EvidencePack.open(pack)
 
+    async def test_partial_packs_require_their_selection_and_cannot_be_rebuilt_as_full(self):
+        pack = await self.build(("frames",))
+        self.assertEqual(pack.manifest["schema"]["version"], "1.4.0")
+        before = {p: p.read_bytes() for p in pack.root.rglob("*") if p.is_file()}
+        with self.assertRaisesRegex(evidence.EvidencePackError, "selection"):
+            rebuild(pack.root, refresh_ocr=True)
+        self.assertEqual(before, {p: p.read_bytes() for p in pack.root.rglob("*") if p.is_file()})
+        for selection in (None, [], ["ocr"], ["frames", "frames"], ["video"]):
+            pack.manifest["configuration"]["outputs"] = selection
+            (pack.root / "manifest.json").write_text(json.dumps(pack.manifest), encoding="utf-8")
+            with self.assertRaises(evidence.EvidencePackError):
+                EvidencePack.open(pack.root)
+
     async def test_all_seven_selections_and_three_archive_profiles(self):
+        schema = json.loads((Path(__file__).parents[1] / "schemas/evidence-pack-v1.schema.json")
+                            .read_text(encoding="utf-8"))["properties"]
         for size in range(1, len(ALL) + 1):
             for outputs in itertools.combinations(ALL, size):
                 with self.subTest(outputs=outputs):
@@ -78,6 +94,14 @@ class SelectionMatrixTests(unittest.IsolatedAsyncioTestCase):
                             def read(name):
                                 return archive.read(f"{pack.id}/{name}")
                             manifest = json.loads(read("manifest.json"))
+                            version = "1.3.0" if outputs == ALL else "1.4.0"
+                            self.assertEqual(manifest["schema"]["version"], version)
+                            self.assertIn(version, schema["schema"]["properties"]["version"]["enum"])
+                            self.assertIn(f"clipmind-evidence-pack@{version}", read("evidence.md").decode())
+                            for kind, status in manifest["completeness"].items():
+                                self.assertIn(status, schema["completeness"]["properties"][kind]["enum"])
+                            if outputs != ALL:
+                                self.assertEqual(manifest["configuration"]["outputs"], list(outputs))
                             rows = [json.loads(row) for row in read("visual_timeline.jsonl").splitlines()]
                             images = [p for p in archive.namelist() if p.endswith(".jpg")]
                             if profile == "text":

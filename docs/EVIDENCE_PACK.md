@@ -22,14 +22,34 @@ The machine-readable manifest schema lives at
 }
 ```
 
-The current writer emits `1.3.0`. Readers accept `1.0.0`, `1.1.0`, `1.2.0`, and
-`1.3.0`; every v1 minor has been additive. Missing newer fields mean “not
-recorded by that writer,” not zero and not an inferred value. Unknown versions,
-invalid manifests, or missing required artifacts are rejected.
+Full extractions still use `1.3.0`. Selective extractions use `1.4.0` so readers
+that require one OCR row per image can reject them safely. This preview reads
+all five v1 formats from `1.0.0` to `1.4.0`. ClipMind v1.6.2 reads through
+`1.3.0`. Missing fields in an old pack mean the writer did not record them.
+Unknown versions and missing required artifacts are rejected.
 
 A partial directory is never a cache hit, library item, search result, SDK pack,
 or MCP resource. Structural completion does not imply that every source
 modality was available; modality completeness is explicit in the manifest.
+
+## Selective extractions
+
+In `1.4.0`, `configuration.outputs` lists the selected channels in order
+(`speech`, `ocr`, `frames`). Choosing all three uses the existing full format.
+`skipped` means the user left a channel off. A requested channel that could
+not run is `unavailable`. Empty JSONL files keep the directory layout stable.
+
+- Without speech, transcript, word timing and diarization are skipped.
+- Speech alone skips frame sampling. With OCR off, quick frames use a lower
+  sample rate and retain at most 24 images. A quick timeline reports
+  `visual_states: "compact"`, sets each `ocr_ref` to null and points
+  `preview_file` to the same JPEG as `file`.
+- Screen text keeps images for checking OCR. Leaving keyframes off disables
+  the separate reading preview. The full ZIP includes the retained images.
+- A compact or text-only export is a derivative. Its `configuration.compact`
+  records the parent and image policy. Exporting never changes the source.
+- The full-pack preview repair script refuses a selective pack to avoid
+  overwriting the selection. Reprocess the video for a different selection.
 
 ## Layout
 
