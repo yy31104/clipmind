@@ -10,13 +10,15 @@ from .asr import Segment, Transcript
 from .config import Settings, settings
 from .fetch import Media
 from .media import Frame
+from .outputs import ALL, selected
 from .visual_states import INFORMATION_BOUNDARY_ALGORITHM, PREVIEW_ALGORITHM, BuildGroup, ScrollGroup
 
 SCHEMA_NAME = "clipmind-evidence-pack"
 SCHEMA_VERSION = "1.3.0"
+SELECTIVE_SCHEMA_VERSION = "1.4.0"
 # Every v1 minor has been additive. Older packs remain readable; fields added
 # later are never synthesized because that would fabricate source evidence.
-READABLE_SCHEMA_VERSIONS = frozenset({"1.0.0", "1.1.0", "1.2.0", "1.3.0"})
+READABLE_SCHEMA_VERSIONS = frozenset({"1.0.0", "1.1.0", "1.2.0", SCHEMA_VERSION, SELECTIVE_SCHEMA_VERSION})
 PACK_ARTIFACTS = (
     "source.json",
     "job.json",
@@ -41,13 +43,36 @@ def load_complete_pack(dest: Path) -> dict:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise EvidencePackError("missing or invalid manifest.json") from exc
-    schema = manifest.get("schema") or {}
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("schema"), dict):
+        raise EvidencePackError("missing or invalid manifest schema")
+    schema = manifest["schema"]
     if (
         schema.get("name") != SCHEMA_NAME
-        or schema.get("version") not in READABLE_SCHEMA_VERSIONS
+        or not isinstance(schema.get("version"), str)
+        or schema["version"] not in READABLE_SCHEMA_VERSIONS
         or manifest.get("status") != "complete"
     ):
         raise EvidencePackError("unsupported or incomplete Evidence Pack")
+    if schema["version"] == SELECTIVE_SCHEMA_VERSION:
+        config = manifest.get("configuration")
+        outputs = config.get("outputs") if isinstance(config, dict) else None
+        status = manifest.get("completeness")
+        try:
+            wanted = selected(outputs)
+        except ValueError as exc:
+            raise EvidencePackError("invalid output selection") from exc
+        if not isinstance(status, dict) or outputs != list(wanted) or wanted == ALL:
+            raise EvidencePackError("missing or invalid output selection")
+        for key in ("transcript", "word_timing", "speaker_diarization", "ocr"):
+            skip = ("ocr" if key == "ocr" else "speech") not in wanted
+            if key not in status or (status[key] == "skipped") != skip:
+                raise EvidencePackError("inconsistent output selection")
+        visual = status.get("visual_states")
+        allowed = ("complete", "complete_with_warnings") if "ocr" in wanted else (
+            ("compact", "skipped") if "frames" in wanted else ("skipped",)
+        )
+        if visual not in allowed:
+            raise EvidencePackError("inconsistent visual selection")
     missing = [artifact for artifact in PACK_ARTIFACTS if not (dest / artifact).exists()]
     if missing:
         raise EvidencePackError(f"Evidence Pack is missing: {', '.join(missing)}")
@@ -237,14 +262,18 @@ def evidence_markdown(
     frames: list[Frame],
     transcript: Transcript,
     dest: Path,
+    *,
+    outputs: tuple[str, ...] = ALL,
 ) -> str:
+    version = SCHEMA_VERSION if outputs == ALL else SELECTIVE_SCHEMA_VERSION
     lines = [
         f"# Evidence — {item.title}",
         "",
         f"- Source: {item.webpage_url or '-'}",
         f"- Uploader: {item.uploader or '-'}",
         f"- Duration: {_timestamp(item.duration)}",
-        f"- Schema: `{SCHEMA_NAME}@{SCHEMA_VERSION}`",
+        f"- Schema: `{SCHEMA_NAME}@{version}`",
+        *([f"- Requested outputs: {', '.join(outputs)}"] if outputs != ALL else []),
         "",
         "> This view preserves source evidence in time order. It does not decide what is important.",
         "",
@@ -312,8 +341,11 @@ def write_pack(
     preflight_result: dict | None = None,
     preview_algorithm: str = PREVIEW_ALGORITHM,
     boundary_algorithm: str = INFORMATION_BOUNDARY_ALGORITHM,
+    outputs: tuple[str, ...] = ALL,
+    effective_fps: float | None = None,
 ) -> dict:
     """Write every canonical artifact, with manifest.json written last."""
+    outputs = selected(outputs)
     dest.mkdir(parents=True, exist_ok=True)
     canonical = sorted(
         visual_states, key=lambda frame: (frame.timestamp, frame.index)
@@ -322,7 +354,7 @@ def write_pack(
         visual_preview, key=lambda frame: (frame.timestamp, frame.index)
     )
     transcript_records = _transcript_records(transcript)
-    ocr_records = _ocr_records(canonical)
+    ocr_records = _ocr_records(canonical) if "ocr" in outputs else []
     timeline_records = _timeline_records(
         canonical,
         preview,
@@ -343,6 +375,9 @@ def write_pack(
         "source_adapter": item.info.get("_clipmind_source_adapter"),
     }
     _write_json(dest / "source.json", source)
+    if "ocr" not in outputs:
+        for record in timeline_records:
+            record["ocr_ref"] = None
     _write_jsonl(dest / "transcript.jsonl", transcript_records)
     (dest / "transcript.md").write_text(
         _transcript_markdown(item, transcript), encoding="utf-8"
@@ -350,7 +385,7 @@ def write_pack(
     _write_jsonl(dest / "ocr.jsonl", ocr_records)
     _write_jsonl(dest / "visual_timeline.jsonl", timeline_records)
     (dest / "evidence.md").write_text(
-        evidence_markdown(item, canonical, transcript, dest), encoding="utf-8"
+        evidence_markdown(item, canonical, transcript, dest, outputs=outputs), encoding="utf-8"
     )
 
     ocr_failures = sum(frame.ocr_warning is not None for frame in canonical)
@@ -397,7 +432,7 @@ def write_pack(
         },
         "timings": dict(sorted((timings or {}).items())),
         "configuration": {
-            "sample_fps": config.sample_fps,
+            "sample_fps": config.sample_fps if effective_fps is None else effective_fps,
             "change_detection_width": config.sample_width,
             "evidence_width": config.evidence_width,
             "dedupe_threshold": config.dedupe_threshold,
@@ -411,5 +446,14 @@ def write_pack(
             "preflight": preflight_result,
         },
     }
+    if outputs != ALL:
+        manifest["schema"]["version"] = SELECTIVE_SCHEMA_VERSION
+        manifest["configuration"]["outputs"] = list(outputs)
+        status = manifest["completeness"]
+        if "speech" not in outputs:
+            status.update(transcript="skipped", word_timing="skipped", speaker_diarization="skipped")
+        if "ocr" not in outputs:
+            status.update(ocr="skipped", visual_states="compact" if canonical else "skipped")
+            manifest["configuration"]["information_boundary_algorithm"] = "skipped"
     _write_json(dest / "manifest.json", manifest)
     return manifest

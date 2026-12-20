@@ -1,0 +1,578 @@
+{
+  "medians": {
+    "all": {
+      "seconds": 5.365,
+      "main_peak_mib": 1800.495,
+      "pack_bytes": 204508.5
+    },
+    "speech": {
+      "seconds": 3.8899999999999997,
+      "main_peak_mib": 1874.645,
+      "pack_bytes": 13963.5
+    },
+    "frames": {
+      "seconds": 0.14,
+      "main_peak_mib": 155.58999999999997,
+      "pack_bytes": 85659.5
+    },
+    "ocr": {
+      "seconds": 2.275,
+      "main_peak_mib": 269.94,
+      "pack_bytes": 198733.5
+    }
+  },
+  "trials": [
+    {
+      "round": 1,
+      "mode": "all",
+      "selection": "all",
+      "seconds": 6.33,
+      "main_peak_mib": 1037.94,
+      "pack_bytes": 204506,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "complete",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.058,
+        "asr_seconds": 5.294,
+        "boundary_rank_seconds": 0.116,
+        "ocr_seconds": 2.739,
+        "preview_seconds": 0.43,
+        "sampling_seconds": 0.413
+      }
+    },
+    {
+      "round": 1,
+      "mode": "speech",
+      "selection": [
+        "speech"
+      ],
+      "seconds": 3.84,
+      "main_peak_mib": 1902.11,
+      "pack_bytes": 13968,
+      "counts": {
+        "candidate_frames": 0,
+        "canonical_visual_states": 0,
+        "ocr_records": 0,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "skipped",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.032,
+        "asr_seconds": 3.762,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.033
+      }
+    },
+    {
+      "round": 1,
+      "mode": "frames",
+      "selection": [
+        "frames"
+      ],
+      "seconds": 0.14,
+      "main_peak_mib": 154.64,
+      "pack_bytes": 85659,
+      "counts": {
+        "candidate_frames": 12,
+        "canonical_visual_states": 10,
+        "ocr_records": 0,
+        "preview_visual_states": 10,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "compact",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.033,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.093
+      }
+    },
+    {
+      "round": 1,
+      "mode": "ocr",
+      "selection": [
+        "ocr"
+      ],
+      "seconds": 2.27,
+      "main_peak_mib": 275.36,
+      "pack_bytes": 198734,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "complete",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.03,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.106,
+        "ocr_seconds": 1.402,
+        "preview_seconds": 0.355,
+        "sampling_seconds": 0.363
+      }
+    },
+    {
+      "round": 2,
+      "mode": "speech",
+      "selection": [
+        "speech"
+      ],
+      "seconds": 3.94,
+      "main_peak_mib": 1847.88,
+      "pack_bytes": 13962,
+      "counts": {
+        "candidate_frames": 0,
+        "canonical_visual_states": 0,
+        "ocr_records": 0,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "skipped",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.03,
+        "asr_seconds": 3.869,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.033
+      }
+    },
+    {
+      "round": 2,
+      "mode": "frames",
+      "selection": [
+        "frames"
+      ],
+      "seconds": 0.17,
+      "main_peak_mib": 155.45,
+      "pack_bytes": 85661,
+      "counts": {
+        "candidate_frames": 12,
+        "canonical_visual_states": 10,
+        "ocr_records": 0,
+        "preview_visual_states": 10,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "compact",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.037,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.119
+      }
+    },
+    {
+      "round": 2,
+      "mode": "ocr",
+      "selection": [
+        "ocr"
+      ],
+      "seconds": 2.28,
+      "main_peak_mib": 268.06,
+      "pack_bytes": 198737,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "complete",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.031,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.106,
+        "ocr_seconds": 1.399,
+        "preview_seconds": 0.353,
+        "sampling_seconds": 0.372
+      }
+    },
+    {
+      "round": 2,
+      "mode": "all",
+      "selection": "all",
+      "seconds": 5.19,
+      "main_peak_mib": 1889.39,
+      "pack_bytes": 204509,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "complete",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.029,
+        "asr_seconds": 4.223,
+        "boundary_rank_seconds": 0.111,
+        "ocr_seconds": 1.737,
+        "preview_seconds": 0.429,
+        "sampling_seconds": 0.379
+      }
+    },
+    {
+      "round": 3,
+      "mode": "frames",
+      "selection": [
+        "frames"
+      ],
+      "seconds": 0.13,
+      "main_peak_mib": 156.34,
+      "pack_bytes": 85658,
+      "counts": {
+        "candidate_frames": 12,
+        "canonical_visual_states": 10,
+        "ocr_records": 0,
+        "preview_visual_states": 10,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "compact",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.031,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.087
+      }
+    },
+    {
+      "round": 3,
+      "mode": "ocr",
+      "selection": [
+        "ocr"
+      ],
+      "seconds": 2.24,
+      "main_peak_mib": 271.11,
+      "pack_bytes": 198723,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "complete",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.03,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.114,
+        "ocr_seconds": 1.37,
+        "preview_seconds": 0.35,
+        "sampling_seconds": 0.36
+      }
+    },
+    {
+      "round": 3,
+      "mode": "all",
+      "selection": "all",
+      "seconds": 5.06,
+      "main_peak_mib": 1889.05,
+      "pack_bytes": 204508,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "complete",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.028,
+        "asr_seconds": 4.104,
+        "boundary_rank_seconds": 0.11,
+        "ocr_seconds": 1.632,
+        "preview_seconds": 0.408,
+        "sampling_seconds": 0.387
+      }
+    },
+    {
+      "round": 3,
+      "mode": "speech",
+      "selection": [
+        "speech"
+      ],
+      "seconds": 3.81,
+      "main_peak_mib": 1901.41,
+      "pack_bytes": 13965,
+      "counts": {
+        "candidate_frames": 0,
+        "canonical_visual_states": 0,
+        "ocr_records": 0,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "skipped",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.032,
+        "asr_seconds": 3.731,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.033
+      }
+    },
+    {
+      "round": 4,
+      "mode": "ocr",
+      "selection": [
+        "ocr"
+      ],
+      "seconds": 2.28,
+      "main_peak_mib": 268.77,
+      "pack_bytes": 198733,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "complete",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.03,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.105,
+        "ocr_seconds": 1.412,
+        "preview_seconds": 0.362,
+        "sampling_seconds": 0.357
+      }
+    },
+    {
+      "round": 4,
+      "mode": "all",
+      "selection": "all",
+      "seconds": 5.54,
+      "main_peak_mib": 1711.94,
+      "pack_bytes": 204511,
+      "counts": {
+        "candidate_frames": 45,
+        "canonical_visual_states": 12,
+        "ocr_records": 12,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 12,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "complete",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "complete",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.033,
+        "asr_seconds": 4.461,
+        "boundary_rank_seconds": 0.127,
+        "ocr_seconds": 1.811,
+        "preview_seconds": 0.482,
+        "sampling_seconds": 0.411
+      }
+    },
+    {
+      "round": 4,
+      "mode": "speech",
+      "selection": [
+        "speech"
+      ],
+      "seconds": 4.55,
+      "main_peak_mib": 1845.22,
+      "pack_bytes": 13962,
+      "counts": {
+        "candidate_frames": 0,
+        "canonical_visual_states": 0,
+        "ocr_records": 0,
+        "preview_visual_states": 0,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 4
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "unavailable",
+        "transcript": "complete",
+        "visual_states": "skipped",
+        "word_timing": "complete"
+      },
+      "timings": {
+        "acquisition_seconds": 0.031,
+        "asr_seconds": 4.47,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.035
+      }
+    },
+    {
+      "round": 4,
+      "mode": "frames",
+      "selection": [
+        "frames"
+      ],
+      "seconds": 0.14,
+      "main_peak_mib": 155.73,
+      "pack_bytes": 85660,
+      "counts": {
+        "candidate_frames": 12,
+        "canonical_visual_states": 10,
+        "ocr_records": 0,
+        "preview_visual_states": 10,
+        "progressive_build_groups": 0,
+        "scenes": 0,
+        "scroll_groups": 0,
+        "transcript_segments": 0
+      },
+      "status": {
+        "ocr": "skipped",
+        "speaker_diarization": "skipped",
+        "transcript": "skipped",
+        "visual_states": "compact",
+        "word_timing": "skipped"
+      },
+      "timings": {
+        "acquisition_seconds": 0.033,
+        "asr_seconds": 0.0,
+        "boundary_rank_seconds": 0.0,
+        "ocr_seconds": 0.0,
+        "preview_seconds": 0.0,
+        "sampling_seconds": 0.091
+      }
+    }
+  ]
+}

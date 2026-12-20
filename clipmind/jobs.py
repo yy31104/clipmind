@@ -6,13 +6,15 @@ import json
 import logging
 import time
 import uuid
-from dataclasses import asdict, dataclass, field, fields
+from contextlib import contextmanager, nullcontext, suppress
+from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 
 from . import acquisition, evidence
 from .config import OUT_DIR, Settings, settings
-from .links import normalize_url, source_id_from_url
+from .links import cache_identity, source_id_from_url
 from .index import EvidenceIndex
+from .outputs import QUICK_ALGORITHM, selected
 from .pipeline import Pools, cleanup_temporary, process
 from .providers import ProviderBundle, default_providers
 from .sources.identity import allows_source_reuse
@@ -50,8 +52,25 @@ class Job:
             return 0.0
         return (self.finished_at or time.time()) - self.started_at
 
-    def public(self) -> dict:
-        data = asdict(self)
+    def public(self, *, summary: bool = False) -> dict:
+        if summary and self.result:
+            # The browser only needs the cover until a reader opens this job.
+            # Project first so asdict never deep-copies thousands of OCR rows.
+            modern = isinstance(self.result.get("visual_preview"), list)
+            previews = (self.result.get("visual_preview") if modern else self.result.get("keyframes")) or []
+            frames = previews or self.result.get("visual_states") or []
+            cover = frames[len(frames) // 2] if isinstance(frames, list) and frames else {}
+            brief = {key: self.result.get(key) for key in ("id", "platform", "duration")}
+            if brief["platform"] == "web":
+                brief["url"] = self.result.get("url")
+            brief.update(
+                cover=cover.get("file") if isinstance(cover, dict) else None,
+                preview_frame_count=len(previews),
+                modern_frames=modern,
+            )
+            data = asdict(replace(self, result=brief))
+        else:
+            data = asdict(self)
         if self.status == "error" and not self.error_code:
             data.update(
                 error="A previous processing attempt failed.",
@@ -85,7 +104,9 @@ class JobStore:
         self.index = EvidenceIndex(self.storage.root / ".evidence-index.sqlite3")
         self.pools = Pools.from_settings(self.config)
         self._slots = asyncio.Semaphore(self.config.max_videos)
+        self._serial = asyncio.Semaphore(1)
         self._subscribers: set[asyncio.Queue] = set()
+        self._summary_queues: set[asyncio.Queue] = set()
         self._tasks: set[asyncio.Task] = set()
         self._started = False
         for record in self.storage.load():
@@ -97,19 +118,36 @@ class JobStore:
                 self.jobs[job.id] = job
 
     # --- pub/sub ----------------------------------------------------------
-    def subscribe(self) -> asyncio.Queue:
+    def subscribe(self, *, summary: bool = False) -> asyncio.Queue:
         queue: asyncio.Queue = asyncio.Queue(maxsize=256)
         self._subscribers.add(queue)
+        if summary:
+            self._summary_queues.add(queue)
         return queue
 
     def unsubscribe(self, queue: asyncio.Queue) -> None:
         self._subscribers.discard(queue)
+        self._summary_queues.discard(queue)
+
+    async def pending_events(self, queue: asyncio.Queue, pending: set[str]):
+        """CLI and SDK consumers remove IDs as they handle terminal status."""
+        while pending:
+            event = await queue.get()
+            if event.get("type") == "resync":
+                # A batch can fill a bounded queue before the consumer runs.
+                for job_id in sorted(pending):
+                    yield self.jobs[job_id].public()
+            elif event.get("id") in pending:
+                yield event
 
     def _publish(self, job: Job) -> None:
-        payload = job.public()
+        payloads = {}
         for queue in list(self._subscribers):
+            summary = queue in self._summary_queues
+            if summary not in payloads:
+                payloads[summary] = job.public(summary=summary)
             try:
-                queue.put_nowait(payload)
+                queue.put_nowait(payloads[summary])
             except asyncio.QueueFull:
                 # A stalled listener must not block the pipeline.
                 while True:
@@ -153,24 +191,77 @@ class JobStore:
             title=title or url,
             options=dict(options or {}),
         )
+        self._enqueue(job)
+        return job
+
+    def _enqueue(self, job: Job) -> None:
         self._persist(job)
         self.jobs[job.id] = job
         self._schedule(job)
         self._publish(job)
-        return job
 
-    def reusable(self, url: str) -> Job | None:
+    @contextmanager
+    def upload(self, filename: str, *, temporary: bool, options: dict):
+        """Queue only a completed stream. Recovery discards interrupted transfers."""
+        job_id = uuid.uuid4().hex[:12]
+        suffix = Path(filename).suffix.casefold()
+        workdir = self.workdir(job_id)
+        if temporary:
+            workdir.mkdir(parents=True, exist_ok=False)
+            root = acquisition.open_workspace(workdir, strategy="temporary upload")
+            destination = root / f"source{suffix}"
+            options = {**options, "temporary_upload": True}
+        else:
+            root = self.storage.root / ".uploads"
+            root.mkdir(parents=True, exist_ok=True)
+            destination = root / f"{uuid.uuid4().hex}{suffix}"
+
+        job = Job(id=job_id, url=str(destination), title=Path(filename).stem,
+                  options={**options, "uploaded_filename": filename})
+        created = False
+        try:
+            if temporary:
+                # The durable state precedes any bytes, but a half-uploaded file
+                # is never eligible for scheduling or displayed as queued.
+                job.status, job.stage = "running", "uploading"
+                self._persist(job)
+            with destination.open("xb") as stream:
+                created = True
+                yield job, stream
+            job.status = job.stage = "queued"
+            self._enqueue(job)
+        except BaseException:
+            if job_id not in self.jobs:
+                if temporary:
+                    if acquisition.purge(workdir):
+                        (workdir / "job.json").unlink(missing_ok=True)
+                        with suppress(OSError):
+                            workdir.rmdir()
+                elif created:
+                    destination.unlink(missing_ok=True)
+            raise
+
+    def reusable(self, url: str, *, outputs=None) -> Job | None:
         """Find the newest complete Evidence Pack for the same known source."""
-        key = normalize_url(url)
+        key = cache_identity(url)
         source_id = source_id_from_url(url)
         candidates = sorted(
             (job for job in self.jobs.values() if job.status == "done"),
             key=lambda job: job.finished_at or 0,
             reverse=True,
         )
+        wanted = selected(outputs)
         for job in candidates:
+            if selected(job.options.get("outputs")) != wanted:
+                continue
             media_id = str((job.result or {}).get("id") or "")
-            same_url = normalize_url(job.url) == key
+            try:
+                stored = cache_identity(job.url)
+            except ValueError:
+                continue
+            if key[1] != stored[1]:
+                continue
+            same_url = stored == key
             if not allows_source_reuse(url, job.url, media_id, same_canonical=same_url):
                 continue
             same_source = bool(
@@ -180,8 +271,16 @@ class JobStore:
             if not same_url and not same_source:
                 continue
             try:
-                evidence.load_complete_pack(self.workdir(job.id))
-            except evidence.EvidencePackError:
+                manifest = evidence.load_complete_pack(self.workdir(job.id))
+                config = manifest.get("configuration", {})
+                if not isinstance(config, dict) or "compact" in config:
+                    continue
+                if "outputs" in config and selected(config["outputs"]) != wanted:
+                    continue
+                if ("frames" in wanted and "ocr" not in wanted
+                        and config.get("preview_algorithm") != QUICK_ALGORITHM):
+                    continue
+            except (evidence.EvidencePackError, ValueError):
                 continue
             return job
         return None
@@ -217,7 +316,9 @@ class JobStore:
         task.add_done_callback(self._tasks.discard)
 
     async def _run(self, job: Job) -> None:
-        async with self._slots:
+        # Waiting serial jobs must not reserve normal capacity.
+        sequence = self._serial if job.options.get("serial") else nullcontext()
+        async with sequence, self._slots:
             job.status = "running"
             job.started_at = time.time()
             job.finished_at = None
@@ -283,18 +384,18 @@ class JobStore:
     def _persist(self, job: Job) -> None:
         self.storage.save(job.id, job.record())
 
-    def listing(self) -> list[dict]:
-        return [j.public() for j in sorted(
+    def listing(self, *, summary: bool = False) -> list[dict]:
+        return [j.public(summary=summary) for j in sorted(
             self.jobs.values(), key=lambda j: j.created_at, reverse=True)]
 
     def workdir(self, job_id: str) -> Path:
         return self.storage.workdir(job_id)
 
     def search(self, query: str, *, limit: int = 20) -> list[dict]:
-        for job in self.jobs.values():
-            if job.status == "done":
-                self._sync_index(job)
-        return self.index.search(query, limit=limit)
+        eligible = self.index.sync_many(
+            (j.id, self.workdir(j.id)) for j in self.jobs.values() if j.status == "done"
+        )
+        return self.index.search(query, limit=limit, eligible_ids=eligible)
 
     def _sync_index(self, job: Job) -> None:
         try:

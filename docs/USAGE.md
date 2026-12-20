@@ -11,7 +11,10 @@ An installed tool already exposes the commands on `PATH`.
 
 ### Web app
 
-Paste one or more links, or drop local media. Inbox shows live jobs, Library
+In the [source preview](FIRST_VIDEO.md), mix URLs and files, choose which
+outputs to keep and optionally discard upload copies. Open a ZIP later with
+the [offline reader](../site/reader.html). In the released app, paste links
+or drop local media. Inbox shows live jobs, Library
 searches complete packs. Each search hit opens its video at that moment, with
 the screenshot on screen, its OCR text and the nearby speech side by side;
 clicking any screenshot shows the same context. The **Frames** tab starts with a
@@ -39,6 +42,8 @@ job snapshot reloads the repaired result.
 
 ```bash
 clipmind analyze "https://youtu.be/..."
+# Source preview
+clipmind analyze "First lecture.mp4" "Second lecture.mp4" --output speech --serial
 clipmind analyze --force "/path/to/local-video.mp4"
 clipmind list
 clipmind search "retrieval augmented generation"
@@ -81,6 +86,11 @@ GET /api/packs/{pack_id}/frame?timestamp=143
 ```
 
 Extraction and browser uploads use `POST /api/jobs` and `POST /api/uploads`.
+See [batch examples](FIRST_VIDEO.md#automate-the-same-selection) for selection,
+serialization and temporary uploads. In the preview, `GET /api/jobs`,
+`POST /api/jobs` and `GET /api/events` accept `?summary=true`. This replaces
+each full result with card metadata including the cover path and preview count.
+Use `GET /api/jobs/{job_id}` for the full result. The default response is unchanged.
 The local server binds to loopback by default and has no authentication; do not
 expose it to a LAN or the public internet.
 

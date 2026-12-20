@@ -49,6 +49,13 @@ class SampleLayoutTests(unittest.TestCase):
 
 @needs_ffmpeg
 class SampleVideoTests(unittest.TestCase):
+    def test_build_sample_in_a_relative_directory_with_spaces_and_quotes(self) -> None:
+        with tempfile.TemporaryDirectory() as tempdir:
+            from contextlib import chdir
+            with chdir(tempdir):
+                folder = Path("Teacher's first lesson")
+                self.assertTrue(demo.build_sample_video(folder).is_file())
+
     def test_the_sample_is_a_real_decodable_video(self) -> None:
         with tempfile.TemporaryDirectory() as tempdir:
             video = demo.build_sample_video(Path(tempdir))

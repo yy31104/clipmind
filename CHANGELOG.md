@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Select transcripts, screen text or quick frames for a batch of links and files. Process jobs sequentially or discard temporary upload copies.
+- Group adjacent OCR matches and refresh the search index in one transaction. Keep videos from different servers separate even when their filenames match.
+- Export captions, notes and flashcards. Read saved ZIPs in an offline browser.
+- Add source builds for Apple Silicon and Windows x64, with a working Vision worker in the Mac app. [Preview guide](docs/FIRST_VIDEO.md)
+
 ## v1.6.2
 
 - Update Pillow 12.3.0 → 13.0.0, certifi 2026.7.22 → 2026.11.20, urllib3 2.7.0 → 2.8.0 and filelock 3.32.5 → 4.3.2. The runtime image removes pip and uv after installation. The release notes list all 59 advisory IDs and the copy of the old CA bundle in Python's offline ensurepip wheel.

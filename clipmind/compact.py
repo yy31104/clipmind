@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import evidence, handoff, media, render, visual_content, visual_states
 from .asr import Segment, Transcript, Word
+from .outputs import selected as output_selection
 from .sources.base import MediaAsset
 
 
@@ -68,14 +69,20 @@ def _image(pack: Path, value: str) -> Path:
     return path
 
 
-def _load_frames(pack: Path, timeline: list[dict], records: list[dict], *, hash_images: bool = True) -> list[media.Frame]:
+def _load_frames(pack: Path, timeline: list[dict], records: list[dict], *,
+                 hash_images: bool = True, skip_ocr: bool = False) -> list[media.Frame]:
     by_id = {row["id"]: row for row in records}
-    if len(by_id) != len(records) or len(timeline) != len(records):
+    if skip_ocr:
+        if records or any(row["ocr_ref"] is not None for row in timeline):
+            raise evidence.EvidencePackError("unexpected OCR in a pack without screen text")
+    elif len(by_id) != len(records) or len(timeline) != len(records):
         raise evidence.EvidencePackError("inconsistent visual and OCR records")
     frames, names = [], set()
     for index, row in enumerate(timeline):
         text = by_id.get(row["ocr_ref"])
-        if (text is None or text.get("visual_state_ref") != row["id"]
+        if skip_ocr:
+            text = {"text": ""}
+        elif (text is None or text.get("visual_state_ref") != row["id"]
                 or text.get("timestamp") != row["start"]):
             raise evidence.EvidencePackError("inconsistent visual/OCR reference")
         path = _image(pack, row["file"])
@@ -119,11 +126,19 @@ def _build(pack: Path, dest: Path, *, image_policy: str) -> dict:
     old_job = _json(pack / "job.json").get("job", {})
     speech_rows = _rows(pack / "transcript.jsonl")
     timeline, text_rows = _rows(pack / "visual_timeline.jsonl"), _rows(pack / "ocr.jsonl")
-    frames = _load_frames(pack, timeline, text_rows, hash_images=image_policy != "text")
+    outputs = output_selection(parent.get("configuration", {}).get("outputs"))
+    skip_ocr = "ocr" not in outputs
+    if skip_ocr and parent.get("completeness", {}).get("ocr") != "skipped":
+        raise evidence.EvidencePackError("inconsistent OCR selection")
+    frames = _load_frames(pack, timeline, text_rows, skip_ocr=skip_ocr,
+                          hash_images=image_policy != "text" and not skip_ocr)
     transcript = _transcript(speech_rows, parent, old_job)
     spoken = tuple((segment.start, segment.end, segment.text) for segment in transcript.segments)
     chosen = []
-    if image_policy != "text":
+    if skip_ocr and image_policy != "text":
+        # Quick frames are already bounded. A text-based selector would discard them.
+        chosen = frames
+    elif image_policy != "text":
         visual_states.annotate_transcript_alignment(frames, spoken)
         chosen = visual_content.select_content_frames(frames, spoken_intervals=spoken)
     completeness, diagnostics = parent.get("completeness", {}), parent.get("diagnostics", {})
@@ -162,7 +177,9 @@ def _build(pack: Path, dest: Path, *, image_policy: str) -> dict:
         "_clipmind_strategy": source.get("acquisition_strategy"),
         "_clipmind_source_adapter": source.get("source_adapter")})
     algorithm = visual_content.CONTENT_ALGORITHM if image_policy == "content" else "text-only-v1"
-    manifest = evidence.write_pack(dest, item, transcript, copied, copied, groups,
+    if skip_ocr and image_policy == "content":
+        algorithm = parent["configuration"]["preview_algorithm"]
+    manifest = evidence.write_pack(dest, item, transcript, copied, copied, groups, outputs=outputs,
         candidate_frame_count=parent.get("counts", {}).get("candidate_frames", len(frames)),
         scroll_groups=scrolls, ocr_error=diagnostics.get("ocr_error"),
         timings=parent.get("timings", {}), preview_algorithm=algorithm)
@@ -206,6 +223,8 @@ def _build(pack: Path, dest: Path, *, image_policy: str) -> dict:
     omitted = []
     text_by_id = {row["id"]: row for row in text_rows}
     for frame, row in zip(frames, timeline):
+        if skip_ocr:
+            continue
         text = text_by_id[row["ocr_ref"]]
         if frame.index not in indexes:
             omitted.append({"id": row["id"], "timestamp": row["start"],
@@ -218,7 +237,7 @@ def _build(pack: Path, dest: Path, *, image_policy: str) -> dict:
     readable = dest / "evidence.md"
     readable.write_text(
         f"> Compact reading derivative: {len(copied)} of {len(frames)} visual states selected. "
-        "The complete transcript is retained; omitted OCR text is in omitted_visual_text.jsonl. "
+        "Available speech is retained. Any omitted screen text is in omitted_visual_text.jsonl. "
         "The original pack retains the full visual evidence.\n\n"
         + readable.read_text(encoding="utf-8"), encoding="utf-8")
     _write_json(dest / "manifest.json", manifest)

@@ -7,7 +7,7 @@ ClipMind finds the moment a word was spoken or appeared on screen. It transcribe
 
 Open a local file or a supported video link in the web app. Search for a phrase, inspect the matching frame and jump to the timestamp. Python, CLI, REST and MCP clients can query the same index.
 
-[Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
+[Try the Xous demo](site/index.html) · [First video](docs/FIRST_VIDEO.md) · [Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
 
 ![Search a real Xous talk and jump to the corresponding code slide](docs/images/real-talk-search.gif)
 
@@ -16,6 +16,16 @@ The 39-minute recording took 6 minutes and 8 seconds to process on an Apple M4 P
 
 In **Frames**, choose **Information changes** to browse the marked changes.
 All retained frames stay available, and search still uses their recognized text.
+
+## Try the preview
+
+Open [site/index.html](site/index.html) in a local checkout. Search `borrow` in the Xous talk, then switch between **Screen** and **Speech**. The first result points to code at 11:54. The speaker explains it a few seconds later. Search works offline. Press Play to stream from CCC, or [build a self-contained copy](docs/FIRST_VIDEO.md#build-the-static-demo) with a 36-second clip. The [offline reader](site/reader.html) also opens a saved ClipMind ZIP.
+
+In the [source build](docs/FIRST_VIDEO.md), paste several links and drop files into the same batch. Choose speech, screen text, quick frames or all three. Process one recording at a time and discard upload copies to save disk space. Save transcripts as TXT, SRT or WebVTT and export search results to Obsidian, Anki or JSON. These controls are newer than v1.6.2.
+
+On four scripted test lessons, the intended moment landed in the first three jumps for **18 of 20** queries, up from 14. First-hit accuracy stayed at 13 of 20. [Results and limits](docs/PRODUCT_MEASUREMENTS.md)
+
+[Desktop previews](docs/DESKTOP_PREVIEW.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 ## Screen recognition results
 
@@ -115,6 +125,7 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 - Source sites can reject downloads, change their responses, or remove media. Browser cookies are optional and grant access to the configured cookie store; see [privacy](docs/PRIVACY.md).
 - OCR, speech recognition, and preview selection can miss information. Full packs contain states retained by sampling and deduplication; brief changes can be missed. The retained set is uncapped, so long videos can require substantial time and disk space.
 - Check [source support](docs/PLATFORMS.md) before relying on extraction from a particular site.
+- Selective extractions use Evidence Pack 1.4.0. Open them with this preview. Full extractions still use 1.3.0.
 - The web server has no authentication and binds to loopback by default. Keep it local; share exported packs only after reviewing their contents.
 
 ## Releases
@@ -123,6 +134,7 @@ The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/
 
 ## Docs
 
+- [First video and offline reader](docs/FIRST_VIDEO.md) · [Search and performance](docs/PRODUCT_MEASUREMENTS.md) · [First-use study](docs/USER_TEST.md)
 - [Project facts and known issues](docs/FACTS.md)
 - [Installation and platform setup](docs/INSTALL.md)
 - [CLI, SDK, REST, and MCP usage](docs/USAGE.md)

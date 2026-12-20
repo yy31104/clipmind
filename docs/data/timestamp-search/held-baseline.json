@@ -1,0 +1,3859 @@
+{
+  "split": "held",
+  "manifest_sha256": "9e64b4b7f8206ebf6683440cf60a230310a449eaacbabbbe2907566c85392415",
+  "packs_sha256": "986f573592185f1df9c3b6b8b7298cfd137d873366665e7fdf5fee0624b7af90",
+  "index_sha256": "5d752d76d6793c5cd093d9171f4c54995488df183e45b86bd5ece31a1e4c7d76",
+  "repeats": 20,
+  "modes": {
+    "transcript": {
+      "index_bytes": 20480,
+      "documents": {
+        "transcript": 12
+      },
+      "sdk": null,
+      "overall": {
+        "targets": 20,
+        "top1": 9,
+        "top3": 10,
+        "mrr": 0.475,
+        "absent": 5,
+        "false_jumps": 0,
+        "screen_only": 10,
+        "screen_missed_at_3": 10,
+        "screen_missed_any_rank": 10,
+        "cold_p95_ms": 0.5044,
+        "warm_p95_ms": 0.4489
+      },
+      "groups": {
+        "recording": {
+          "garden": {
+            "targets": 4,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 2,
+            "cold_p95_ms": 0.5113,
+            "warm_p95_ms": 0.4204
+          },
+          "iterator": {
+            "targets": 6,
+            "top1": 2,
+            "top3": 3,
+            "mrr": 0.416667,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 3,
+            "screen_missed_any_rank": 3,
+            "cold_p95_ms": 0.3676,
+            "warm_p95_ms": 0.4554
+          },
+          "revenue": {
+            "targets": 4,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 2,
+            "cold_p95_ms": 0.4148,
+            "warm_p95_ms": 0.4453
+          },
+          "thermostat": {
+            "targets": 6,
+            "top1": 3,
+            "top3": 3,
+            "mrr": 0.5,
+            "absent": 2,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 3,
+            "screen_missed_any_rank": 3,
+            "cold_p95_ms": 0.4906,
+            "warm_p95_ms": 0.4378
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4645,
+            "warm_p95_ms": 0.4378
+          },
+          "either": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.3086,
+            "warm_p95_ms": 0.4421
+          },
+          "ocr": {
+            "targets": 10,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 10,
+            "screen_missed_any_rank": 10,
+            "cold_p95_ms": 0.4416,
+            "warm_p95_ms": 0.4216
+          },
+          "transcript": {
+            "targets": 9,
+            "top1": 8,
+            "top3": 9,
+            "mrr": 0.944444,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5113,
+            "warm_p95_ms": 0.478
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4645,
+            "warm_p95_ms": 0.4378
+          },
+          "both": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.3086,
+            "warm_p95_ms": 0.4421
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4525,
+            "warm_p95_ms": 0.433
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4563,
+            "warm_p95_ms": 0.3994
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.362,
+            "warm_p95_ms": 0.4323
+          },
+          "screen-only": {
+            "targets": 10,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 10,
+            "screen_missed_any_rank": 10,
+            "cold_p95_ms": 0.4416,
+            "warm_p95_ms": 0.4216
+          },
+          "speech-only": {
+            "targets": 7,
+            "top1": 6,
+            "top3": 7,
+            "mrr": 0.928571,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5113,
+            "warm_p95_ms": 0.482
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "target",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "Target 22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 441625,
+          "warm_ns": [
+            375000,
+            291042,
+            403625,
+            287583,
+            285625,
+            306416,
+            325667,
+            352583,
+            290667,
+            384375,
+            355208,
+            270709,
+            339916,
+            416959,
+            356916,
+            353458,
+            277084,
+            340292,
+            369833,
+            373792
+          ]
+        },
+        {
+          "q": "22 C",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 435459,
+          "warm_ns": [
+            352625,
+            268792,
+            309459,
+            265166,
+            263000,
+            318250,
+            315875,
+            276500,
+            358917,
+            396125,
+            383250,
+            380291,
+            361792,
+            354375,
+            371458,
+            405625,
+            266458,
+            355291,
+            337875,
+            420708
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              4.0,
+              "The relay is open."
+            ],
+            [
+              "iterator",
+              "transcript",
+              9.0,
+              "The relay is open."
+            ]
+          ],
+          "cold_ns": 422708,
+          "warm_ns": [
+            393500,
+            296625,
+            319792,
+            264792,
+            298500,
+            276083,
+            351959,
+            282458,
+            533625,
+            370916,
+            402583,
+            398792,
+            317625,
+            328875,
+            310333,
+            387583,
+            340917,
+            310000,
+            295208,
+            382584
+          ]
+        },
+        {
+          "q": "seven minutes",
+          "kind": "transcript",
+          "interval": [
+            26,
+            28
+          ],
+          "expected": "seven minutes",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              26.0,
+              "Hold for seven minutes."
+            ]
+          ],
+          "cold_ns": 490625,
+          "warm_ns": [
+            324916,
+            304291,
+            320334,
+            308291,
+            277500,
+            271417,
+            312125,
+            319209,
+            532875,
+            372791,
+            295708,
+            384916,
+            318833,
+            359542,
+            331875,
+            462292,
+            287834,
+            336125,
+            386209,
+            373708
+          ]
+        },
+        {
+          "q": "eleven volts",
+          "kind": "transcript",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "eleven volts",
+          "tag": "conflict",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              49.0,
+              "The panel reads eleven volts."
+            ]
+          ],
+          "cold_ns": 452500,
+          "warm_ns": [
+            404334,
+            285875,
+            343916,
+            307667,
+            355083,
+            263292,
+            288666,
+            306750,
+            489375,
+            384208,
+            316750,
+            400250,
+            308292,
+            340416,
+            363208,
+            398291,
+            338750,
+            385583,
+            433041,
+            378334
+          ]
+        },
+        {
+          "q": "11 V",
+          "kind": "ocr",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "11 V",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 418041,
+          "warm_ns": [
+            363583,
+            306958,
+            339333,
+            274083,
+            318875,
+            343125,
+            307583,
+            289042,
+            394750,
+            352708,
+            348584,
+            375792,
+            271375,
+            306250,
+            338792,
+            335667,
+            448875,
+            380250,
+            338375,
+            339459
+          ]
+        },
+        {
+          "q": "17 V",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 456334,
+          "warm_ns": [
+            356334,
+            262750,
+            264708,
+            301208,
+            313084,
+            294541,
+            318709,
+            309834,
+            382417,
+            399416,
+            494667,
+            379458,
+            320917,
+            294084,
+            318333,
+            356667,
+            324250,
+            355625,
+            268750,
+            301625
+          ]
+        },
+        {
+          "q": "water pressure",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 345875,
+          "warm_ns": [
+            413584,
+            276250,
+            291125,
+            268750,
+            300375,
+            268083,
+            374917,
+            274667,
+            437792,
+            343291,
+            502500,
+            335792,
+            298500,
+            308042,
+            342958,
+            361167,
+            306834,
+            386834,
+            679250,
+            363333
+          ]
+        },
+        {
+          "q": "delta",
+          "kind": "transcript",
+          "interval": [
+            39,
+            41
+          ],
+          "expected": "commit the delta",
+          "tag": "repeated",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "transcript",
+              39.0,
+              "Now we commit the delta."
+            ]
+          ],
+          "cold_ns": 362000,
+          "warm_ns": [
+            337417,
+            329625,
+            273708,
+            262917,
+            323792,
+            270875,
+            362125,
+            277500,
+            432333,
+            373792,
+            387583,
+            320667,
+            317459,
+            327334,
+            375959,
+            430750,
+            376041,
+            334959,
+            461000,
+            352042
+          ]
+        },
+        {
+          "q": "delta =",
+          "kind": "ocr",
+          "interval": [
+            48,
+            50
+          ],
+          "expected": "delta = new",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 367625,
+          "warm_ns": [
+            394416,
+            275292,
+            312458,
+            296125,
+            372792,
+            301125,
+            386208,
+            335041,
+            416958,
+            278250,
+            326500,
+            268375,
+            320458,
+            335375,
+            365625,
+            367250,
+            347833,
+            340959,
+            412875,
+            421583
+          ]
+        },
+        {
+          "q": "->",
+          "kind": "ocr",
+          "interval": [
+            14,
+            16
+          ],
+          "expected": "node->next",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 348041,
+          "warm_ns": [
+            357167,
+            300250,
+            291000,
+            270834,
+            358458,
+            346084,
+            368042,
+            271541,
+            400667,
+            274333,
+            309042,
+            329833,
+            295959,
+            364958,
+            304417,
+            388375,
+            272458,
+            408500,
+            400416,
+            327583
+          ]
+        },
+        {
+          "q": "p()",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "p()",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 334417,
+          "warm_ns": [
+            395042,
+            316458,
+            258625,
+            267417,
+            339625,
+            269792,
+            534250,
+            287000,
+            328500,
+            351209,
+            307958,
+            280833,
+            300917,
+            384333,
+            369500,
+            317083,
+            359458,
+            475417,
+            452209,
+            336791
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            9,
+            11
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": 2,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              4.0,
+              "The relay is open."
+            ],
+            [
+              "iterator",
+              "transcript",
+              9.0,
+              "The relay is open."
+            ]
+          ],
+          "cold_ns": 328125,
+          "warm_ns": [
+            353083,
+            321041,
+            263542,
+            301750,
+            374875,
+            308875,
+            482000,
+            361708,
+            455375,
+            329625,
+            304083,
+            288958,
+            276875,
+            434834,
+            347542,
+            348334,
+            361292,
+            452583,
+            487000,
+            358833
+          ]
+        },
+        {
+          "q": "next value",
+          "kind": "transcript",
+          "interval": [
+            28,
+            30
+          ],
+          "expected": "next value",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "transcript",
+              28.0,
+              "Inspect the next value."
+            ]
+          ],
+          "cold_ns": 352625,
+          "warm_ns": [
+            370500,
+            344542,
+            302750,
+            287958,
+            374958,
+            333625,
+            560916,
+            345333,
+            315208,
+            318417,
+            305541,
+            336000,
+            278083,
+            336500,
+            400000,
+            349292,
+            395959,
+            410750,
+            490042,
+            347500
+          ]
+        },
+        {
+          "q": "q()",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 350500,
+          "warm_ns": [
+            356083,
+            358000,
+            264333,
+            272083,
+            389708,
+            306375,
+            405459,
+            325791,
+            330542,
+            334833,
+            330292,
+            276417,
+            314458,
+            402792,
+            325250,
+            382000,
+            364125,
+            395542,
+            450917,
+            327500
+          ]
+        },
+        {
+          "q": "Forecast",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "Q2",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 414750,
+          "warm_ns": [
+            360500,
+            297208,
+            271292,
+            295125,
+            362375,
+            319042,
+            348500,
+            316167,
+            623541,
+            310375,
+            313583,
+            274625,
+            345917,
+            429625,
+            286750,
+            356542,
+            382250,
+            343459,
+            345125,
+            301208
+          ]
+        },
+        {
+          "q": "488k",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "488k",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 390375,
+          "warm_ns": [
+            285708,
+            302791,
+            292625,
+            270583,
+            374750,
+            298958,
+            374667,
+            342792,
+            295459,
+            391625,
+            271000,
+            311833,
+            414166,
+            462084,
+            320042,
+            444875,
+            366333,
+            322834,
+            328250,
+            396708
+          ]
+        },
+        {
+          "q": "imports",
+          "kind": "transcript",
+          "interval": [
+            25,
+            27
+          ],
+          "expected": "rose sharply",
+          "tag": "speech-only",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "transcript",
+              25.0,
+              "Imports rose sharply."
+            ]
+          ],
+          "cold_ns": 351125,
+          "warm_ns": [
+            278083,
+            338500,
+            289833,
+            277750,
+            334250,
+            290708,
+            347542,
+            328750,
+            293375,
+            286917,
+            325625,
+            282209,
+            485708,
+            478000,
+            373000,
+            458625,
+            351583,
+            372208,
+            384750,
+            343208
+          ]
+        },
+        {
+          "q": "ledger",
+          "kind": "either",
+          "interval": [
+            56,
+            58
+          ],
+          "expected": "Close the ledger",
+          "tag": "both",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "transcript",
+              56.0,
+              "Close the ledger."
+            ]
+          ],
+          "cold_ns": 308584,
+          "warm_ns": [
+            303417,
+            285667,
+            269541,
+            296792,
+            355083,
+            302708,
+            296500,
+            327041,
+            343208,
+            269791,
+            293709,
+            273917,
+            407917,
+            444542,
+            436666,
+            412167,
+            345291,
+            346792,
+            442084,
+            361000
+          ]
+        },
+        {
+          "q": "900k",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 345875,
+          "warm_ns": [
+            283166,
+            293208,
+            293458,
+            263834,
+            305291,
+            380875,
+            330875,
+            387958,
+            282250,
+            321292,
+            300083,
+            321000,
+            299250,
+            445292,
+            328500,
+            387917,
+            362833,
+            391250,
+            350208,
+            428625
+          ]
+        },
+        {
+          "q": "sample",
+          "kind": "ocr",
+          "interval": [
+            43,
+            45
+          ],
+          "expected": "Sample D",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 432667,
+          "warm_ns": [
+            288750,
+            399333,
+            263625,
+            263041,
+            262500,
+            356666,
+            283084,
+            363000,
+            282541,
+            287375,
+            338166,
+            271875,
+            345958,
+            474333,
+            332292,
+            396959,
+            293292,
+            388667,
+            348708,
+            343000
+          ]
+        },
+        {
+          "q": "sample C",
+          "kind": "ocr",
+          "interval": [
+            29,
+            31
+          ],
+          "expected": "Sample C",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 400542,
+          "warm_ns": [
+            309333,
+            373333,
+            257833,
+            297334,
+            273416,
+            319000,
+            319167,
+            325500,
+            332833,
+            328167,
+            333041,
+            261291,
+            337667,
+            448875,
+            420375,
+            376167,
+            401833,
+            363917,
+            401375,
+            328541
+          ]
+        },
+        {
+          "q": "tray stays",
+          "kind": "transcript",
+          "interval": [
+            22,
+            24
+          ],
+          "expected": "tray stays covered",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "transcript",
+              22.0,
+              "The tray stays covered."
+            ]
+          ],
+          "cold_ns": 511291,
+          "warm_ns": [
+            281708,
+            388625,
+            288209,
+            287917,
+            295083,
+            316333,
+            302083,
+            333625,
+            286292,
+            367750,
+            294417,
+            406917,
+            392042,
+            503708,
+            393542,
+            373708,
+            425875,
+            403917,
+            377333,
+            445667
+          ]
+        },
+        {
+          "q": "dry seeds",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "dry seeds",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "transcript",
+              4.0,
+              "Start with dry seeds."
+            ]
+          ],
+          "cold_ns": 504375,
+          "warm_ns": [
+            267541,
+            400584,
+            267542,
+            270500,
+            302667,
+            327375,
+            315792,
+            367542,
+            314209,
+            297875,
+            345625,
+            278209,
+            343875,
+            393083,
+            397291,
+            313500,
+            345916,
+            340750,
+            287250,
+            387709
+          ]
+        },
+        {
+          "q": "lilac",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 464500,
+          "warm_ns": [
+            305542,
+            366333,
+            267917,
+            295083,
+            312834,
+            315375,
+            345500,
+            353334,
+            389959,
+            316125,
+            313458,
+            267833,
+            349708,
+            343250,
+            386083,
+            351833,
+            326834,
+            368541,
+            323542,
+            333958
+          ]
+        }
+      ]
+    },
+    "ocr": {
+      "index_bytes": 20480,
+      "documents": {
+        "ocr": 37
+      },
+      "sdk": null,
+      "overall": {
+        "targets": 20,
+        "top1": 6,
+        "top3": 6,
+        "mrr": 0.3125,
+        "absent": 5,
+        "false_jumps": 1,
+        "screen_only": 10,
+        "screen_missed_at_3": 5,
+        "screen_missed_any_rank": 4,
+        "cold_p95_ms": 0.5743,
+        "warm_p95_ms": 0.5865
+      },
+      "groups": {
+        "recording": {
+          "garden": {
+            "targets": 4,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 0.3125,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5743,
+            "warm_p95_ms": 0.5865
+          },
+          "iterator": {
+            "targets": 6,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.333333,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.4831,
+            "warm_p95_ms": 0.5308
+          },
+          "revenue": {
+            "targets": 4,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.602,
+            "warm_p95_ms": 0.5245
+          },
+          "thermostat": {
+            "targets": 6,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 0.166667,
+            "absent": 2,
+            "false_jumps": 1,
+            "screen_only": 3,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 2,
+            "cold_p95_ms": 0.5594,
+            "warm_p95_ms": 0.6969
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5743,
+            "warm_p95_ms": 0.6393
+          },
+          "either": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.602,
+            "warm_p95_ms": 0.4537
+          },
+          "ocr": {
+            "targets": 10,
+            "top1": 5,
+            "top3": 5,
+            "mrr": 0.525,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 5,
+            "screen_missed_any_rank": 4,
+            "cold_p95_ms": 0.5381,
+            "warm_p95_ms": 0.5677
+          },
+          "transcript": {
+            "targets": 9,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5383,
+            "warm_p95_ms": 0.5709
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5743,
+            "warm_p95_ms": 0.6347
+          },
+          "both": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.602,
+            "warm_p95_ms": 0.4537
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4345,
+            "warm_p95_ms": 0.493
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5594,
+            "warm_p95_ms": 0.6393
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4703,
+            "warm_p95_ms": 0.6338
+          },
+          "screen-only": {
+            "targets": 10,
+            "top1": 5,
+            "top3": 5,
+            "mrr": 0.525,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 5,
+            "screen_missed_any_rank": 4,
+            "cold_p95_ms": 0.5381,
+            "warm_p95_ms": 0.5677
+          },
+          "speech-only": {
+            "targets": 7,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5383,
+            "warm_p95_ms": 0.5709
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "target",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "Target 22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              6.0,
+              "Target 16 C"
+            ]
+          ],
+          "cold_ns": 434334,
+          "warm_ns": [
+            506833,
+            452250,
+            465000,
+            355500,
+            346000,
+            821542,
+            815875,
+            392083,
+            472750,
+            318500,
+            346875,
+            295959,
+            308333,
+            308042,
+            445375,
+            691208,
+            405458,
+            567208,
+            335500,
+            317875
+          ]
+        },
+        {
+          "q": "22 C",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              35.0,
+              "Target 22 C"
+            ]
+          ],
+          "cold_ns": 538083,
+          "warm_ns": [
+            487958,
+            475208,
+            423625,
+            287000,
+            304500,
+            691458,
+            464958,
+            424042,
+            331958,
+            340209,
+            356292,
+            331583,
+            333708,
+            344458,
+            387917,
+            568917,
+            382584,
+            418625,
+            319125,
+            328708
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 495833,
+          "warm_ns": [
+            638375,
+            317125,
+            421792,
+            327125,
+            371292,
+            777625,
+            392875,
+            596333,
+            311666,
+            385625,
+            336875,
+            327291,
+            304625,
+            326250,
+            385959,
+            521416,
+            345417,
+            387500,
+            340625,
+            299500
+          ]
+        },
+        {
+          "q": "seven minutes",
+          "kind": "transcript",
+          "interval": [
+            26,
+            28
+          ],
+          "expected": "seven minutes",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 448959,
+          "warm_ns": [
+            567042,
+            360166,
+            559959,
+            487833,
+            364458,
+            1248625,
+            492291,
+            401458,
+            351584,
+            341875,
+            330292,
+            378917,
+            313875,
+            356250,
+            394625,
+            343917,
+            391583,
+            336375,
+            329292,
+            332042
+          ]
+        },
+        {
+          "q": "eleven volts",
+          "kind": "transcript",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "eleven volts",
+          "tag": "conflict",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 434500,
+          "warm_ns": [
+            492959,
+            373916,
+            425000,
+            312958,
+            290166,
+            539166,
+            439333,
+            458291,
+            324000,
+            353917,
+            449459,
+            375375,
+            354542,
+            315458,
+            402167,
+            295292,
+            376709,
+            318667,
+            336291,
+            280417
+          ]
+        },
+        {
+          "q": "11 V",
+          "kind": "ocr",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "11 V",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 465042,
+          "warm_ns": [
+            697042,
+            556833,
+            457292,
+            315333,
+            339375,
+            484958,
+            312166,
+            534709,
+            318375,
+            396250,
+            567667,
+            374917,
+            302375,
+            293542,
+            391375,
+            475834,
+            307875,
+            291208,
+            321125,
+            295375
+          ]
+        },
+        {
+          "q": "17 V",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              49.0,
+              "17 V"
+            ]
+          ],
+          "cold_ns": 559375,
+          "warm_ns": [
+            696917,
+            504125,
+            522291,
+            325500,
+            303208,
+            639333,
+            336208,
+            414041,
+            354292,
+            348292,
+            475208,
+            318167,
+            319041,
+            315000,
+            357417,
+            329417,
+            351875,
+            368750,
+            298584,
+            351292
+          ]
+        },
+        {
+          "q": "water pressure",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 460958,
+          "warm_ns": [
+            510542,
+            495375,
+            1133917,
+            304333,
+            320125,
+            789416,
+            361125,
+            367667,
+            315291,
+            364625,
+            398833,
+            891542,
+            319292,
+            283625,
+            281459,
+            303833,
+            317417,
+            314750,
+            337958,
+            318959
+          ]
+        },
+        {
+          "q": "delta",
+          "kind": "transcript",
+          "interval": [
+            39,
+            41
+          ],
+          "expected": "commit the delta",
+          "tag": "repeated",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              2.0,
+              "delta = old"
+            ]
+          ],
+          "cold_ns": 470291,
+          "warm_ns": [
+            473542,
+            671875,
+            467958,
+            331917,
+            368875,
+            633792,
+            386333,
+            445084,
+            392333,
+            331875,
+            489083,
+            337083,
+            311375,
+            303167,
+            325459,
+            367959,
+            366167,
+            293833,
+            336625,
+            309792
+          ]
+        },
+        {
+          "q": "delta =",
+          "kind": "ocr",
+          "interval": [
+            48,
+            50
+          ],
+          "expected": "delta = new",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              2.0,
+              "delta = old"
+            ]
+          ],
+          "cold_ns": 483084,
+          "warm_ns": [
+            446875,
+            494375,
+            736208,
+            294917,
+            530834,
+            501458,
+            350417,
+            353167,
+            438167,
+            349000,
+            494417,
+            322916,
+            290875,
+            320917,
+            436083,
+            303542,
+            328833,
+            367667,
+            429041,
+            361417
+          ]
+        },
+        {
+          "q": "->",
+          "kind": "ocr",
+          "interval": [
+            14,
+            16
+          ],
+          "expected": "node->next",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              14.0,
+              "node->next"
+            ]
+          ],
+          "cold_ns": 399250,
+          "warm_ns": [
+            397125,
+            694625,
+            309542,
+            275417,
+            795625,
+            483708,
+            330125,
+            393375,
+            375583,
+            407625,
+            384417,
+            309042,
+            289125,
+            469958,
+            316792,
+            309958,
+            283667,
+            342000,
+            312250,
+            299917
+          ]
+        },
+        {
+          "q": "p()",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "p()",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              24.0,
+              "p()"
+            ]
+          ],
+          "cold_ns": 288209,
+          "warm_ns": [
+            437916,
+            454250,
+            305417,
+            301208,
+            410791,
+            480542,
+            300708,
+            372250,
+            367583,
+            413500,
+            412292,
+            323166,
+            296000,
+            338000,
+            348333,
+            340875,
+            311167,
+            313000,
+            398875,
+            303917
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            9,
+            11
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 282166,
+          "warm_ns": [
+            396750,
+            411125,
+            321291,
+            357375,
+            462667,
+            567667,
+            348625,
+            293125,
+            291917,
+            402333,
+            360459,
+            301083,
+            305542,
+            300750,
+            331458,
+            292416,
+            272667,
+            360125,
+            314417,
+            313166
+          ]
+        },
+        {
+          "q": "next value",
+          "kind": "transcript",
+          "interval": [
+            28,
+            30
+          ],
+          "expected": "next value",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 398000,
+          "warm_ns": [
+            406375,
+            389834,
+            314958,
+            287750,
+            454875,
+            570875,
+            383708,
+            398459,
+            289666,
+            469125,
+            337958,
+            287500,
+            316000,
+            345917,
+            314208,
+            270416,
+            309916,
+            293291,
+            386917,
+            334708
+          ]
+        },
+        {
+          "q": "q()",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 392916,
+          "warm_ns": [
+            360000,
+            398875,
+            481167,
+            301334,
+            496958,
+            452375,
+            362000,
+            337916,
+            360125,
+            432958,
+            335708,
+            286500,
+            303250,
+            388375,
+            291292,
+            380292,
+            462542,
+            272750,
+            329667,
+            358208
+          ]
+        },
+        {
+          "q": "Forecast",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "Q2",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [
+            [
+              "revenue",
+              "ocr",
+              4.0,
+              "Forecast | Q1 | 320k"
+            ]
+          ],
+          "cold_ns": 350750,
+          "warm_ns": [
+            392459,
+            376666,
+            436458,
+            319042,
+            541375,
+            566250,
+            357083,
+            375291,
+            342958,
+            402083,
+            371208,
+            299208,
+            465958,
+            293292,
+            309750,
+            519209,
+            434084,
+            343667,
+            318958,
+            382209
+          ]
+        },
+        {
+          "q": "488k",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "488k",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "ocr",
+              34.0,
+              "Forecast | Q2 | 488k"
+            ]
+          ],
+          "cold_ns": 349416,
+          "warm_ns": [
+            539917,
+            465667,
+            477833,
+            287792,
+            393000,
+            509750,
+            390250,
+            334083,
+            377625,
+            412459,
+            341208,
+            280750,
+            455208,
+            297291,
+            342667,
+            415916,
+            306542,
+            315667,
+            434166,
+            349750
+          ]
+        },
+        {
+          "q": "imports",
+          "kind": "transcript",
+          "interval": [
+            25,
+            27
+          ],
+          "expected": "rose sharply",
+          "tag": "speech-only",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 415333,
+          "warm_ns": [
+            526375,
+            468125,
+            427209,
+            276875,
+            507417,
+            524541,
+            402417,
+            358750,
+            408458,
+            453667,
+            341708,
+            271916,
+            411750,
+            334916,
+            335541,
+            366042,
+            318958,
+            307125,
+            403000,
+            350916
+          ]
+        },
+        {
+          "q": "ledger",
+          "kind": "either",
+          "interval": [
+            56,
+            58
+          ],
+          "expected": "Close the ledger",
+          "tag": "both",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "ocr",
+              56.0,
+              "Close the ledger."
+            ]
+          ],
+          "cold_ns": 602000,
+          "warm_ns": [
+            399667,
+            394000,
+            364000,
+            302875,
+            426417,
+            625292,
+            410250,
+            391000,
+            339041,
+            347750,
+            316375,
+            267583,
+            453750,
+            355291,
+            348125,
+            330458,
+            307125,
+            366459,
+            302500,
+            378375
+          ]
+        },
+        {
+          "q": "900k",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 492667,
+          "warm_ns": [
+            442875,
+            513042,
+            368375,
+            295583,
+            421833,
+            520917,
+            429583,
+            417375,
+            379875,
+            357583,
+            308958,
+            276417,
+            431916,
+            339000,
+            410625,
+            349125,
+            302792,
+            320542,
+            389416,
+            336292
+          ]
+        },
+        {
+          "q": "sample",
+          "kind": "ocr",
+          "interval": [
+            43,
+            45
+          ],
+          "expected": "Sample D",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": 4,
+          "jumps": [
+            [
+              "garden",
+              "ocr",
+              6.0,
+              "Sample A"
+            ],
+            [
+              "garden",
+              "ocr",
+              18.0,
+              "Sample B"
+            ],
+            [
+              "garden",
+              "ocr",
+              29.0,
+              "Sample C"
+            ],
+            [
+              "garden",
+              "ocr",
+              43.0,
+              "Sample D"
+            ],
+            [
+              "garden",
+              "ocr",
+              56.0,
+              "Sample E"
+            ]
+          ],
+          "cold_ns": 485500,
+          "warm_ns": [
+            375917,
+            490583,
+            379500,
+            291209,
+            486667,
+            396166,
+            396584,
+            399625,
+            337292,
+            423000,
+            353000,
+            282584,
+            491000,
+            303125,
+            434125,
+            341167,
+            321458,
+            302125,
+            410333,
+            353458
+          ]
+        },
+        {
+          "q": "sample C",
+          "kind": "ocr",
+          "interval": [
+            29,
+            31
+          ],
+          "expected": "Sample C",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "ocr",
+              29.0,
+              "Sample C"
+            ]
+          ],
+          "cold_ns": 457959,
+          "warm_ns": [
+            380625,
+            374375,
+            331000,
+            296709,
+            881917,
+            470500,
+            420625,
+            346375,
+            350625,
+            465833,
+            319167,
+            269917,
+            420209,
+            388291,
+            513083,
+            323042,
+            299500,
+            374458,
+            395209,
+            331625
+          ]
+        },
+        {
+          "q": "tray stays",
+          "kind": "transcript",
+          "interval": [
+            22,
+            24
+          ],
+          "expected": "tray stays covered",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 487917,
+          "warm_ns": [
+            503750,
+            443292,
+            284375,
+            325041,
+            970958,
+            489125,
+            389500,
+            445167,
+            311875,
+            586500,
+            339125,
+            279333,
+            389375,
+            359291,
+            483167,
+            389833,
+            337542,
+            365375,
+            387792,
+            287000
+          ]
+        },
+        {
+          "q": "dry seeds",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "dry seeds",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 538291,
+          "warm_ns": [
+            495417,
+            367500,
+            284000,
+            297083,
+            875000,
+            413167,
+            352459,
+            365625,
+            306667,
+            368958,
+            322208,
+            280833,
+            381250,
+            310500,
+            444833,
+            383208,
+            304167,
+            271709,
+            390458,
+            335875
+          ]
+        },
+        {
+          "q": "lilac",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 574291,
+          "warm_ns": [
+            562416,
+            388500,
+            286792,
+            313000,
+            527750,
+            963458,
+            368333,
+            389875,
+            303792,
+            365375,
+            286666,
+            283709,
+            317833,
+            371333,
+            634667,
+            383208,
+            323709,
+            338417,
+            363041,
+            330291
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "index_bytes": 20480,
+      "documents": {
+        "ocr": 37,
+        "transcript": 12
+      },
+      "sdk": {
+        "cold_p95_ms": 7.2723,
+        "warm_p95_ms": 4.637
+      },
+      "overall": {
+        "targets": 20,
+        "top1": 13,
+        "top3": 14,
+        "mrr": 0.6875,
+        "absent": 5,
+        "false_jumps": 1,
+        "screen_only": 10,
+        "screen_missed_at_3": 5,
+        "screen_missed_any_rank": 4,
+        "cold_p95_ms": 0.7176,
+        "warm_p95_ms": 0.4482
+      },
+      "groups": {
+        "recording": {
+          "garden": {
+            "targets": 4,
+            "top1": 3,
+            "top3": 3,
+            "mrr": 0.8125,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.3141,
+            "warm_p95_ms": 0.4195
+          },
+          "iterator": {
+            "targets": 6,
+            "top1": 3,
+            "top3": 4,
+            "mrr": 0.583333,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.3769,
+            "warm_p95_ms": 0.4571
+          },
+          "revenue": {
+            "targets": 4,
+            "top1": 3,
+            "top3": 3,
+            "mrr": 0.75,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.3417,
+            "warm_p95_ms": 0.4741
+          },
+          "thermostat": {
+            "targets": 6,
+            "top1": 4,
+            "top3": 4,
+            "mrr": 0.666667,
+            "absent": 2,
+            "false_jumps": 1,
+            "screen_only": 3,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 2,
+            "cold_p95_ms": 0.8574,
+            "warm_p95_ms": 0.4502
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5879,
+            "warm_p95_ms": 0.4447
+          },
+          "either": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.2918,
+            "warm_p95_ms": 0.4358
+          },
+          "ocr": {
+            "targets": 10,
+            "top1": 5,
+            "top3": 5,
+            "mrr": 0.525,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 5,
+            "screen_missed_any_rank": 4,
+            "cold_p95_ms": 0.8574,
+            "warm_p95_ms": 0.4471
+          },
+          "transcript": {
+            "targets": 9,
+            "top1": 7,
+            "top3": 8,
+            "mrr": 0.833333,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.7176,
+            "warm_p95_ms": 0.454
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4519,
+            "warm_p95_ms": 0.4388
+          },
+          "both": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.2918,
+            "warm_p95_ms": 0.4358
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4271,
+            "warm_p95_ms": 0.4412
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5879,
+            "warm_p95_ms": 0.4759
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.3769,
+            "warm_p95_ms": 0.6338
+          },
+          "screen-only": {
+            "targets": 10,
+            "top1": 5,
+            "top3": 5,
+            "mrr": 0.525,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 10,
+            "screen_missed_at_3": 5,
+            "screen_missed_any_rank": 4,
+            "cold_p95_ms": 0.8574,
+            "warm_p95_ms": 0.4471
+          },
+          "speech-only": {
+            "targets": 7,
+            "top1": 6,
+            "top3": 7,
+            "mrr": 0.928571,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.7176,
+            "warm_p95_ms": 0.4443
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "target",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "Target 22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              6.0,
+              "Target 16 C"
+            ]
+          ],
+          "cold_ns": 857375,
+          "warm_ns": [
+            325000,
+            387708,
+            358708,
+            298958,
+            400125,
+            328500,
+            378625,
+            426917,
+            308708,
+            388542,
+            445375,
+            330666,
+            332333,
+            414791,
+            422916,
+            381916,
+            348250,
+            395875,
+            375500,
+            338542
+          ],
+          "sdk_cold_ns": 6016167,
+          "sdk_warm_ns": [
+            3388291,
+            3737042,
+            4749500
+          ]
+        },
+        {
+          "q": "22 C",
+          "kind": "ocr",
+          "interval": [
+            35,
+            37
+          ],
+          "expected": "22 C",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              35.0,
+              "Target 22 C"
+            ]
+          ],
+          "cold_ns": 495042,
+          "warm_ns": [
+            291750,
+            326334,
+            324708,
+            345167,
+            396958,
+            335833,
+            378000,
+            421583,
+            360042,
+            432291,
+            413166,
+            354500,
+            388875,
+            341333,
+            355792,
+            357042,
+            350958,
+            408333,
+            338542,
+            391375
+          ],
+          "sdk_cold_ns": 5289333,
+          "sdk_warm_ns": [
+            3760875,
+            3708375,
+            3817875
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              4.0,
+              "The relay is open."
+            ],
+            [
+              "iterator",
+              "transcript",
+              9.0,
+              "The relay is open."
+            ]
+          ],
+          "cold_ns": 717583,
+          "warm_ns": [
+            288667,
+            304541,
+            339375,
+            318000,
+            406125,
+            341375,
+            384583,
+            412375,
+            325750,
+            458833,
+            355750,
+            332250,
+            347375,
+            388833,
+            349917,
+            362250,
+            386166,
+            428417,
+            404458,
+            447416
+          ],
+          "sdk_cold_ns": 5179459,
+          "sdk_warm_ns": [
+            4052375,
+            3906041,
+            3750833
+          ]
+        },
+        {
+          "q": "seven minutes",
+          "kind": "transcript",
+          "interval": [
+            26,
+            28
+          ],
+          "expected": "seven minutes",
+          "tag": "speech-only",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              26.0,
+              "Hold for seven minutes."
+            ]
+          ],
+          "cold_ns": 437625,
+          "warm_ns": [
+            335625,
+            344916,
+            315375,
+            293167,
+            444334,
+            365958,
+            368791,
+            386834,
+            328334,
+            513791,
+            441333,
+            286334,
+            353958,
+            305916,
+            414792,
+            362375,
+            353875,
+            490750,
+            412709,
+            348458
+          ],
+          "sdk_cold_ns": 5113250,
+          "sdk_warm_ns": [
+            3974625,
+            4072209,
+            4163167
+          ]
+        },
+        {
+          "q": "eleven volts",
+          "kind": "transcript",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "eleven volts",
+          "tag": "conflict",
+          "recording": "thermostat",
+          "rank": 1,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              49.0,
+              "The panel reads eleven volts."
+            ]
+          ],
+          "cold_ns": 427083,
+          "warm_ns": [
+            282625,
+            337541,
+            290500,
+            343833,
+            441166,
+            325334,
+            384083,
+            397083,
+            342084,
+            401958,
+            421000,
+            372667,
+            340750,
+            340292,
+            351666,
+            337875,
+            353000,
+            455166,
+            376208,
+            359708
+          ],
+          "sdk_cold_ns": 6981750,
+          "sdk_warm_ns": [
+            3588417,
+            3590291,
+            3805666
+          ]
+        },
+        {
+          "q": "11 V",
+          "kind": "ocr",
+          "interval": [
+            49,
+            51
+          ],
+          "expected": "11 V",
+          "tag": "screen-only",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 403125,
+          "warm_ns": [
+            280917,
+            312792,
+            327625,
+            285875,
+            388792,
+            450459,
+            339875,
+            398042,
+            368417,
+            419750,
+            438958,
+            380166,
+            320417,
+            332708,
+            328916,
+            347541,
+            401166,
+            407167,
+            361750,
+            450208
+          ],
+          "sdk_cold_ns": 6297250,
+          "sdk_warm_ns": [
+            4829084,
+            4565500,
+            4397833
+          ]
+        },
+        {
+          "q": "17 V",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [
+            [
+              "thermostat",
+              "ocr",
+              49.0,
+              "17 V"
+            ]
+          ],
+          "cold_ns": 587875,
+          "warm_ns": [
+            334167,
+            362333,
+            330709,
+            292208,
+            475916,
+            410834,
+            355250,
+            439042,
+            332417,
+            439958,
+            360500,
+            383750,
+            353125,
+            426167,
+            348000,
+            314667,
+            382375,
+            510542,
+            372834,
+            415917
+          ],
+          "sdk_cold_ns": 7351625,
+          "sdk_warm_ns": [
+            4228542,
+            4046166,
+            4132291
+          ]
+        },
+        {
+          "q": "water pressure",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "thermostat",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 451875,
+          "warm_ns": [
+            280750,
+            315583,
+            359000,
+            358125,
+            412375,
+            379208,
+            321041,
+            305417,
+            336791,
+            469625,
+            306458,
+            363250,
+            331208,
+            398833,
+            379167,
+            359917,
+            397208,
+            394542,
+            339000,
+            438792
+          ],
+          "sdk_cold_ns": 5480000,
+          "sdk_warm_ns": [
+            3960041,
+            4172333,
+            3781542
+          ]
+        },
+        {
+          "q": "delta",
+          "kind": "transcript",
+          "interval": [
+            39,
+            41
+          ],
+          "expected": "commit the delta",
+          "tag": "repeated",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              2.0,
+              "delta = old"
+            ]
+          ],
+          "cold_ns": 376875,
+          "warm_ns": [
+            293334,
+            332333,
+            416000,
+            344792,
+            401916,
+            416958,
+            348958,
+            327917,
+            377041,
+            796083,
+            389667,
+            309250,
+            428834,
+            633792,
+            375375,
+            454000,
+            396416,
+            457125,
+            318000,
+            445750
+          ],
+          "sdk_cold_ns": 7272292,
+          "sdk_warm_ns": [
+            3884000,
+            3785334,
+            3963459
+          ]
+        },
+        {
+          "q": "delta =",
+          "kind": "ocr",
+          "interval": [
+            48,
+            50
+          ],
+          "expected": "delta = new",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              2.0,
+              "delta = old"
+            ]
+          ],
+          "cold_ns": 351709,
+          "warm_ns": [
+            348667,
+            365209,
+            408750,
+            341750,
+            429208,
+            420875,
+            384083,
+            336792,
+            347333,
+            448167,
+            339125,
+            440042,
+            379875,
+            341875,
+            350959,
+            447125,
+            406792,
+            464166,
+            411167,
+            440625
+          ],
+          "sdk_cold_ns": 5460750,
+          "sdk_warm_ns": [
+            3770708,
+            4495083,
+            4187584
+          ]
+        },
+        {
+          "q": "->",
+          "kind": "ocr",
+          "interval": [
+            14,
+            16
+          ],
+          "expected": "node->next",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              14.0,
+              "node->next"
+            ]
+          ],
+          "cold_ns": 296584,
+          "warm_ns": [
+            287583,
+            309333,
+            400291,
+            373958,
+            392000,
+            411875,
+            402875,
+            315292,
+            357000,
+            325792,
+            337542,
+            361208,
+            305792,
+            358042,
+            372333,
+            364125,
+            386792,
+            372334,
+            387791,
+            480959
+          ],
+          "sdk_cold_ns": 5498750,
+          "sdk_warm_ns": [
+            3598833,
+            3762250,
+            3660334
+          ]
+        },
+        {
+          "q": "p()",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "p()",
+          "tag": "screen-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "ocr",
+              24.0,
+              "p()"
+            ]
+          ],
+          "cold_ns": 350791,
+          "warm_ns": [
+            279167,
+            336916,
+            414791,
+            321208,
+            440083,
+            469083,
+            338750,
+            345042,
+            372666,
+            334500,
+            432375,
+            342833,
+            362750,
+            381042,
+            376833,
+            363000,
+            317417,
+            374334,
+            402375,
+            465083
+          ],
+          "sdk_cold_ns": 5606375,
+          "sdk_warm_ns": [
+            3889042,
+            3943167,
+            4101417
+          ]
+        },
+        {
+          "q": "relay is open",
+          "kind": "transcript",
+          "interval": [
+            9,
+            11
+          ],
+          "expected": "relay is open",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": 2,
+          "jumps": [
+            [
+              "thermostat",
+              "transcript",
+              4.0,
+              "The relay is open."
+            ],
+            [
+              "iterator",
+              "transcript",
+              9.0,
+              "The relay is open."
+            ]
+          ],
+          "cold_ns": 313542,
+          "warm_ns": [
+            366333,
+            336541,
+            398250,
+            349833,
+            440583,
+            385416,
+            352584,
+            310041,
+            329459,
+            351459,
+            348125,
+            347208,
+            337833,
+            339000,
+            321417,
+            346708,
+            317625,
+            373583,
+            340667,
+            864542
+          ],
+          "sdk_cold_ns": 5794166,
+          "sdk_warm_ns": [
+            3771834,
+            4637000,
+            3622666
+          ]
+        },
+        {
+          "q": "next value",
+          "kind": "transcript",
+          "interval": [
+            28,
+            30
+          ],
+          "expected": "next value",
+          "tag": "speech-only",
+          "recording": "iterator",
+          "rank": 1,
+          "jumps": [
+            [
+              "iterator",
+              "transcript",
+              28.0,
+              "Inspect the next value."
+            ]
+          ],
+          "cold_ns": 292917,
+          "warm_ns": [
+            365750,
+            296417,
+            395083,
+            330500,
+            369375,
+            315208,
+            331834,
+            330375,
+            345750,
+            414417,
+            320375,
+            325166,
+            321834,
+            314208,
+            349958,
+            344959,
+            303709,
+            440333,
+            319416,
+            343417
+          ],
+          "sdk_cold_ns": 5565375,
+          "sdk_warm_ns": [
+            3837833,
+            3814417,
+            3864917
+          ]
+        },
+        {
+          "q": "q()",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "iterator",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 299750,
+          "warm_ns": [
+            356500,
+            289917,
+            367458,
+            339792,
+            360250,
+            340792,
+            332125,
+            314959,
+            338541,
+            342834,
+            351959,
+            407667,
+            292708,
+            339666,
+            428875,
+            352792,
+            317958,
+            392500,
+            318083,
+            319209
+          ],
+          "sdk_cold_ns": 5496542,
+          "sdk_warm_ns": [
+            3814042,
+            3820833,
+            3755750
+          ]
+        },
+        {
+          "q": "Forecast",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "Q2",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [
+            [
+              "revenue",
+              "ocr",
+              4.0,
+              "Forecast | Q1 | 320k"
+            ]
+          ],
+          "cold_ns": 296625,
+          "warm_ns": [
+            416208,
+            347917,
+            349458,
+            304916,
+            337375,
+            690875,
+            367459,
+            331875,
+            339459,
+            392250,
+            330042,
+            440667,
+            371083,
+            348625,
+            474084,
+            328042,
+            339875,
+            351458,
+            345875,
+            346459
+          ],
+          "sdk_cold_ns": 5433583,
+          "sdk_warm_ns": [
+            3879625,
+            3734625,
+            3744625
+          ]
+        },
+        {
+          "q": "488k",
+          "kind": "ocr",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "488k",
+          "tag": "screen-only",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "ocr",
+              34.0,
+              "Forecast | Q2 | 488k"
+            ]
+          ],
+          "cold_ns": 290875,
+          "warm_ns": [
+            391250,
+            336708,
+            320250,
+            318042,
+            326875,
+            328208,
+            331792,
+            326250,
+            438291,
+            343750,
+            354875,
+            417958,
+            384208,
+            379584,
+            495791,
+            345000,
+            285833,
+            383958,
+            334417,
+            358000
+          ],
+          "sdk_cold_ns": 5397625,
+          "sdk_warm_ns": [
+            3752917,
+            3930333,
+            3834500
+          ]
+        },
+        {
+          "q": "imports",
+          "kind": "transcript",
+          "interval": [
+            25,
+            27
+          ],
+          "expected": "rose sharply",
+          "tag": "speech-only",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "transcript",
+              25.0,
+              "Imports rose sharply."
+            ]
+          ],
+          "cold_ns": 341709,
+          "warm_ns": [
+            409666,
+            287458,
+            318667,
+            348417,
+            363167,
+            325125,
+            369833,
+            796542,
+            357750,
+            322250,
+            329917,
+            412375,
+            295500,
+            372833,
+            413042,
+            360042,
+            311250,
+            321083,
+            333958,
+            399833
+          ],
+          "sdk_cold_ns": 6133458,
+          "sdk_warm_ns": [
+            3955333,
+            3996333,
+            3842750
+          ]
+        },
+        {
+          "q": "ledger",
+          "kind": "either",
+          "interval": [
+            56,
+            58
+          ],
+          "expected": "Close the ledger",
+          "tag": "both",
+          "recording": "revenue",
+          "rank": 1,
+          "jumps": [
+            [
+              "revenue",
+              "transcript",
+              56.0,
+              "Close the ledger."
+            ]
+          ],
+          "cold_ns": 291750,
+          "warm_ns": [
+            428125,
+            326500,
+            285416,
+            308416,
+            368167,
+            289250,
+            362458,
+            435833,
+            333125,
+            355000,
+            325583,
+            427667,
+            329250,
+            314709,
+            445750,
+            392958,
+            332500,
+            363500,
+            321041,
+            347708
+          ],
+          "sdk_cold_ns": 5149708,
+          "sdk_warm_ns": [
+            4022042,
+            3612666,
+            3717625
+          ]
+        },
+        {
+          "q": "900k",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "revenue",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 281541,
+          "warm_ns": [
+            424875,
+            293333,
+            267542,
+            319750,
+            351375,
+            325625,
+            357000,
+            296750,
+            331167,
+            311417,
+            327959,
+            507500,
+            284167,
+            388166,
+            427959,
+            357584,
+            295833,
+            498833,
+            368542,
+            332209
+          ],
+          "sdk_cold_ns": 5330042,
+          "sdk_warm_ns": [
+            4018500,
+            3762500,
+            3729041
+          ]
+        },
+        {
+          "q": "sample",
+          "kind": "ocr",
+          "interval": [
+            43,
+            45
+          ],
+          "expected": "Sample D",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": 4,
+          "jumps": [
+            [
+              "garden",
+              "ocr",
+              6.0,
+              "Sample A"
+            ],
+            [
+              "garden",
+              "ocr",
+              18.0,
+              "Sample B"
+            ],
+            [
+              "garden",
+              "ocr",
+              29.0,
+              "Sample C"
+            ],
+            [
+              "garden",
+              "ocr",
+              43.0,
+              "Sample D"
+            ],
+            [
+              "garden",
+              "ocr",
+              56.0,
+              "Sample E"
+            ]
+          ],
+          "cold_ns": 293125,
+          "warm_ns": [
+            414459,
+            306875,
+            310625,
+            398208,
+            329916,
+            327625,
+            346500,
+            316167,
+            340375,
+            327125,
+            419667,
+            379500,
+            293875,
+            354417,
+            401125,
+            328417,
+            402792,
+            353000,
+            407500,
+            360709
+          ],
+          "sdk_cold_ns": 5459041,
+          "sdk_warm_ns": [
+            3759875,
+            3921709,
+            3815833
+          ]
+        },
+        {
+          "q": "sample C",
+          "kind": "ocr",
+          "interval": [
+            29,
+            31
+          ],
+          "expected": "Sample C",
+          "tag": "screen-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "ocr",
+              29.0,
+              "Sample C"
+            ]
+          ],
+          "cold_ns": 314084,
+          "warm_ns": [
+            378959,
+            396750,
+            275208,
+            382417,
+            307958,
+            313125,
+            408417,
+            335500,
+            332084,
+            284958,
+            352917,
+            326833,
+            363334,
+            339584,
+            374875,
+            348583,
+            356500,
+            327583,
+            361334,
+            328959
+          ],
+          "sdk_cold_ns": 5471458,
+          "sdk_warm_ns": [
+            3759541,
+            4741167,
+            3995708
+          ]
+        },
+        {
+          "q": "tray stays",
+          "kind": "transcript",
+          "interval": [
+            22,
+            24
+          ],
+          "expected": "tray stays covered",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "transcript",
+              22.0,
+              "The tray stays covered."
+            ]
+          ],
+          "cold_ns": 291500,
+          "warm_ns": [
+            358417,
+            407000,
+            274917,
+            379375,
+            293833,
+            328000,
+            366875,
+            351667,
+            312666,
+            342459,
+            373208,
+            309917,
+            410042,
+            329417,
+            367417,
+            356667,
+            338583,
+            388042,
+            344583,
+            312208
+          ],
+          "sdk_cold_ns": 5272834,
+          "sdk_warm_ns": [
+            4025709,
+            3812125,
+            4370750
+          ]
+        },
+        {
+          "q": "dry seeds",
+          "kind": "transcript",
+          "interval": [
+            4,
+            6
+          ],
+          "expected": "dry seeds",
+          "tag": "speech-only",
+          "recording": "garden",
+          "rank": 1,
+          "jumps": [
+            [
+              "garden",
+              "transcript",
+              4.0,
+              "Start with dry seeds."
+            ]
+          ],
+          "cold_ns": 286250,
+          "warm_ns": [
+            320333,
+            373583,
+            307750,
+            387041,
+            339834,
+            351125,
+            361042,
+            453750,
+            372000,
+            409500,
+            355458,
+            400667,
+            365125,
+            328917,
+            320000,
+            341834,
+            379292,
+            323584,
+            340209,
+            349000
+          ],
+          "sdk_cold_ns": 5225417,
+          "sdk_warm_ns": [
+            4182333,
+            3828583,
+            3732708
+          ]
+        },
+        {
+          "q": "lilac",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "garden",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 284542,
+          "warm_ns": [
+            363750,
+            356125,
+            271083,
+            418334,
+            327875,
+            323166,
+            419500,
+            330375,
+            357584,
+            434208,
+            338250,
+            305792,
+            444750,
+            437875,
+            355916,
+            316250,
+            336292,
+            321792,
+            324209,
+            325958
+          ],
+          "sdk_cold_ns": 5539792,
+          "sdk_warm_ns": [
+            3854542,
+            3821750,
+            3984750
+          ]
+        }
+      ]
+    }
+  }
+}

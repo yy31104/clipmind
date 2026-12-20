@@ -83,6 +83,12 @@ def analysis_time_range(duration: float, states: int, candidates: int, config: S
     workers = max(1, config.max_ocr)
     text = ((states * .03 / workers, states * .7 / workers) if native_text else
             (states * .2 / workers, states * 4 / workers))
+    if asr == "skipped":
+        speech = (0, 0)
+        basis = basis.split(", ")[1]
+    if ocr == "skipped":
+        text = (0, 0)
+        basis = "Frame sampling" if asr == "skipped" else basis.split(", ")[0]
     encoding = (candidates * .005 + 2, candidates * .04 + 10)
     lower = math.ceil(max(speech[0], text[0]) + encoding[0])
     upper = math.ceil(max(speech[1], text[1]) + encoding[1])
@@ -100,7 +106,7 @@ def estimate(
     ocr_provider: str | None = None,
 ) -> CostEstimate:
     states = len(canonical_candidates)
-    ocr_seconds = round(states * config.estimated_ocr_seconds_per_state, 1)
+    ocr_seconds = 0 if ocr_provider == "skipped" else round(states * config.estimated_ocr_seconds_per_state, 1)
     pack_mb = round(states * config.estimated_pack_mb_per_state, 1)
     exceeded: list[str] = []
     if states > config.max_canonical_states:

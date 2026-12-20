@@ -1,0 +1,4072 @@
+{
+  "split": "dev",
+  "manifest_sha256": "9e64b4b7f8206ebf6683440cf60a230310a449eaacbabbbe2907566c85392415",
+  "packs_sha256": "21b489ae1458a2f17373ca74176f97af4ec5bd39ead5b1f19d1a338e937069b4",
+  "index_sha256": "3dfa49689510876319539f91bf68442100f07ce087b1246d4911a55aca9c1318",
+  "repeats": 20,
+  "modes": {
+    "transcript": {
+      "index_bytes": 20480,
+      "documents": {
+        "transcript": 12
+      },
+      "sdk": null,
+      "overall": {
+        "targets": 21,
+        "top1": 9,
+        "top3": 10,
+        "mrr": 0.452381,
+        "absent": 5,
+        "false_jumps": 0,
+        "screen_only": 11,
+        "screen_missed_at_3": 11,
+        "screen_missed_any_rank": 11,
+        "cold_p95_ms": 0.7887,
+        "warm_p95_ms": 0.6296
+      },
+      "groups": {
+        "recording": {
+          "arrays": {
+            "targets": 5,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.4,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 3,
+            "screen_missed_any_rank": 3,
+            "cold_p95_ms": 0.736,
+            "warm_p95_ms": 0.6438
+          },
+          "colors": {
+            "targets": 4,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 2,
+            "cold_p95_ms": 0.5032,
+            "warm_p95_ms": 0.7758
+          },
+          "harbor": {
+            "targets": 6,
+            "top1": 3,
+            "top3": 3,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 3,
+            "screen_missed_any_rank": 3,
+            "cold_p95_ms": 0.534,
+            "warm_p95_ms": 0.5853
+          },
+          "queue-lab": {
+            "targets": 6,
+            "top1": 2,
+            "top3": 3,
+            "mrr": 0.416667,
+            "absent": 2,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 3,
+            "screen_missed_any_rank": 3,
+            "cold_p95_ms": 1.1818,
+            "warm_p95_ms": 0.6082
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5227,
+            "warm_p95_ms": 0.6303
+          },
+          "either": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4735,
+            "warm_p95_ms": 0.5517
+          },
+          "ocr": {
+            "targets": 11,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 11,
+            "screen_missed_any_rank": 11,
+            "cold_p95_ms": 1.1818,
+            "warm_p95_ms": 0.6162
+          },
+          "transcript": {
+            "targets": 8,
+            "top1": 7,
+            "top3": 8,
+            "mrr": 0.9375,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.736,
+            "warm_p95_ms": 0.6519
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5227,
+            "warm_p95_ms": 0.6303
+          },
+          "both": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4735,
+            "warm_p95_ms": 0.5517
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5298,
+            "warm_p95_ms": 0.6027
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4831,
+            "warm_p95_ms": 0.5363
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6443,
+            "warm_p95_ms": 0.5591
+          },
+          "screen-only": {
+            "targets": 11,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 11,
+            "screen_missed_any_rank": 11,
+            "cold_p95_ms": 1.1818,
+            "warm_p95_ms": 0.6162
+          },
+          "speech-only": {
+            "targets": 6,
+            "top1": 5,
+            "top3": 6,
+            "mrr": 0.916667,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.736,
+            "warm_p95_ms": 0.6816
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "retry_limit",
+          "kind": "ocr",
+          "interval": [
+            36,
+            38
+          ],
+          "expected": "retry_limit = 5",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 788750,
+          "warm_ns": [
+            549792,
+            566125,
+            362750,
+            620458,
+            487750,
+            411958,
+            436416,
+            471417,
+            493500,
+            439542,
+            979292,
+            363625,
+            436834,
+            437542,
+            361500,
+            343292,
+            375125,
+            463542,
+            307125,
+            310292
+          ]
+        },
+        {
+          "q": "push_back(",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "queue.push_back(item);",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 1181792,
+          "warm_ns": [
+            441541,
+            422292,
+            323166,
+            481416,
+            399208,
+            371208,
+            388542,
+            454209,
+            523459,
+            385375,
+            569458,
+            416375,
+            535208,
+            394042,
+            303833,
+            323416,
+            339541,
+            456708,
+            373250,
+            291625
+          ]
+        },
+        {
+          "q": "drain the buffer",
+          "kind": "transcript",
+          "interval": [
+            27,
+            30
+          ],
+          "expected": "before shutdown",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "transcript",
+              27.0,
+              "We drain the buffer before shutdown."
+            ]
+          ],
+          "cold_ns": 706916,
+          "warm_ns": [
+            468583,
+            604042,
+            337458,
+            473458,
+            378500,
+            421708,
+            601958,
+            681583,
+            480250,
+            365917,
+            420083,
+            462500,
+            471917,
+            378833,
+            489334,
+            527750,
+            354583,
+            364375,
+            385333,
+            366458
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            7,
+            9
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              5.0,
+              "The green switch is ready."
+            ],
+            [
+              "queue-lab",
+              "transcript",
+              7.0,
+              "The green switch is ready."
+            ]
+          ],
+          "cold_ns": 468625,
+          "warm_ns": [
+            427500,
+            478667,
+            421250,
+            503459,
+            386167,
+            337584,
+            513250,
+            713666,
+            487125,
+            443042,
+            574333,
+            415875,
+            568708,
+            608208,
+            401208,
+            457709,
+            414584,
+            334250,
+            390417,
+            351333
+          ]
+        },
+        {
+          "q": "18 percent",
+          "kind": "transcript",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "18 percent",
+          "tag": "conflict",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "transcript",
+              44.0,
+              "Only 18 percent is in use."
+            ]
+          ],
+          "cold_ns": 529750,
+          "warm_ns": [
+            573500,
+            528375,
+            333500,
+            372959,
+            510333,
+            379292,
+            445167,
+            602667,
+            420292,
+            457292,
+            889000,
+            510208,
+            541208,
+            478167,
+            377750,
+            559792,
+            326875,
+            361292,
+            411042,
+            412333
+          ]
+        },
+        {
+          "q": "CPU 18%",
+          "kind": "ocr",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "CPU 18%",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 460500,
+          "warm_ns": [
+            528875,
+            584667,
+            409000,
+            340875,
+            495709,
+            419375,
+            360625,
+            492083,
+            489125,
+            412458,
+            536792,
+            473000,
+            449417,
+            402209,
+            387125,
+            482458,
+            353416,
+            514000,
+            370917,
+            359375
+          ]
+        },
+        {
+          "q": "CPU 81%",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 483083,
+          "warm_ns": [
+            675709,
+            425208,
+            392542,
+            511667,
+            488166,
+            327750,
+            314750,
+            463625,
+            536292,
+            478167,
+            400167,
+            438542,
+            444334,
+            452084,
+            371541,
+            399541,
+            400375,
+            381792,
+            338833,
+            311834
+          ]
+        },
+        {
+          "q": "crystal jellyfish",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 452708,
+          "warm_ns": [
+            723291,
+            342584,
+            334250,
+            499042,
+            458458,
+            392292,
+            575542,
+            534500,
+            630334,
+            421875,
+            432417,
+            507958,
+            534209,
+            424125,
+            369625,
+            385000,
+            314417,
+            350334,
+            339958,
+            357916
+          ]
+        },
+        {
+          "q": "berth",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Berth B",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 526250,
+          "warm_ns": [
+            585250,
+            425541,
+            331291,
+            488417,
+            511084,
+            426791,
+            480083,
+            579792,
+            467917,
+            434958,
+            733000,
+            449792,
+            572500,
+            435958,
+            385458,
+            360375,
+            361959,
+            339083,
+            337625,
+            400709
+          ]
+        },
+        {
+          "q": "tide",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 521792,
+          "warm_ns": [
+            570500,
+            310500,
+            361833,
+            379292,
+            466334,
+            457000,
+            420250,
+            470416,
+            362584,
+            480917,
+            953417,
+            465667,
+            605416,
+            448875,
+            345042,
+            371791,
+            409959,
+            305084,
+            296041,
+            350625
+          ]
+        },
+        {
+          "q": "4.7 m",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 530833,
+          "warm_ns": [
+            596625,
+            311292,
+            310875,
+            345125,
+            510833,
+            437250,
+            424125,
+            463041,
+            442000,
+            443875,
+            525875,
+            616209,
+            417917,
+            508875,
+            371083,
+            360750,
+            341042,
+            339500,
+            329875,
+            346875
+          ]
+        },
+        {
+          "q": "night ferry",
+          "kind": "transcript",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "night ferry waits",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              19.0,
+              "The night ferry waits here."
+            ]
+          ],
+          "cold_ns": 534041,
+          "warm_ns": [
+            469292,
+            369667,
+            332625,
+            379167,
+            448042,
+            384791,
+            540792,
+            464042,
+            399375,
+            531500,
+            487875,
+            626000,
+            366833,
+            559792,
+            412958,
+            351792,
+            340000,
+            390166,
+            301250,
+            469084
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            5,
+            7
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              5.0,
+              "The green switch is ready."
+            ],
+            [
+              "queue-lab",
+              "transcript",
+              7.0,
+              "The green switch is ready."
+            ]
+          ],
+          "cold_ns": 480875,
+          "warm_ns": [
+            506333,
+            454000,
+            335709,
+            435167,
+            418917,
+            408667,
+            487625,
+            421250,
+            532208,
+            470750,
+            697083,
+            477708,
+            349750,
+            505541,
+            423792,
+            355000,
+            352916,
+            390125,
+            290417,
+            363500
+          ]
+        },
+        {
+          "q": "gate nine",
+          "kind": "either",
+          "interval": [
+            51,
+            53
+          ],
+          "expected": "gate nine",
+          "tag": "both",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              51.0,
+              "Board at gate nine."
+            ]
+          ],
+          "cold_ns": 473459,
+          "warm_ns": [
+            544541,
+            462875,
+            302208,
+            421209,
+            388208,
+            411417,
+            401250,
+            384500,
+            457375,
+            413416,
+            545292,
+            483417,
+            330000,
+            447708,
+            367667,
+            400250,
+            323583,
+            372209,
+            310416,
+            383625
+          ]
+        },
+        {
+          "q": "ferry cancelled",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 438917,
+          "warm_ns": [
+            555791,
+            532708,
+            368333,
+            470250,
+            554667,
+            380833,
+            424375,
+            392041,
+            575958,
+            395792,
+            482333,
+            371708,
+            390000,
+            427625,
+            322166,
+            388584,
+            340875,
+            318250,
+            305416,
+            449500
+          ]
+        },
+        {
+          "q": "snapshot",
+          "kind": "transcript",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "snapshot is final",
+          "tag": "repeated",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "transcript",
+              34.0,
+              "The snapshot is final."
+            ]
+          ],
+          "cold_ns": 644291,
+          "warm_ns": [
+            559125,
+            544625,
+            414166,
+            503666,
+            651917,
+            423792,
+            372125,
+            418500,
+            488666,
+            423167,
+            413417,
+            333709,
+            513541,
+            454708,
+            423208,
+            350500,
+            403167,
+            317334,
+            350833,
+            406708
+          ]
+        },
+        {
+          "q": "snapshot[",
+          "kind": "ocr",
+          "interval": [
+            53,
+            55
+          ],
+          "expected": "snapshot[2]",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 614916,
+          "warm_ns": [
+            503500,
+            490625,
+            432000,
+            447125,
+            502459,
+            482584,
+            395416,
+            489208,
+            443708,
+            453416,
+            659667,
+            362625,
+            530333,
+            430500,
+            457709,
+            312542,
+            398791,
+            302084,
+            347708,
+            338208
+          ]
+        },
+        {
+          "q": "!=",
+          "kind": "ocr",
+          "interval": [
+            17,
+            19
+          ],
+          "expected": "A != B",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 516166,
+          "warm_ns": [
+            480625,
+            556917,
+            690209,
+            423666,
+            515459,
+            431125,
+            629583,
+            383125,
+            404167,
+            523292,
+            530625,
+            366458,
+            406333,
+            395375,
+            356917,
+            369625,
+            418209,
+            446750,
+            383333,
+            418041
+          ]
+        },
+        {
+          "q": "x++",
+          "kind": "ocr",
+          "interval": [
+            46,
+            48
+          ],
+          "expected": "x++",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 592084,
+          "warm_ns": [
+            472459,
+            437042,
+            903583,
+            594167,
+            527458,
+            534458,
+            598041,
+            476792,
+            397958,
+            532541,
+            403500,
+            380000,
+            395875,
+            464084,
+            362583,
+            320958,
+            489833,
+            404916,
+            368458,
+            411750
+          ]
+        },
+        {
+          "q": "rotate twice",
+          "kind": "transcript",
+          "interval": [
+            50,
+            52
+          ],
+          "expected": "rotate twice",
+          "tag": "speech-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "transcript",
+              50.0,
+              "Do not rotate twice."
+            ]
+          ],
+          "cold_ns": 736042,
+          "warm_ns": [
+            457500,
+            496750,
+            643750,
+            504000,
+            397375,
+            490667,
+            522333,
+            403833,
+            402541,
+            682667,
+            368292,
+            450541,
+            381416,
+            468292,
+            351875,
+            373250,
+            492625,
+            425458,
+            347000,
+            449125
+          ]
+        },
+        {
+          "q": "x--",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 522666,
+          "warm_ns": [
+            428000,
+            490792,
+            934292,
+            488500,
+            451875,
+            434375,
+            469125,
+            372791,
+            371416,
+            628167,
+            367292,
+            358667,
+            461959,
+            547042,
+            326500,
+            454584,
+            466792,
+            449084,
+            483250,
+            405583
+          ]
+        },
+        {
+          "q": "gamma",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Gamma 1.7",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 486042,
+          "warm_ns": [
+            516625,
+            535959,
+            671167,
+            612000,
+            510875,
+            536708,
+            391542,
+            331000,
+            371667,
+            835750,
+            360292,
+            444167,
+            386875,
+            568291,
+            352500,
+            378542,
+            526667,
+            543459,
+            372792,
+            410584
+          ]
+        },
+        {
+          "q": "1.5",
+          "kind": "ocr",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "Gamma 1.5",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 455875,
+          "warm_ns": [
+            518208,
+            440250,
+            444750,
+            558167,
+            490959,
+            546083,
+            366084,
+            360500,
+            459959,
+            787708,
+            364333,
+            526791,
+            386750,
+            492292,
+            342958,
+            328959,
+            503041,
+            494541,
+            341667,
+            369666
+          ]
+        },
+        {
+          "q": "neutral point",
+          "kind": "transcript",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "neutral point",
+          "tag": "speech-only",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "transcript",
+              24.0,
+              "Keep the neutral point."
+            ]
+          ],
+          "cold_ns": 462958,
+          "warm_ns": [
+            453541,
+            532417,
+            505375,
+            539709,
+            379042,
+            692583,
+            517375,
+            406750,
+            469917,
+            775750,
+            322541,
+            497000,
+            402250,
+            430583,
+            353208,
+            344458,
+            709750,
+            432875,
+            329417,
+            366584
+          ]
+        },
+        {
+          "q": "contrast",
+          "kind": "either",
+          "interval": [
+            42,
+            44
+          ],
+          "expected": "contrast is locked",
+          "tag": "both",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "transcript",
+              42.0,
+              "The contrast is locked."
+            ]
+          ],
+          "cold_ns": 449416,
+          "warm_ns": [
+            493041,
+            551750,
+            538750,
+            517750,
+            382709,
+            536125,
+            569083,
+            513792,
+            470000,
+            1450333,
+            354583,
+            498833,
+            378708,
+            504375,
+            464250,
+            330042,
+            488250,
+            417000,
+            305250,
+            398166
+          ]
+        },
+        {
+          "q": "alpha channel",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 503208,
+          "warm_ns": [
+            428292,
+            349084,
+            816084,
+            428750,
+            436416,
+            530084,
+            457583,
+            574792,
+            474042,
+            913583,
+            515708,
+            472916,
+            355250,
+            414917,
+            385208,
+            311416,
+            393208,
+            342416,
+            319667,
+            377125
+          ]
+        }
+      ]
+    },
+    "ocr": {
+      "index_bytes": 20480,
+      "documents": {
+        "ocr": 42
+      },
+      "sdk": null,
+      "overall": {
+        "targets": 21,
+        "top1": 7,
+        "top3": 11,
+        "mrr": 0.43254,
+        "absent": 5,
+        "false_jumps": 1,
+        "screen_only": 11,
+        "screen_missed_at_3": 2,
+        "screen_missed_any_rank": 1,
+        "cold_p95_ms": 0.6512,
+        "warm_p95_ms": 0.6205
+      },
+      "groups": {
+        "recording": {
+          "arrays": {
+            "targets": 5,
+            "top1": 2,
+            "top3": 3,
+            "mrr": 0.466667,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6292,
+            "warm_p95_ms": 0.7091
+          },
+          "colors": {
+            "targets": 4,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 0.5625,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.7607,
+            "warm_p95_ms": 0.6181
+          },
+          "harbor": {
+            "targets": 6,
+            "top1": 2,
+            "top3": 4,
+            "mrr": 0.5,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6512,
+            "warm_p95_ms": 0.6186
+          },
+          "queue-lab": {
+            "targets": 6,
+            "top1": 1,
+            "top3": 2,
+            "mrr": 0.25,
+            "absent": 2,
+            "false_jumps": 1,
+            "screen_only": 3,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.5867,
+            "warm_p95_ms": 0.6163
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5867,
+            "warm_p95_ms": 0.6545
+          },
+          "either": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.7607,
+            "warm_p95_ms": 0.598
+          },
+          "ocr": {
+            "targets": 11,
+            "top1": 5,
+            "top3": 9,
+            "mrr": 0.643939,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.6512,
+            "warm_p95_ms": 0.6408
+          },
+          "transcript": {
+            "targets": 8,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.601,
+            "warm_p95_ms": 0.594
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.5867,
+            "warm_p95_ms": 0.6473
+          },
+          "both": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.7607,
+            "warm_p95_ms": 0.598
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.413,
+            "warm_p95_ms": 0.6172
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4942,
+            "warm_p95_ms": 0.755
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4669,
+            "warm_p95_ms": 0.613
+          },
+          "screen-only": {
+            "targets": 11,
+            "top1": 5,
+            "top3": 9,
+            "mrr": 0.643939,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.6512,
+            "warm_p95_ms": 0.6408
+          },
+          "speech-only": {
+            "targets": 6,
+            "top1": 0,
+            "top3": 0,
+            "mrr": 0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.601,
+            "warm_p95_ms": 0.5744
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "retry_limit",
+          "kind": "ocr",
+          "interval": [
+            36,
+            38
+          ],
+          "expected": "retry_limit = 5",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": 2,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              4.0,
+              "retry_limit = 1"
+            ],
+            [
+              "queue-lab",
+              "ocr",
+              36.0,
+              "retry_limit = 5"
+            ]
+          ],
+          "cold_ns": 553500,
+          "warm_ns": [
+            616291,
+            359792,
+            499708,
+            510542,
+            533000,
+            508917,
+            385917,
+            514541,
+            498042,
+            372500,
+            597041,
+            384667,
+            407250,
+            415667,
+            410333,
+            476625,
+            368542,
+            475500,
+            567875,
+            514041
+          ]
+        },
+        {
+          "q": "push_back(",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "queue.push_back(item);",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              24.0,
+              "queue.push_back(item);"
+            ]
+          ],
+          "cold_ns": 483083,
+          "warm_ns": [
+            424625,
+            446708,
+            365583,
+            498208,
+            615042,
+            431083,
+            395916,
+            413458,
+            413041,
+            325125,
+            603375,
+            452875,
+            416125,
+            487500,
+            435000,
+            447375,
+            386167,
+            381833,
+            505958,
+            434250
+          ]
+        },
+        {
+          "q": "drain the buffer",
+          "kind": "transcript",
+          "interval": [
+            27,
+            30
+          ],
+          "expected": "before shutdown",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 370958,
+          "warm_ns": [
+            414833,
+            519541,
+            369292,
+            458959,
+            440250,
+            384209,
+            391959,
+            342292,
+            325750,
+            378333,
+            514208,
+            416250,
+            410041,
+            461875,
+            358083,
+            574416,
+            334333,
+            377125,
+            462792,
+            400167
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            7,
+            9
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 455917,
+          "warm_ns": [
+            331791,
+            556167,
+            397250,
+            460167,
+            395083,
+            418958,
+            362541,
+            388458,
+            423166,
+            339167,
+            399500,
+            416625,
+            339458,
+            593959,
+            347917,
+            579625,
+            349250,
+            365709,
+            689667,
+            486459
+          ]
+        },
+        {
+          "q": "18 percent",
+          "kind": "transcript",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "18 percent",
+          "tag": "conflict",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 413000,
+          "warm_ns": [
+            620458,
+            468083,
+            477917,
+            539500,
+            481792,
+            401584,
+            337166,
+            404292,
+            374167,
+            324000,
+            413625,
+            337000,
+            405208,
+            566083,
+            458584,
+            352167,
+            391291,
+            343375,
+            617250,
+            469875
+          ]
+        },
+        {
+          "q": "CPU 18%",
+          "kind": "ocr",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "CPU 18%",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 520708,
+          "warm_ns": [
+            500833,
+            442334,
+            497709,
+            486583,
+            568167,
+            407375,
+            404209,
+            451500,
+            337208,
+            323625,
+            439542,
+            335208,
+            391458,
+            640750,
+            419917,
+            379916,
+            397125,
+            326333,
+            619125,
+            587417
+          ]
+        },
+        {
+          "q": "CPU 81%",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              44.0,
+              "CPU 81%"
+            ]
+          ],
+          "cold_ns": 494208,
+          "warm_ns": [
+            414917,
+            448083,
+            382458,
+            391083,
+            506167,
+            421125,
+            415750,
+            419542,
+            389750,
+            354167,
+            360000,
+            375667,
+            368208,
+            389500,
+            449667,
+            394583,
+            418458,
+            335083,
+            754959,
+            1383625
+          ]
+        },
+        {
+          "q": "crystal jellyfish",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 586750,
+          "warm_ns": [
+            538417,
+            550250,
+            476375,
+            364917,
+            494500,
+            373417,
+            421125,
+            348875,
+            349458,
+            388166,
+            323917,
+            372750,
+            336458,
+            432083,
+            425208,
+            511917,
+            433167,
+            343042,
+            529208,
+            972292
+          ]
+        },
+        {
+          "q": "berth",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Berth B",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              3.0,
+              "Berth A | tide 2.4 m"
+            ],
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 650166,
+          "warm_ns": [
+            420667,
+            463625,
+            382875,
+            483583,
+            471875,
+            377875,
+            443208,
+            459166,
+            375125,
+            375625,
+            390167,
+            386750,
+            439833,
+            484416,
+            504083,
+            669250,
+            439750,
+            354583,
+            754750,
+            536375
+          ]
+        },
+        {
+          "q": "tide",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              3.0,
+              "Berth A | tide 2.4 m"
+            ],
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 651250,
+          "warm_ns": [
+            423291,
+            394083,
+            398083,
+            420541,
+            378542,
+            365209,
+            579750,
+            379000,
+            434875,
+            403417,
+            356750,
+            444583,
+            521833,
+            439000,
+            432667,
+            595166,
+            472542,
+            416292,
+            568916,
+            635375
+          ]
+        },
+        {
+          "q": "4.7 m",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 516208,
+          "warm_ns": [
+            362375,
+            407667,
+            434375,
+            375833,
+            380958,
+            356334,
+            585208,
+            446250,
+            388459,
+            388416,
+            350875,
+            382833,
+            484125,
+            457083,
+            433292,
+            527958,
+            423125,
+            349333,
+            550250,
+            755209
+          ]
+        },
+        {
+          "q": "night ferry",
+          "kind": "transcript",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "night ferry waits",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 480584,
+          "warm_ns": [
+            354667,
+            426500,
+            464916,
+            347167,
+            433125,
+            339584,
+            445958,
+            372291,
+            340541,
+            317709,
+            411000,
+            397333,
+            463708,
+            523875,
+            449583,
+            618625,
+            373375,
+            489750,
+            565250,
+            553167
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            5,
+            7
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 584125,
+          "warm_ns": [
+            404500,
+            420000,
+            474750,
+            436875,
+            418542,
+            310291,
+            459834,
+            318167,
+            330875,
+            365458,
+            416750,
+            386625,
+            413583,
+            363917,
+            530458,
+            388875,
+            342000,
+            448209,
+            643625,
+            561584
+          ]
+        },
+        {
+          "q": "gate nine",
+          "kind": "either",
+          "interval": [
+            51,
+            53
+          ],
+          "expected": "gate nine",
+          "tag": "both",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              51.0,
+              "Board at gate nine."
+            ]
+          ],
+          "cold_ns": 551375,
+          "warm_ns": [
+            341917,
+            442500,
+            582291,
+            585625,
+            397834,
+            447459,
+            414542,
+            391209,
+            313750,
+            316792,
+            352333,
+            353125,
+            422417,
+            400083,
+            412000,
+            403333,
+            358208,
+            506542,
+            511708,
+            598041
+          ]
+        },
+        {
+          "q": "ferry cancelled",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 399416,
+          "warm_ns": [
+            551333,
+            422333,
+            484292,
+            603333,
+            354959,
+            413208,
+            514917,
+            331000,
+            344541,
+            322500,
+            1355750,
+            346333,
+            482916,
+            529166,
+            345250,
+            373958,
+            347125,
+            479958,
+            680667,
+            591125
+          ]
+        },
+        {
+          "q": "snapshot",
+          "kind": "transcript",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "snapshot is final",
+          "tag": "repeated",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              6.0,
+              "snapshot[0] = 4"
+            ],
+            [
+              "arrays",
+              "ocr",
+              30.0,
+              "snapshot[1] = 8"
+            ],
+            [
+              "arrays",
+              "ocr",
+              53.0,
+              "snapshot[2] = 12"
+            ]
+          ],
+          "cold_ns": 466875,
+          "warm_ns": [
+            409417,
+            371416,
+            484542,
+            589666,
+            383708,
+            403625,
+            562833,
+            393500,
+            414083,
+            386542,
+            613000,
+            509417,
+            437541,
+            543750,
+            395458,
+            364750,
+            361375,
+            488583,
+            717542,
+            463625
+          ]
+        },
+        {
+          "q": "snapshot[",
+          "kind": "ocr",
+          "interval": [
+            53,
+            55
+          ],
+          "expected": "snapshot[2]",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 3,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              6.0,
+              "snapshot[0] = 4"
+            ],
+            [
+              "arrays",
+              "ocr",
+              30.0,
+              "snapshot[1] = 8"
+            ],
+            [
+              "arrays",
+              "ocr",
+              53.0,
+              "snapshot[2] = 12"
+            ]
+          ],
+          "cold_ns": 629167,
+          "warm_ns": [
+            408416,
+            443208,
+            482208,
+            553958,
+            460542,
+            413458,
+            513583,
+            358667,
+            365459,
+            369625,
+            540334,
+            403458,
+            455125,
+            745792,
+            406375,
+            576375,
+            377500,
+            752625,
+            1025375,
+            441375
+          ]
+        },
+        {
+          "q": "!=",
+          "kind": "ocr",
+          "interval": [
+            17,
+            19
+          ],
+          "expected": "A != B",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              17.0,
+              "A != B"
+            ]
+          ],
+          "cold_ns": 538334,
+          "warm_ns": [
+            487875,
+            400292,
+            457417,
+            592792,
+            473667,
+            397250,
+            466542,
+            346625,
+            339209,
+            321792,
+            529208,
+            375625,
+            397250,
+            709084,
+            383125,
+            431875,
+            319333,
+            703250,
+            1262375,
+            534458
+          ]
+        },
+        {
+          "q": "x++",
+          "kind": "ocr",
+          "interval": [
+            46,
+            48
+          ],
+          "expected": "x++",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              46.0,
+              "x++"
+            ]
+          ],
+          "cold_ns": 574875,
+          "warm_ns": [
+            444458,
+            330875,
+            476708,
+            455958,
+            443583,
+            372583,
+            397792,
+            426625,
+            387750,
+            415000,
+            454583,
+            366750,
+            374416,
+            459583,
+            369708,
+            356708,
+            438834,
+            541375,
+            1382500,
+            497958
+          ]
+        },
+        {
+          "q": "rotate twice",
+          "kind": "transcript",
+          "interval": [
+            50,
+            52
+          ],
+          "expected": "rotate twice",
+          "tag": "speech-only",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 601042,
+          "warm_ns": [
+            458583,
+            353958,
+            485500,
+            520000,
+            410917,
+            364459,
+            342416,
+            518000,
+            374833,
+            446417,
+            465834,
+            354208,
+            620542,
+            493125,
+            378375,
+            435834,
+            368750,
+            531542,
+            533292,
+            430917
+          ]
+        },
+        {
+          "q": "x--",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 552041,
+          "warm_ns": [
+            543834,
+            442208,
+            408458,
+            530959,
+            423959,
+            347500,
+            399375,
+            449292,
+            445917,
+            389041,
+            418625,
+            374291,
+            642625,
+            424000,
+            505542,
+            362375,
+            322917,
+            487083,
+            594500,
+            405500
+          ]
+        },
+        {
+          "q": "gamma",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Gamma 1.7",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": 4,
+          "jumps": [
+            [
+              "colors",
+              "ocr",
+              2.0,
+              "Gamma 1.1"
+            ],
+            [
+              "colors",
+              "ocr",
+              10.0,
+              "Gamma 1.3"
+            ],
+            [
+              "colors",
+              "ocr",
+              19.0,
+              "Gamma 1.5"
+            ],
+            [
+              "colors",
+              "ocr",
+              32.0,
+              "Gamma 1.7"
+            ]
+          ],
+          "cold_ns": 536833,
+          "warm_ns": [
+            625375,
+            378083,
+            450500,
+            415333,
+            375416,
+            394375,
+            396083,
+            476500,
+            407792,
+            488875,
+            431375,
+            548333,
+            482792,
+            374667,
+            413750,
+            376167,
+            315125,
+            700833,
+            595250,
+            373625
+          ]
+        },
+        {
+          "q": "1.5",
+          "kind": "ocr",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "Gamma 1.5",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "ocr",
+              19.0,
+              "Gamma 1.5"
+            ]
+          ],
+          "cold_ns": 442083,
+          "warm_ns": [
+            492917,
+            387709,
+            469042,
+            404334,
+            445916,
+            351959,
+            304708,
+            456250,
+            392416,
+            431375,
+            567167,
+            567416,
+            544917,
+            390083,
+            482125,
+            363583,
+            339750,
+            618125,
+            483667,
+            448791
+          ]
+        },
+        {
+          "q": "neutral point",
+          "kind": "transcript",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "neutral point",
+          "tag": "speech-only",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 592083,
+          "warm_ns": [
+            385750,
+            526708,
+            396042,
+            379875,
+            518333,
+            396375,
+            353708,
+            386958,
+            378667,
+            466875,
+            386125,
+            446333,
+            555542,
+            484000,
+            417542,
+            331708,
+            325542,
+            452667,
+            512583,
+            384458
+          ]
+        },
+        {
+          "q": "contrast",
+          "kind": "either",
+          "interval": [
+            42,
+            44
+          ],
+          "expected": "contrast is locked",
+          "tag": "both",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "ocr",
+              42.0,
+              "The contrast is locked."
+            ]
+          ],
+          "cold_ns": 760667,
+          "warm_ns": [
+            373750,
+            430375,
+            529042,
+            522166,
+            528667,
+            337917,
+            377167,
+            418583,
+            369000,
+            493417,
+            398459,
+            492458,
+            632709,
+            515083,
+            348500,
+            358042,
+            449084,
+            402833,
+            617000,
+            397875
+          ]
+        },
+        {
+          "q": "alpha channel",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 532125,
+          "warm_ns": [
+            350708,
+            450375,
+            460917,
+            539458,
+            493916,
+            387209,
+            396958,
+            404334,
+            370208,
+            647292,
+            371625,
+            422917,
+            484458,
+            443792,
+            335250,
+            330583,
+            481083,
+            346667,
+            654542,
+            371959
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "index_bytes": 20480,
+      "documents": {
+        "ocr": 42,
+        "transcript": 12
+      },
+      "sdk": {
+        "cold_p95_ms": 7.9618,
+        "warm_p95_ms": 5.795
+      },
+      "overall": {
+        "targets": 21,
+        "top1": 13,
+        "top3": 19,
+        "mrr": 0.757937,
+        "absent": 5,
+        "false_jumps": 1,
+        "screen_only": 11,
+        "screen_missed_at_3": 2,
+        "screen_missed_any_rank": 1,
+        "cold_p95_ms": 0.6605,
+        "warm_p95_ms": 0.6463
+      },
+      "groups": {
+        "recording": {
+          "arrays": {
+            "targets": 5,
+            "top1": 3,
+            "top3": 5,
+            "mrr": 0.733333,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6675,
+            "warm_p95_ms": 0.6463
+          },
+          "colors": {
+            "targets": 4,
+            "top1": 3,
+            "top3": 3,
+            "mrr": 0.8125,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 2,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6605,
+            "warm_p95_ms": 0.6473
+          },
+          "harbor": {
+            "targets": 6,
+            "top1": 4,
+            "top3": 6,
+            "mrr": 0.833333,
+            "absent": 1,
+            "false_jumps": 0,
+            "screen_only": 3,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6515,
+            "warm_p95_ms": 0.6395
+          },
+          "queue-lab": {
+            "targets": 6,
+            "top1": 3,
+            "top3": 5,
+            "mrr": 0.666667,
+            "absent": 2,
+            "false_jumps": 1,
+            "screen_only": 3,
+            "screen_missed_at_3": 1,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.654,
+            "warm_p95_ms": 0.6402
+          }
+        },
+        "kind": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 5,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6605,
+            "warm_p95_ms": 0.6296
+          },
+          "either": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4776,
+            "warm_p95_ms": 0.6473
+          },
+          "ocr": {
+            "targets": 11,
+            "top1": 5,
+            "top3": 9,
+            "mrr": 0.643939,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.6515,
+            "warm_p95_ms": 0.6395
+          },
+          "transcript": {
+            "targets": 8,
+            "top1": 6,
+            "top3": 8,
+            "mrr": 0.854167,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6675,
+            "warm_p95_ms": 0.7061
+          }
+        },
+        "tag": {
+          "absent": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 4,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6605,
+            "warm_p95_ms": 0.6708
+          },
+          "both": {
+            "targets": 2,
+            "top1": 2,
+            "top3": 2,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4776,
+            "warm_p95_ms": 0.6473
+          },
+          "conflict": {
+            "targets": 1,
+            "top1": 1,
+            "top3": 1,
+            "mrr": 1.0,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4254,
+            "warm_p95_ms": 0.5891
+          },
+          "phantom": {
+            "targets": 0,
+            "top1": 0,
+            "top3": 0,
+            "mrr": null,
+            "absent": 1,
+            "false_jumps": 1,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.4607,
+            "warm_p95_ms": 0.6094
+          },
+          "repeated": {
+            "targets": 1,
+            "top1": 0,
+            "top3": 1,
+            "mrr": 0.333333,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.6675,
+            "warm_p95_ms": 0.6463
+          },
+          "screen-only": {
+            "targets": 11,
+            "top1": 5,
+            "top3": 9,
+            "mrr": 0.643939,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 11,
+            "screen_missed_at_3": 2,
+            "screen_missed_any_rank": 1,
+            "cold_p95_ms": 0.6515,
+            "warm_p95_ms": 0.6395
+          },
+          "speech-only": {
+            "targets": 6,
+            "top1": 5,
+            "top3": 6,
+            "mrr": 0.916667,
+            "absent": 0,
+            "false_jumps": 0,
+            "screen_only": 0,
+            "screen_missed_at_3": 0,
+            "screen_missed_any_rank": 0,
+            "cold_p95_ms": 0.654,
+            "warm_p95_ms": 0.7061
+          }
+        }
+      },
+      "cases": [
+        {
+          "q": "retry_limit",
+          "kind": "ocr",
+          "interval": [
+            36,
+            38
+          ],
+          "expected": "retry_limit = 5",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": 2,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              4.0,
+              "retry_limit = 1"
+            ],
+            [
+              "queue-lab",
+              "ocr",
+              36.0,
+              "retry_limit = 5"
+            ]
+          ],
+          "cold_ns": 614417,
+          "warm_ns": [
+            652167,
+            460041,
+            437833,
+            501625,
+            427500,
+            619917,
+            492542,
+            495834,
+            513916,
+            493083,
+            555625,
+            499583,
+            476000,
+            446334,
+            459625,
+            447291,
+            362709,
+            371209,
+            379625,
+            535375
+          ],
+          "sdk_cold_ns": 6891834,
+          "sdk_warm_ns": [
+            4144750,
+            4636291,
+            3973792
+          ]
+        },
+        {
+          "q": "push_back(",
+          "kind": "ocr",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "queue.push_back(item);",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              24.0,
+              "queue.push_back(item);"
+            ]
+          ],
+          "cold_ns": 487167,
+          "warm_ns": [
+            677750,
+            432792,
+            505792,
+            437916,
+            592084,
+            591500,
+            521667,
+            405083,
+            384458,
+            640208,
+            522000,
+            489459,
+            365417,
+            424459,
+            359500,
+            457042,
+            323042,
+            423500,
+            351500,
+            511125
+          ],
+          "sdk_cold_ns": 6580625,
+          "sdk_warm_ns": [
+            5145875,
+            4324625,
+            5364709
+          ]
+        },
+        {
+          "q": "drain the buffer",
+          "kind": "transcript",
+          "interval": [
+            27,
+            30
+          ],
+          "expected": "before shutdown",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "transcript",
+              27.0,
+              "We drain the buffer before shutdown."
+            ]
+          ],
+          "cold_ns": 653959,
+          "warm_ns": [
+            996959,
+            494417,
+            452209,
+            389917,
+            457042,
+            541625,
+            399500,
+            375000,
+            458667,
+            445167,
+            450250,
+            435333,
+            417209,
+            444833,
+            397125,
+            430792,
+            381291,
+            464625,
+            427209,
+            602542
+          ],
+          "sdk_cold_ns": 6465292,
+          "sdk_warm_ns": [
+            4391792,
+            4059250,
+            3961583
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            7,
+            9
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "queue-lab",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              5.0,
+              "The green switch is ready."
+            ],
+            [
+              "queue-lab",
+              "transcript",
+              7.0,
+              "The green switch is ready."
+            ]
+          ],
+          "cold_ns": 528083,
+          "warm_ns": [
+            810208,
+            402375,
+            450000,
+            494334,
+            498958,
+            463500,
+            406792,
+            387083,
+            454125,
+            431250,
+            407042,
+            357583,
+            372750,
+            500875,
+            398625,
+            447084,
+            531167,
+            476333,
+            343333,
+            526250
+          ],
+          "sdk_cold_ns": 6076458,
+          "sdk_warm_ns": [
+            4107083,
+            4462917,
+            4907167
+          ]
+        },
+        {
+          "q": "18 percent",
+          "kind": "transcript",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "18 percent",
+          "tag": "conflict",
+          "recording": "queue-lab",
+          "rank": 1,
+          "jumps": [
+            [
+              "queue-lab",
+              "transcript",
+              44.0,
+              "Only 18 percent is in use."
+            ]
+          ],
+          "cold_ns": 425375,
+          "warm_ns": [
+            796500,
+            431167,
+            439167,
+            462958,
+            541792,
+            479000,
+            456708,
+            332000,
+            426500,
+            460083,
+            430334,
+            589125,
+            350542,
+            493209,
+            441625,
+            457375,
+            356500,
+            430375,
+            392917,
+            503417
+          ],
+          "sdk_cold_ns": 6396125,
+          "sdk_warm_ns": [
+            5879292,
+            5118417,
+            5698333
+          ]
+        },
+        {
+          "q": "CPU 18%",
+          "kind": "ocr",
+          "interval": [
+            44,
+            46
+          ],
+          "expected": "CPU 18%",
+          "tag": "screen-only",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 592292,
+          "warm_ns": [
+            824125,
+            379166,
+            371875,
+            458791,
+            604292,
+            592084,
+            395875,
+            326791,
+            379042,
+            483666,
+            364625,
+            493416,
+            377083,
+            516791,
+            549625,
+            419833,
+            340417,
+            361500,
+            357833,
+            573209
+          ],
+          "sdk_cold_ns": 7232000,
+          "sdk_warm_ns": [
+            4143917,
+            5290792,
+            4728458
+          ]
+        },
+        {
+          "q": "CPU 81%",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "phantom",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [
+            [
+              "queue-lab",
+              "ocr",
+              44.0,
+              "CPU 81%"
+            ]
+          ],
+          "cold_ns": 460667,
+          "warm_ns": [
+            488500,
+            422833,
+            418292,
+            545500,
+            625000,
+            609417,
+            427500,
+            322875,
+            365375,
+            421209,
+            442958,
+            504417,
+            375917,
+            548333,
+            551500,
+            434375,
+            312333,
+            397916,
+            381250,
+            555792
+          ],
+          "sdk_cold_ns": 6097458,
+          "sdk_warm_ns": [
+            4678167,
+            4247875,
+            4227458
+          ]
+        },
+        {
+          "q": "crystal jellyfish",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "queue-lab",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 420667,
+          "warm_ns": [
+            471958,
+            401708,
+            343333,
+            422250,
+            617750,
+            670833,
+            522250,
+            379333,
+            470208,
+            509792,
+            588875,
+            428583,
+            459875,
+            700250,
+            531416,
+            404542,
+            385917,
+            392666,
+            393292,
+            529291
+          ],
+          "sdk_cold_ns": 7438792,
+          "sdk_warm_ns": [
+            5201583,
+            5493042,
+            4716584
+          ]
+        },
+        {
+          "q": "berth",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Berth B",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              3.0,
+              "Berth A | tide 2.4 m"
+            ],
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 651542,
+          "warm_ns": [
+            459542,
+            462875,
+            398041,
+            449292,
+            565375,
+            640333,
+            654750,
+            439042,
+            458583,
+            427292,
+            520417,
+            518291,
+            465167,
+            563042,
+            487708,
+            380083,
+            332459,
+            417041,
+            417750,
+            371250
+          ],
+          "sdk_cold_ns": 7117625,
+          "sdk_warm_ns": [
+            4183834,
+            4919000,
+            4131459
+          ]
+        },
+        {
+          "q": "tide",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 2,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              3.0,
+              "Berth A | tide 2.4 m"
+            ],
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 549000,
+          "warm_ns": [
+            468750,
+            512375,
+            563792,
+            390458,
+            554042,
+            558917,
+            639542,
+            570000,
+            533875,
+            474834,
+            388834,
+            410166,
+            402959,
+            479625,
+            504375,
+            478625,
+            355958,
+            503417,
+            407417,
+            420875
+          ],
+          "sdk_cold_ns": 6640542,
+          "sdk_warm_ns": [
+            4697958,
+            3976667,
+            4465416
+          ]
+        },
+        {
+          "q": "4.7 m",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "4.7 m",
+          "tag": "screen-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "ocr",
+              32.0,
+              "Berth B | tide 4.7 m"
+            ]
+          ],
+          "cold_ns": 486333,
+          "warm_ns": [
+            568708,
+            442750,
+            479500,
+            430208,
+            682958,
+            518834,
+            610916,
+            456375,
+            601167,
+            583083,
+            603834,
+            425583,
+            416958,
+            480250,
+            525208,
+            435916,
+            407042,
+            490375,
+            459625,
+            423834
+          ],
+          "sdk_cold_ns": 9327667,
+          "sdk_warm_ns": [
+            5862833,
+            4682458,
+            4905125
+          ]
+        },
+        {
+          "q": "night ferry",
+          "kind": "transcript",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "night ferry waits",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              19.0,
+              "The night ferry waits here."
+            ]
+          ],
+          "cold_ns": 474250,
+          "warm_ns": [
+            489167,
+            388208,
+            494375,
+            485958,
+            519125,
+            559084,
+            536625,
+            438708,
+            539000,
+            435292,
+            557334,
+            428042,
+            509542,
+            439833,
+            464709,
+            338333,
+            350667,
+            500875,
+            723250,
+            345208
+          ],
+          "sdk_cold_ns": 6983042,
+          "sdk_warm_ns": [
+            4605042,
+            4190166,
+            4120916
+          ]
+        },
+        {
+          "q": "green switch",
+          "kind": "transcript",
+          "interval": [
+            5,
+            7
+          ],
+          "expected": "green switch is ready",
+          "tag": "speech-only",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              5.0,
+              "The green switch is ready."
+            ],
+            [
+              "queue-lab",
+              "transcript",
+              7.0,
+              "The green switch is ready."
+            ]
+          ],
+          "cold_ns": 531125,
+          "warm_ns": [
+            536209,
+            412333,
+            582917,
+            387208,
+            460541,
+            471000,
+            795125,
+            521959,
+            413958,
+            564334,
+            599917,
+            379000,
+            374375,
+            505959,
+            397333,
+            399333,
+            316916,
+            458792,
+            565041,
+            382833
+          ],
+          "sdk_cold_ns": 6196833,
+          "sdk_warm_ns": [
+            5009625,
+            3994000,
+            4013375
+          ]
+        },
+        {
+          "q": "gate nine",
+          "kind": "either",
+          "interval": [
+            51,
+            53
+          ],
+          "expected": "gate nine",
+          "tag": "both",
+          "recording": "harbor",
+          "rank": 1,
+          "jumps": [
+            [
+              "harbor",
+              "transcript",
+              51.0,
+              "Board at gate nine."
+            ]
+          ],
+          "cold_ns": 390584,
+          "warm_ns": [
+            564417,
+            341125,
+            572958,
+            455916,
+            433250,
+            422458,
+            478416,
+            379292,
+            418041,
+            779667,
+            494000,
+            390708,
+            400541,
+            386375,
+            370875,
+            323042,
+            392958,
+            494541,
+            366500,
+            389041
+          ],
+          "sdk_cold_ns": 6020667,
+          "sdk_warm_ns": [
+            4187000,
+            4808042,
+            5108709
+          ]
+        },
+        {
+          "q": "ferry cancelled",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "harbor",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 544292,
+          "warm_ns": [
+            488750,
+            368000,
+            510541,
+            410708,
+            342667,
+            394791,
+            577583,
+            368875,
+            396125,
+            766166,
+            486709,
+            393167,
+            399208,
+            385750,
+            366000,
+            332125,
+            323791,
+            440125,
+            364125,
+            388250
+          ],
+          "sdk_cold_ns": 6943166,
+          "sdk_warm_ns": [
+            4703125,
+            4186792,
+            4216459
+          ]
+        },
+        {
+          "q": "snapshot",
+          "kind": "transcript",
+          "interval": [
+            34,
+            36
+          ],
+          "expected": "snapshot is final",
+          "tag": "repeated",
+          "recording": "arrays",
+          "rank": 3,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              6.0,
+              "snapshot[0] = 4"
+            ],
+            [
+              "arrays",
+              "ocr",
+              30.0,
+              "snapshot[1] = 8"
+            ],
+            [
+              "arrays",
+              "transcript",
+              34.0,
+              "The snapshot is final."
+            ],
+            [
+              "arrays",
+              "ocr",
+              53.0,
+              "snapshot[2] = 12"
+            ]
+          ],
+          "cold_ns": 667500,
+          "warm_ns": [
+            452292,
+            387042,
+            562250,
+            1142208,
+            451375,
+            404291,
+            455500,
+            462542,
+            467875,
+            608292,
+            419916,
+            453000,
+            337333,
+            406750,
+            447833,
+            451542,
+            352292,
+            646292,
+            417667,
+            370250
+          ],
+          "sdk_cold_ns": 7584125,
+          "sdk_warm_ns": [
+            4323750,
+            5795000,
+            4664833
+          ]
+        },
+        {
+          "q": "snapshot[",
+          "kind": "ocr",
+          "interval": [
+            53,
+            55
+          ],
+          "expected": "snapshot[2]",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 3,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              6.0,
+              "snapshot[0] = 4"
+            ],
+            [
+              "arrays",
+              "ocr",
+              30.0,
+              "snapshot[1] = 8"
+            ],
+            [
+              "arrays",
+              "ocr",
+              53.0,
+              "snapshot[2] = 12"
+            ]
+          ],
+          "cold_ns": 513208,
+          "warm_ns": [
+            445750,
+            359750,
+            644542,
+            631000,
+            549667,
+            422041,
+            648500,
+            447583,
+            436333,
+            536417,
+            501458,
+            389375,
+            403917,
+            333584,
+            364417,
+            352125,
+            413542,
+            625084,
+            342958,
+            383125
+          ],
+          "sdk_cold_ns": 7326750,
+          "sdk_warm_ns": [
+            4089542,
+            4349459,
+            4998500
+          ]
+        },
+        {
+          "q": "!=",
+          "kind": "ocr",
+          "interval": [
+            17,
+            19
+          ],
+          "expected": "A != B",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              17.0,
+              "A != B"
+            ]
+          ],
+          "cold_ns": 605125,
+          "warm_ns": [
+            430250,
+            393292,
+            469083,
+            493083,
+            503583,
+            487000,
+            556542,
+            471250,
+            358792,
+            487666,
+            471792,
+            516792,
+            351750,
+            345792,
+            374000,
+            309500,
+            366375,
+            486667,
+            342417,
+            390750
+          ],
+          "sdk_cold_ns": 6193875,
+          "sdk_warm_ns": [
+            4681166,
+            4131416,
+            4524125
+          ]
+        },
+        {
+          "q": "x++",
+          "kind": "ocr",
+          "interval": [
+            46,
+            48
+          ],
+          "expected": "x++",
+          "tag": "screen-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "ocr",
+              46.0,
+              "x++"
+            ]
+          ],
+          "cold_ns": 521625,
+          "warm_ns": [
+            431791,
+            456958,
+            505750,
+            572542,
+            634291,
+            477000,
+            444666,
+            484000,
+            365000,
+            473292,
+            703167,
+            487958,
+            562958,
+            459041,
+            338875,
+            374125,
+            319166,
+            502792,
+            303500,
+            404500
+          ],
+          "sdk_cold_ns": 6345000,
+          "sdk_warm_ns": [
+            4104916,
+            4114916,
+            4167375
+          ]
+        },
+        {
+          "q": "rotate twice",
+          "kind": "transcript",
+          "interval": [
+            50,
+            52
+          ],
+          "expected": "rotate twice",
+          "tag": "speech-only",
+          "recording": "arrays",
+          "rank": 1,
+          "jumps": [
+            [
+              "arrays",
+              "transcript",
+              50.0,
+              "Do not rotate twice."
+            ]
+          ],
+          "cold_ns": 403625,
+          "warm_ns": [
+            391875,
+            435542,
+            398250,
+            557000,
+            681416,
+            417792,
+            517375,
+            496958,
+            538584,
+            467542,
+            706125,
+            433500,
+            401084,
+            324958,
+            348458,
+            306166,
+            409500,
+            458000,
+            308417,
+            456708
+          ],
+          "sdk_cold_ns": 6071250,
+          "sdk_warm_ns": [
+            5447916,
+            5447667,
+            6803458
+          ]
+        },
+        {
+          "q": "x--",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "arrays",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 559375,
+          "warm_ns": [
+            415083,
+            511458,
+            418500,
+            499000,
+            500333,
+            538917,
+            539167,
+            526541,
+            548417,
+            481083,
+            865417,
+            413500,
+            409708,
+            396792,
+            405584,
+            319958,
+            330334,
+            454250,
+            357208,
+            422583
+          ],
+          "sdk_cold_ns": 7576416,
+          "sdk_warm_ns": [
+            4834166,
+            5128958,
+            4956916
+          ]
+        },
+        {
+          "q": "gamma",
+          "kind": "ocr",
+          "interval": [
+            32,
+            34
+          ],
+          "expected": "Gamma 1.7",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": 4,
+          "jumps": [
+            [
+              "colors",
+              "ocr",
+              2.0,
+              "Gamma 1.1"
+            ],
+            [
+              "colors",
+              "ocr",
+              10.0,
+              "Gamma 1.3"
+            ],
+            [
+              "colors",
+              "ocr",
+              19.0,
+              "Gamma 1.5"
+            ],
+            [
+              "colors",
+              "ocr",
+              32.0,
+              "Gamma 1.7"
+            ]
+          ],
+          "cold_ns": 465833,
+          "warm_ns": [
+            412084,
+            503458,
+            571708,
+            482750,
+            487583,
+            519916,
+            430959,
+            496708,
+            560958,
+            407083,
+            722625,
+            388458,
+            387709,
+            365417,
+            489834,
+            383584,
+            372042,
+            378041,
+            423250,
+            364083
+          ],
+          "sdk_cold_ns": 7834041,
+          "sdk_warm_ns": [
+            4872167,
+            4607041,
+            4508125
+          ]
+        },
+        {
+          "q": "1.5",
+          "kind": "ocr",
+          "interval": [
+            19,
+            21
+          ],
+          "expected": "Gamma 1.5",
+          "tag": "screen-only",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "ocr",
+              19.0,
+              "Gamma 1.5"
+            ]
+          ],
+          "cold_ns": 430500,
+          "warm_ns": [
+            464459,
+            417042,
+            390250,
+            511458,
+            553125,
+            517000,
+            369375,
+            513125,
+            489208,
+            526000,
+            582416,
+            376292,
+            437041,
+            336708,
+            414291,
+            369333,
+            333250,
+            492000,
+            415417,
+            367542
+          ],
+          "sdk_cold_ns": 7210166,
+          "sdk_warm_ns": [
+            5259917,
+            4505500,
+            4717917
+          ]
+        },
+        {
+          "q": "neutral point",
+          "kind": "transcript",
+          "interval": [
+            24,
+            26
+          ],
+          "expected": "neutral point",
+          "tag": "speech-only",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "transcript",
+              24.0,
+              "Keep the neutral point."
+            ]
+          ],
+          "cold_ns": 401958,
+          "warm_ns": [
+            509250,
+            373750,
+            586541,
+            469583,
+            481625,
+            427000,
+            389625,
+            429417,
+            506125,
+            476791,
+            747167,
+            387833,
+            350583,
+            384625,
+            384875,
+            443333,
+            417875,
+            475917,
+            813542,
+            388958
+          ],
+          "sdk_cold_ns": 7503000,
+          "sdk_warm_ns": [
+            4654542,
+            5243584,
+            4813875
+          ]
+        },
+        {
+          "q": "contrast",
+          "kind": "either",
+          "interval": [
+            42,
+            44
+          ],
+          "expected": "contrast is locked",
+          "tag": "both",
+          "recording": "colors",
+          "rank": 1,
+          "jumps": [
+            [
+              "colors",
+              "transcript",
+              42.0,
+              "The contrast is locked."
+            ]
+          ],
+          "cold_ns": 477625,
+          "warm_ns": [
+            579333,
+            385292,
+            483125,
+            647333,
+            649458,
+            499167,
+            435416,
+            426541,
+            542500,
+            490958,
+            587083,
+            341916,
+            375166,
+            406458,
+            425125,
+            354875,
+            573667,
+            406166,
+            454416,
+            373291
+          ],
+          "sdk_cold_ns": 7961792,
+          "sdk_warm_ns": [
+            4675083,
+            4771625,
+            4085416
+          ]
+        },
+        {
+          "q": "alpha channel",
+          "kind": "absent",
+          "interval": null,
+          "expected": null,
+          "tag": "absent",
+          "recording": "colors",
+          "rank": null,
+          "jumps": [],
+          "cold_ns": 660458,
+          "warm_ns": [
+            493917,
+            505250,
+            441084,
+            445125,
+            728125,
+            538084,
+            392125,
+            611041,
+            436375,
+            629583,
+            432667,
+            350167,
+            443708,
+            372250,
+            394958,
+            345708,
+            430333,
+            391875,
+            543042,
+            337500
+          ],
+          "sdk_cold_ns": 7238084,
+          "sdk_warm_ns": [
+            4795875,
+            4384750,
+            4222041
+          ]
+        }
+      ]
+    }
+  }
+}

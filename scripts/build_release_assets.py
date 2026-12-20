@@ -83,7 +83,7 @@ def _verify_clean_install(wheel: Path, name: str, version: str) -> None:
             "assert Path(clipmind.__file__).resolve().is_relative_to("
             "Path(sys.prefix).resolve()); "
             "assert all((WEB_DIR / item).is_file() for item in "
-            "('index.html', 'app.js', 'style.css'))"
+            "('index.html', 'app.js', 'exports.js', 'style.css'))"
         )
         subprocess.run(
             [python, "-c", verification, version, name],

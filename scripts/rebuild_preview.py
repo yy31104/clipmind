@@ -69,6 +69,11 @@ def _transcript(rows: list[dict], manifest: dict) -> Transcript:
 
 def rebuild(workdir: Path, *, refresh_ocr: bool = False, text_only: bool = False) -> int:
     manifest = evidence.load_complete_pack(workdir)
+    # This repair recreates full-pack state, including mandatory OCR references.
+    if manifest["schema"]["version"] == evidence.SELECTIVE_SCHEMA_VERSION:
+        raise evidence.EvidencePackError(
+            "Preview repair requires a full extraction. Reprocess the source with the desired output selection."
+        )
     timeline = read_jsonl(workdir / "visual_timeline.jsonl")
     ocr_by_id = {row["id"]: row for row in read_jsonl(workdir / "ocr.jsonl")}
 

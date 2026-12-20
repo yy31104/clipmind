@@ -143,6 +143,9 @@ def build_metadata(
             }
         )
     if evidence_manifest is not None:
+        if evidence_manifest.get("completeness", {}).get("visual_states") == "compact":
+            for record in metadata.get("visual_preview", []):
+                record["file"] = record["canonical_file"]
         metadata["evidence_pack"] = {
             "manifest": "manifest.json",
             "evidence": "evidence.md",

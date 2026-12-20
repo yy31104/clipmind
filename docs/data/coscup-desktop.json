@@ -1,0 +1,38 @@
+{
+  "case": "coscup2020-python",
+  "input_sha256": "f048f03dc1d874079ab0e659b4020f3c36de4d4503fb3dffe4723398ff864c25",
+  "platform": "macOS 27.2, Apple M4 Pro, Apple Vision and MLX Whisper",
+  "timing": "Approximate wall time from upload through completion. One GET /api/jobs/{id} per second, starting the next interval after each response. Clock samples are rounded to 3 or 4 decimals.",
+  "timestamp_digest": "SHA-256 of source image times in seconds, rounded to six places and serialized as a compact JSON array.",
+  "incomplete_run": "The first full run stopped when a status request exceeded the client timeout of 10 seconds.",
+  "full_before": {
+    "wall_seconds": 73.63,
+    "preview_seconds": 10.524,
+    "states": 221,
+    "timestamp_sha256": "0ac20425220b1c60d8bad9c1c147b3b3513ae8babc775b60a9b960aa2b2b2f43",
+    "speech_segments": 305,
+    "ocr_records": 221,
+    "slowest_status_seconds": 10.226,
+    "response_seconds": [0.001, 0.001, 0.001, 0.001, 0.001, 0.001, 1.839, 0.001, 0.001, 0.001, 0.001, 0.001, 0.009, 0.001, 0.001, 0.001, 0.001, 0.001, 0.002, 0.001, 0.001, 0.001, 0.002, 0.002, 0.003, 0.002, 0.002, 0.001, 0.001, 0.001, 0.002, 0.001, 0.001, 0.001, 0.001, 0.002, 0.001, 0.001, 0.001, 0.002, 0.002, 0.002, 0.002, 0.002, 0.002, 0.025, 0.117, 0.003, 0.003, 0.005, 0.001, 0.002, 0.002, 0.002, 0.003, 0.003, 0.001, 0.001, 10.226, 0.002, 0.001, 0.02]
+  },
+  "full_after": {
+    "wall_seconds": 77.02,
+    "preview_seconds": 10.512,
+    "states": 221,
+    "timestamp_sha256": "0ac20425220b1c60d8bad9c1c147b3b3513ae8babc775b60a9b960aa2b2b2f43",
+    "speech_segments": 305,
+    "ocr_records": 221,
+    "slowest_status_seconds": 0.3093,
+    "response_seconds": [0.0016, 0.0011, 0.001, 0.0012, 0.0013, 0.0011, 0.0009, 0.0009, 0.0014, 0.0013, 0.0012, 0.0009, 0.0015, 0.0013, 0.3093, 0.0013, 0.0018, 0.0014, 0.0012, 0.0013, 0.0011, 0.002, 0.0013, 0.0018, 0.0016, 0.001, 0.0019, 0.0011, 0.0018, 0.0014, 0.0018, 0.0017, 0.0018, 0.0017, 0.0016, 0.0016, 0.0015, 0.0013, 0.0012, 0.0016, 0.0013, 0.0011, 0.0022, 0.0025, 0.0209, 0.0018, 0.0039, 0.0038, 0.003, 0.0023, 0.0021, 0.001, 0.0012, 0.0017, 0.0015, 0.002, 0.0023, 0.0021, 0.0014, 0.001, 0.0018, 0.0014, 0.0012, 0.0009, 0.0013, 0.0011, 0.001, 0.0009, 0.001, 0.001, 0.0012, 0.0013, 0.0024, 0.0009, 0.0009, 0.001, 0.1253]
+  },
+  "quick_after": {
+    "wall_seconds": 7.16,
+    "preview_seconds": 0.0,
+    "states": 63,
+    "timestamp_sha256": "b0dd48faf9ddc293e0adeb950fc4e0dc8bf4edf47824794081f318caacab9c19",
+    "speech_segments": 0,
+    "ocr_records": 0,
+    "slowest_status_seconds": 0.0088,
+    "response_seconds": [0.0014, 0.0011, 0.0013, 0.0013, 0.0011, 0.0017, 0.0017, 0.0088]
+  }
+}

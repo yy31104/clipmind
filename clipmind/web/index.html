@@ -6,7 +6,7 @@
 <meta name="description" content="Local-first multimodal video ingestion for humans and AI agents.">
 <title>ClipMind</title>
 <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="/static/style.css?v=8">
+<link rel="stylesheet" href="/static/style.css?v=12">
 </head>
 <body>
 <div id="app">
@@ -25,15 +25,36 @@
   <main class="view" id="view-home">
     <section class="hero" id="hero">
       <div class="hero-copy">
-        <h1>Turn videos into usable evidence</h1>
-        <p class="sub">Paste a link or drop a file to extract speech, text, and visual states locally.</p>
+        <h1>Find the moment you remember.</h1>
+        <p class="sub">Paste links and drop files together. Choose what to keep from each video in the batch.</p>
         <div class="source-list" id="source-list">YouTube, Douyin, local files</div>
       </div>
 
       <div class="composer" id="composer">
         <label for="input">Video links</label>
-        <textarea id="input" rows="4" spellcheck="false"
+        <textarea id="input" rows="3" spellcheck="false"
           placeholder="https://youtube.com/watch?v=...&#10;You can also paste share text or multiple links"></textarea>
+        <div id="batch-list"></div>
+        <fieldset id="outputs">
+          <legend>What do you need?</legend>
+          <div class="presets">
+            <button type="button" data-preset="speech,ocr,frames">Everything</button>
+            <button type="button" data-preset="speech">Transcript only</button>
+            <button type="button" data-preset="frames">Quick frames</button>
+            <button type="button" data-preset="ocr">Screen text only</button>
+          </div>
+          <div class="choices">
+            <label><input type="checkbox" value="speech" checked> Transcript</label>
+            <label><input type="checkbox" value="ocr" checked> On-screen text</label>
+            <label><input type="checkbox" value="frames" checked> Keyframes</label>
+          </div>
+          <p id="output-help" aria-live="polite"></p>
+          <label id="serial-option" hidden><input type="checkbox" id="serial" checked> Process one video at a time</label>
+          <div id="upload-options" hidden>
+            <label><input type="checkbox" id="temporary" aria-describedby="upload-help"> Discard upload copies after processing</label>
+            <p class="hint" id="upload-help">Your original files stay on this device.</p>
+          </div>
+        </fieldset>
         <div class="drop-message" id="drop-message" hidden>Drop to add local media</div>
         <div class="composer-foot">
           <span class="hint" id="detected" aria-live="polite">Waiting for links or files</span>
@@ -55,6 +76,12 @@
         <div class="stack" id="active"></div>
       </div>
 
+      <div id="failed-section">
+        <button class="fold" id="failed-toggle" aria-expanded="false" aria-controls="failed" aria-live="polite" hidden></button>
+        <div id="failed-manage" class="manage-bar"></div>
+        <div class="stack" id="failed" hidden></div>
+      </div>
+
       <div class="library-head" id="library-head">
         <h2 id="library-label" hidden>Evidence Packs</h2>
         <label class="search-field" id="search-field">
@@ -66,12 +93,6 @@
       <div id="library-manage" class="manage-bar"></div>
       <div class="search-results" id="search-results" hidden></div>
       <div class="grid" id="library"></div>
-
-      <div id="failed-section">
-        <button class="fold" id="failed-toggle" aria-expanded="false" hidden></button>
-        <div id="failed-manage" class="manage-bar"></div>
-        <div class="stack" id="failed" hidden></div>
-      </div>
 
       <div class="empty" id="loading" aria-live="polite">
         <strong>Loading local Evidence Packs</strong>
@@ -141,6 +162,7 @@
     </div>
   </form>
 </dialog>
-<script src="/static/app.js?v=13"></script>
+<script src="/static/exports.js?v=2"></script>
+<script src="/static/app.js?v=18"></script>
 </body>
 </html>

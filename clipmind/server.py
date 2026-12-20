@@ -10,7 +10,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import uuid
 from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
@@ -22,9 +21,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import compact, handoff
+from .outputs import Output, selected
 from .config import WEB_DIR
 from .jobs import JobStore
-from .links import extract_sources, guess_title, normalize_url
+from .links import cache_identity, extract_sources, guess_title
 from .evidence import EvidencePackError
 from .ocr import _close_vision_worker, _worker_exiting
 from .providers import TextRecognizer, TranscriptProvider
@@ -63,6 +63,8 @@ app = FastAPI(title="ClipMind", lifespan=lifespan)
 
 
 class SubmitBody(BaseModel):
+    serial: bool = False
+    outputs: list[Output] | None = Field(default=None, min_length=1)
     text: str
     reprocess: bool = False
     force: bool = False
@@ -125,31 +127,35 @@ def _pack(pack_id: str):
 
 
 @app.post("/api/jobs")
-async def submit(body: SubmitBody):
+async def submit(body: SubmitBody, summary: bool = False):
     urls = extract_sources(body.text)
     if not urls:
         raise HTTPException(400, "No supported URL or local media source was found.")
+    outputs = selected(body.outputs)
+    try:
+        keys = [cache_identity(url) for url in urls]
+    except ValueError as exc:
+        raise HTTPException(400, "Check the host and port in each media link.") from exc
     active = {
-        normalize_url(j.url)
+        cache_identity(j.url)
         for j in store.jobs.values()
-        if j.status in ("queued", "running")
+        if j.status in ("queued", "running") and selected(j.options.get("outputs")) == outputs
     }
     jobs, skipped, reused = [], 0, 0
-    for url in urls:
-        cache_key = normalize_url(url)
+    for url, cache_key in zip(urls, keys, strict=True):
         if cache_key in active:
             skipped += 1
             continue
-        cached = None if body.reprocess else store.reusable(url)
+        cached = None if body.reprocess else store.reusable(url, outputs=outputs)
         if cached is not None:
-            jobs.append(cached.public())
+            jobs.append(cached.public(summary=summary))
             reused += 1
             continue
         jobs.append(
             store.submit(
                 url,
                 guess_title(body.text, url) or url,
-                options={"force": body.force},
+                options={"force": body.force, "outputs": list(outputs), "serial": body.serial},
             ).public()
         )
         active.add(cache_key)
@@ -162,41 +168,35 @@ async def submit(body: SubmitBody):
 
 
 @app.post("/api/uploads")
-async def upload(request: Request, filename: str, force: bool = False):
-    """Stream one browser-selected local file into the durable local library."""
-    safe_name = Path(filename).name
+async def upload(request: Request, filename: str, force: bool = False,
+                 outputs: str | None = None, serial: bool = False, temporary: bool = False):
+    """Stream a browser upload to the retry library or directly into a temporary job."""
+    try:
+        selection = selected(outputs.split(",") if outputs is not None else None)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    safe_name = Path(filename.replace("\\", "/")).name
     suffix = Path(safe_name).suffix.casefold()
     if not safe_name or suffix not in MEDIA_EXTENSIONS:
         raise HTTPException(
             415,
             "Unsupported media type. Choose a video or audio file supported by FFmpeg.",
         )
-    upload_root = store.storage.root / ".uploads"
-    upload_root.mkdir(parents=True, exist_ok=True)
-    destination = upload_root / f"{uuid.uuid4().hex}{suffix}"
     maximum = store.config.max_upload_mb * 1024 * 1024
     written = 0
-    try:
-        with destination.open("xb") as handle:
-            async for chunk in request.stream():
-                written += len(chunk)
-                if written > maximum:
-                    raise HTTPException(
-                        413,
-                        f"File exceeds the configured {store.config.max_upload_mb} MB upload limit.",
-                    )
-                handle.write(chunk)
+    options = {"force": force, "outputs": list(selection), "serial": serial}
+    with store.upload(safe_name, temporary=temporary, options=options) as (job, handle):
+        async for chunk in request.stream():
+            written += len(chunk)
+            if written > maximum:
+                raise HTTPException(
+                    413,
+                    f"File exceeds the configured {store.config.max_upload_mb} MB upload limit.",
+                )
+            handle.write(chunk)
         if written == 0:
             raise HTTPException(400, "The uploaded file is empty.")
-        job = store.submit(
-            str(destination),
-            Path(safe_name).stem,
-            options={"force": force, "uploaded_filename": safe_name},
-        )
-        return job.public()
-    except Exception:
-        destination.unlink(missing_ok=True)
-        raise
+    return job.public()
 
 
 @app.post("/api/jobs/{job_id}/reprocess")
@@ -206,16 +206,18 @@ async def reprocess(job_id: str, body: ReprocessBody | None = None):
         raise HTTPException(404, "no such job")
     if source.status in {"queued", "running"}:
         raise HTTPException(409, "This job is already processing.")
+    if source.options.get("temporary_upload"):
+        raise HTTPException(409, "This upload was temporary. Choose the original file again.")
     return store.submit(
         source.url,
         source.title,
-        options={"force": bool(body and body.force)},
+        options={**source.options, "force": bool(body and body.force)},
     ).public()
 
 
 @app.get("/api/jobs")
-async def listing():
-    return {"jobs": store.listing(), "capacity": store.config.max_videos}
+async def listing(summary: bool = False):
+    return {"jobs": store.listing(summary=summary), "capacity": store.config.max_videos}
 
 
 @app.get("/api/search")
@@ -251,10 +253,14 @@ async def pack_ocr(pack_id: str):
 @app.get("/api/packs/{pack_id}/search")
 async def pack_search(pack_id: str, q: str, limit: int = 50):
     pack = _pack(pack_id)
+    try:
+        hits = pack.search(q, limit=limit)
+    except EvidencePackError as exc:
+        raise HTTPException(422, "Invalid search evidence in this pack") from exc
     return {
         "pack_id": pack.id,
         "query": q,
-        "hits": pack.search(q, limit=limit),
+        "hits": hits,
     }
 
 
@@ -395,9 +401,9 @@ async def note_file(job_id: str):
 
 
 @app.get("/api/events")
-async def events():
+async def events(summary: bool = False):
     async def stream():
-        queue = store.subscribe()
+        queue = store.subscribe(summary=summary)
         try:
             yield f"data: {json.dumps({'type': 'hello'})}\n\n"
             while True:
@@ -509,7 +515,7 @@ async def health():
     asr = _asr_health.status(store.providers.transcript)
     diarizer = getattr(store.providers, "diarization", None)
     return {
-        "yt_dlp": bool(shutil.which("yt-dlp")),
+        "yt_dlp": bool(getattr(sys, "frozen", False) or shutil.which("yt-dlp")),
         "ffmpeg": bool(shutil.which("ffmpeg")),
         "ocr": bool(ocr),
         "ocr_checking": ocr is None,

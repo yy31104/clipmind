@@ -25,18 +25,20 @@ const element = (id) => {
   if (!elements.has(id)) elements.set(id, {
     id, value: '', hidden: false, innerHTML: '', textContent: '', dataset: {}, classList: classes(),
     addEventListener(name, fn) { this[name] = fn; }, showModal() { this.open = true; },
-    close() { this.open = false; }, setAttribute() {}, focus() {},
+    prepend() {}, append() {}, add() {}, close() { this.open = false; }, setAttribute() {}, focus() {},
   });
   return elements.get(id);
 };
 const rows = {};
 const row = (at) => ({ dataset: { at: String(at) }, classList: classes(), scrollIntoView() { this.scrolled = true; } });
 const context = vm.createContext({
-  document: { getElementById: element, querySelectorAll: (selector) => rows[selector] || [] },
+  Option: class {},
+  document: { createElement: (name) => element(Symbol(name)), getElementById: element, querySelectorAll: (selector) => rows[selector] || [] },
   window: { scrollY: 0, scrollTo(options) { this.scrolledTo = options; }, addEventListener() {}, matchMedia: () => ({ matches: false }) },
-  navigator: {}, EventSource: class {},
+  navigator: {}, URL, EventSource: class {},
   fetch: () => new Promise(() => {}), setTimeout, clearTimeout, console,
 });
+vm.runInContext(fs.readFileSync(require("path").join(require("path").dirname(process.argv[1]), "exports.js"), "utf8"), context);
 vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), context);
 vm.runInContext('render = () => {};', context);
 const run = (code) => vm.runInContext(code, context);
@@ -61,12 +63,65 @@ BODY
 
 @unittest.skipUnless(shutil.which("node"), "Node required")
 class ResultReadingTests(unittest.TestCase):
+    def test_new_failure_shows_the_reason_without_retry_noise_or_credentials(self):
+        self.run_app(r"""
+  const send = job => run("events.onmessage({data: " + JSON.stringify(JSON.stringify(job)) + "})");
+  const early = {id:"link", title:"https://vimeo.com/123?token=PRIVATE", status:"running"};
+  await send(early);
+  assert.equal(run("state.showFailed"), false);
+  const failure = {...early, status:"error", stage:"error", note:"trying no cookies",
+    error:"Sign in required", error_action:"Choose a local file."};
+  await send(failure);
+  assert.equal(run("state.showFailed"), true);
+  const html = run("jobCard(state.jobs.get('link'))");
+  assert.ok(html.includes("vimeo.com/123") && html.includes("Sign in required"));
+  assert.ok(html.includes("Choose a local file."));
+  assert.ok(!html.includes("PRIVATE") && !html.includes("trying no cookies"));
+  run("state.showFailed=false");
+  await send(failure);
+  assert.equal(run("state.showFailed"), false);
+  assert.equal(run("failureSource('https://www.youtube.com/watch?v=123&token=PRIVATE')"),
+               'www.youtube.com/watch?v=123');
+""")
+
     def run_app(self, body: str) -> None:
         result = subprocess.run(
             ["node", "-e", HARNESS.replace("BODY", body), str(APP)],
             capture_output=True, text=True, timeout=20,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_transcript_exports_keep_subsecond_timing_and_literal_code(self) -> None:
+        self.run_app(r"""
+  run('const segments = [{start: 59.9998, end: 60.25, text: "Read a < b & c\\nnow", speaker: "One"}, {start: 3601, end: 3601.0001, text: "\\u7ed3\\u675f"}]');
+  assert.equal(run("ClipMindExports.transcript('txt', segments)"), 'One: Read a < b & c now\n\u7ed3\u675f\n');
+  assert.equal(run("ClipMindExports.transcript('srt', segments)"),
+    '1\n00:01:00,000 --> 00:01:00,250\nOne: Read a &lt; b &amp; c now\n\n2\n01:00:01,000 --> 01:00:01,001\n\u7ed3\u675f\n\n');
+  assert.equal(run("ClipMindExports.transcript('vtt', segments)"),
+    'WEBVTT\n\n00:01:00.000 --> 00:01:00.250\nOne: Read a &lt; b &amp; c now\n\n01:00:01.000 --> 01:00:01.001\n\u7ed3\u675f\n\n');
+  assert.equal(run("ClipMindExports.canTime([{start: 0, text:'no end'}])"), false);
+  assert.equal(run("ClipMindExports.canTime([{start: 2, end: 1}])"), false);
+  assert.equal(run("ClipMindExports.canTime([{start: 1, end: 2}, {start: 0, end: 1}])"), false);
+  assert.throws(() => run("ClipMindExports.transcript('srt', [{start: 1, end: null}])"), /timing/i);
+""")
+
+    def test_similarly_named_web_files_keep_their_own_card(self) -> None:
+        self.run_app(r"""
+  const count = run(`groupPacks(['a', 'b', 'a'].map((host, id) => ({
+    id, result: { platform:'web', id:'lesson' }, url: 'https://' + host + '/lesson.mp4'
+  }))).length`);
+  assert.equal(count, 2);
+""")
+
+    def test_link_preview_matches_the_pasted_share_text(self) -> None:
+        self.run_app(r"""
+  const links = run("pastedLinks('https://v.example/test/ \\u300a https://v.example/test\\u3002 https://v.example/another).')");
+  assert.deepStrictEqual([...links], ['https://v.example/test', 'https://v.example/another']);
+  assert.equal(run("fileSize(500)"), '500 B');
+  assert.equal(run("fileSize(2048)"), '2 KiB');
+  assert.equal(run("fileSize(1572864)"), '1.5 MiB');
+  assert.equal(run("fileSize(2147483648)"), '2 GiB');
+""")
 
     def test_moment_helpers(self) -> None:
         self.run_app(r"""

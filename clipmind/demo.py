@@ -55,7 +55,8 @@ def build_sample_video(destination: Path) -> Path:
         draw.text((520, 280), label, fill="black", font=font)
         path = destination / f"slide-{index}.png"
         image.save(path)
-        slides.append(path)
+        # FFmpeg resolves each entry relative to the list, even on Windows.
+        slides.append(path.name)
 
     concat = destination / "slides.txt"
     concat.write_text(
@@ -67,7 +68,7 @@ def build_sample_video(destination: Path) -> Path:
     subprocess.run(
         [
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-            "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-f", "concat", "-i", str(concat),
             "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", str(video),
         ],
         check=True,

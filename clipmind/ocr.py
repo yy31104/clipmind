@@ -445,6 +445,8 @@ def read_text(
 
 
 def _vision_worker_command() -> list[str]:
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--vision-worker"]
     return [sys.executable, "-u", "-P", "-m", "clipmind.ocr_worker"]
 
 

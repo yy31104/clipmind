@@ -1,0 +1,114 @@
+name: Desktop preview
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/desktop-preview.yml"
+      - "packaging/windows.nsi"
+      - "scripts/build_windows_installer.py"
+      - "scripts/check_installed_preview.py"
+      - "clipmind/desktop.py"
+      - "clipmind/demo.py"
+      - "clipmind/fetch.py"
+      - "clipmind/web/**"
+      - "site/**"
+      - "scripts/build_offline_demo.py"
+      - "scripts/check_product_site.py"
+      - "scripts/check_search_ui.py"
+      - "docs/images/real-talk-search.png"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Offline reader and timestamp jumps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHON_DOTENV_DISABLED: "1"
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-test.txt playwright==1.62.0
+      - run: python -m scripts.check_product_site --out build/site
+      - run: python -m scripts.check_search_ui --output build/search
+
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Compile the per-user setup program
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $compiler)) { choco install nsis -y --no-progress }
+          $wheel = Join-Path $env:RUNNER_TEMP "uv.whl"
+          Invoke-WebRequest "https://files.pythonhosted.org/packages/94/5d/f8905f9af5cd46af2a688b2246dbb5a4d95b8557eeffd7f241e037659d9e/uv-0.11.14-py3-none-win_amd64.whl" -OutFile $wheel
+          python scripts/build_windows_installer.py $wheel --compiler $compiler
+      - name: Stage Tesseract for the English slide test
+        shell: pwsh
+        run: |
+          # Hash from the WinGet UB-Mannheim.TesseractOCR 5.4.0.20240606 manifest.
+          $ocr = Join-Path $env:RUNNER_TEMP "ocr.exe"
+          $dest = Join-Path $env:RUNNER_TEMP "ocr"
+          Invoke-WebRequest "https://github.com/UB-Mannheim/tesseract/releases/download/v5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe" -OutFile $ocr
+          if ((Get-FileHash $ocr -Algorithm SHA256).Hash -ne "C885FFF6998E0608BA4BB8AB51436E1C6775C2BAFC2559A19B423E18678B60C9") {
+            throw "Unexpected OCR installer digest"
+          }
+          7z x $ocr "-o$dest" -y | Out-Null
+          if ($LASTEXITCODE) { throw "Cannot unpack the OCR fixture dependency" }
+          $exe = Get-ChildItem $dest -Recurse -Filter "tesseract.exe" | Select-Object -First 1
+          $data = Get-ChildItem $dest -Recurse -Filter "eng.traineddata" | Select-Object -First 1
+          if (!$exe -or !$data) { throw "Missing Tesseract or English data" }
+          $exe.DirectoryName >> $env:GITHUB_PATH
+          "TESSDATA_PREFIX=$($data.DirectoryName)" >> $env:GITHUB_ENV
+      - name: Check quick frames, English OCR, exports and library preservation
+        shell: pwsh
+        run: |
+          $env:CLIPMIND_OUT = Join-Path $env:RUNNER_TEMP "test-library"
+          $env:CLIPMIND_COOKIE_SOURCES = "-"
+          $env:CLIPMIND_TESSERACT_LANGUAGES = "eng"
+          $env:CLIPMIND_DOUYIN_BROWSER = "0"
+          $env:PYTHON_DOTENV_DISABLED = "1"
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+            if ($LASTEXITCODE) { throw "Cannot prepare the FFmpeg fixture" }
+          }
+          $homeDir = Join-Path $env:LOCALAPPDATA "Programs\ClipMind"
+          $setup = Start-Process "dist\ClipMind-Windows-x64-Setup.exe" -ArgumentList "/S" -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw "Setup failed with exit code $($setup.ExitCode)" }
+          $app = Join-Path $homeDir "env\Scripts\clipmind-app.exe"
+          $server = Start-Process $app -ArgumentList "--no-browser --port 18519" -PassThru -WorkingDirectory $env:RUNNER_TEMP
+          try {
+            $ready = $false
+            for ($n=0; $n -lt 40; $n++) {
+              if ($server.HasExited) { throw "App exited before startup" }
+              try {
+                $page = Invoke-WebRequest "http://127.0.0.1:18519/" -TimeoutSec 3
+                if ($page.Content.Contains("Quick frames")) { $ready = $true; break }
+              } catch { Start-Sleep 1 }
+            }
+            if (!$ready) { throw "Missing batch controls" }
+            & "$homeDir\env\Scripts\python.exe" -I scripts/check_installed_preview.py --port 18519 --library "$env:CLIPMIND_OUT" --check-ocr
+            if ($LASTEXITCODE) { throw "Media or ZIP check failed" }
+            Set-Content -Path "$env:CLIPMIND_OUT\preserve.txt" -Value "keep"
+          } finally {
+            if (!$server.HasExited) { taskkill /PID $server.Id /T /F }
+          }
+          $uninstall = Start-Process "$homeDir\Uninstall.exe" -ArgumentList "/S" -PassThru -Wait
+          if ($uninstall.ExitCode -or (Test-Path $app) -or !(Test-Path "$env:CLIPMIND_OUT\preserve.txt")) {
+            throw "Check uninstall and library retention"
+          }

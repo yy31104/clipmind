@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .config import OUT_DIR
 from .evidence import EvidencePackError
+from .outputs import ALL, selected
 from .sdk import ClipMind, ClipMindError, PackLibrary
 
 
@@ -20,13 +21,19 @@ SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2024-11-05")
 TOOLS = [
     {
         "name": "clipmind.extract_video",
-        "description": "Extract complete local Evidence Packs from one or more video URLs or local media paths.",
+        "description": "Extract one or more video URLs or one local file. Choose outputs or omit them for full evidence.",
         "inputSchema": {
             "type": "object",
             "additionalProperties": False,
             "required": ["source"],
             "properties": {
                 "source": {"type": "string", "description": "URL, share text, or local media path."},
+                "outputs": {
+                    "type": "array", "items": {"type": "string", "enum": list(ALL)},
+                    "uniqueItems": True, "minItems": 1,
+                    "description": "Speech, screen text with source images, or frames. With OCR off, the frame budget grows with duration (24 to 720).",
+                },
+                "serial": {"type": "boolean", "default": False},
                 "reprocess": {"type": "boolean", "default": False},
                 "force": {
                     "type": "boolean",
@@ -177,9 +184,18 @@ class MCPServer:
                 source = str(arguments.get("source") or "").strip()
                 if not source:
                     raise ValueError("source is required")
+                outputs = arguments.get("outputs")
+                if "outputs" in arguments and (
+                    not isinstance(outputs, list) or len(selected(outputs)) != len(outputs)
+                ):
+                    raise ValueError("outputs must be a non-empty list of distinct output names")
+                serial = arguments.get("serial", False)
+                if not isinstance(serial, bool):
+                    raise ValueError("serial must be a boolean")
                 packs = self.client.analyze_sync(
                     source,
                     reprocess=bool(arguments.get("reprocess", False)),
+                    outputs=outputs, serial=serial,
                     force=bool(arguments.get("force", False)),
                 )
                 summaries = [pack.summary() for pack in packs]

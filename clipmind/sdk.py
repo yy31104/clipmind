@@ -12,6 +12,7 @@ from .evidence import EvidencePackError, load_complete_pack
 from .handoff import export_zip
 from .index import EvidenceIndex
 from .jobs import JobStore
+from .outputs import selected
 from .links import extract_sources, guess_title
 from .providers import ProviderBundle
 
@@ -207,9 +208,11 @@ class PackLibrary:
 
     def search(self, query: str, *, limit: int = 20) -> list[dict]:
         index = EvidenceIndex(self.root / ".evidence-index.sqlite3")
-        for pack in self.list():
-            index.sync(pack.id, pack.root)
-        return index.search(query, limit=limit)
+        eligible = index.sync_many(
+            (path.name, path) for path in self.root.iterdir()
+            if not path.name.startswith(".") and not path.is_symlink() and path.is_dir()
+        )
+        return index.search(query, limit=limit, eligible_ids=eligible)
 
 
 ProgressCallback = Callable[[dict], None]
@@ -232,12 +235,15 @@ class ClipMind:
 
     async def analyze(
         self,
-        text: str,
+        text: str | list[str],
         *,
         reprocess: bool = False,
         force: bool = False,
         progress: ProgressCallback | None = None,
+        outputs: list[str] | None = None,
+        serial: bool = False,
     ) -> list[EvidencePack]:
+        selection = selected(outputs)
         sources = extract_sources(text)
         if not sources:
             raise ClipMindError(
@@ -257,23 +263,20 @@ class ClipMind:
         pending: set[str] = set()
         try:
             for position, source in enumerate(sources):
-                cached = None if reprocess else store.reusable(source)
+                cached = None if reprocess else store.reusable(source, outputs=selection)
                 if cached is not None:
                     completed[position] = self.library.get(cached.id)
                     continue
                 job = store.submit(
                     source,
                     guess_title(text, source) or source,
-                    options={"force": force},
+                    options={"force": force, "outputs": list(selection), "serial": serial},
                 )
                 positions[job.id] = position
                 pending.add(job.id)
 
-            while pending:
-                event = await queue.get()
-                job_id = event.get("id")
-                if job_id not in pending:
-                    continue
+            async for event in store.pending_events(queue, pending):
+                job_id = event["id"]
                 if progress is not None:
                     progress(dict(event))
                 if event.get("status") == "done":
@@ -299,7 +302,7 @@ class ClipMind:
             )
         return [completed[position] for position in sorted(completed)]
 
-    def analyze_sync(self, text: str, **options) -> list[EvidencePack]:
+    def analyze_sync(self, text: str | list[str], **options) -> list[EvidencePack]:
         try:
             asyncio.get_running_loop()
         except RuntimeError:

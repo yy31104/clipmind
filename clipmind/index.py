@@ -1,7 +1,7 @@
 """Small durable search index derived entirely from complete Evidence Packs."""
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 import json
 import sqlite3
@@ -35,6 +35,7 @@ class EvidenceIndex:
                 CREATE TABLE IF NOT EXISTS packs (
                     job_id TEXT PRIMARY KEY,
                     fingerprint TEXT NOT NULL,
+                    selection TEXT NOT NULL DEFAULT '',
                     title TEXT NOT NULL,
                     platform TEXT NOT NULL,
                     source_id TEXT NOT NULL DEFAULT '',
@@ -67,6 +68,9 @@ class EvidenceIndex:
                     "ALTER TABLE packs ADD COLUMN updated_ns INTEGER NOT NULL DEFAULT 0"
                 )
                 migrated = True
+            if "selection" not in columns:
+                database.execute("ALTER TABLE packs ADD COLUMN selection TEXT NOT NULL DEFAULT ''")
+                migrated = True
             if migrated:
                 # Existing rows must be re-read from their canonical source.json.
                 database.execute("UPDATE packs SET fingerprint = ''")
@@ -93,73 +97,107 @@ class EvidenceIndex:
 
     def sync(self, job_id: str, workdir: Path) -> bool:
         """Index one complete pack. Returns False when no work was needed."""
+        with self._database() as database:
+            return self._sync_one(database, job_id, workdir)
+
+    def sync_many(self, packs: Iterable[tuple[str, Path]]) -> set[str]:
+        """Refresh a snapshot in one transaction. Ignore index rows outside that snapshot."""
+        eligible = set()
+        with self._database() as database:
+            for job_id, workdir in packs:
+                self._sync_one(database, job_id, workdir)
+                eligible.add(job_id)
+        return eligible
+
+    @staticmethod
+    def _sync_one(database: sqlite3.Connection, job_id: str, workdir: Path) -> bool:
         try:
-            load_complete_pack(workdir)
+            metadata = load_complete_pack(workdir)
+            config = metadata.get("configuration")
+            selection = json.dumps(config.get("outputs", []) if isinstance(config, dict) else [])
             manifest = workdir / "manifest.json"
             stat = manifest.stat()
-            fingerprint = f"{stat.st_mtime_ns}:{stat.st_size}"
-            source = _json(workdir / "source.json")
-            transcript = _jsonl(workdir / "transcript.jsonl")
-            ocr = _jsonl(workdir / "ocr.jsonl")
-        except (EvidencePackError, OSError, json.JSONDecodeError, TypeError):
-            return False
-
-        with self._database() as database:
+            # Repairs can replace a JSONL without touching the manifest.
+            stats = [stat, *((workdir / name).stat() for name in
+                             ("source.json", "transcript.jsonl", "ocr.jsonl"))]
+            fingerprint = "|".join(
+                f"{s.st_ino}:{s.st_ctime_ns}:{s.st_mtime_ns}:{s.st_size}" for s in stats
+            )
             current = database.execute(
                 "SELECT fingerprint FROM packs WHERE job_id = ?", (job_id,)
             ).fetchone()
             if current and current["fingerprint"] == fingerprint:
                 return False
+            source = _json(workdir / "source.json")
+            transcript = _jsonl(workdir / "transcript.jsonl")
+            ocr = _jsonl(workdir / "ocr.jsonl")
+            if not isinstance(source, dict) or not isinstance(source.get("url"), (str, type(None))):
+                raise EvidencePackError("Invalid search source")
+            # A damaged pack must not abort the transaction for the rest of the library.
+            for rows, key in ((transcript, "start"), (ocr, "timestamp")):
+                if any(not isinstance(row, dict)
+                       or not isinstance(row.get(key), (int, float, type(None)))
+                       or not isinstance(row.get("id"), (str, type(None)))
+                       or not isinstance(row.get("visual_state_ref"), (str, type(None)))
+                       for row in rows):
+                    raise EvidencePackError("Invalid search records")
+        except (EvidencePackError, OSError, json.JSONDecodeError, UnicodeError, TypeError):
+            # A previously complete pack can disappear or become unreadable.
             database.execute("DELETE FROM packs WHERE job_id = ?", (job_id,))
-            database.execute(
-                "INSERT INTO packs(job_id, fingerprint, title, platform, source_id, "
-                "updated_ns, source_url) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (
-                    job_id,
-                    fingerprint,
-                    str(source.get("title") or job_id),
-                    str(source.get("platform") or "unknown"),
-                    str(source.get("source_id") or ""),
-                    stat.st_mtime_ns,
-                    source.get("url"),
-                ),
+            return False
+        database.execute("DELETE FROM packs WHERE job_id = ?", (job_id,))
+        database.execute(
+            "INSERT INTO packs(job_id, fingerprint, title, platform, source_id, "
+            "updated_ns, source_url, selection) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                job_id,
+                fingerprint,
+                str(source.get("title") or job_id),
+                str(source.get("platform") or "unknown"),
+                str(source.get("source_id") or ""),
+                stat.st_mtime_ns,
+                source.get("url"),
+                selection,
+            ),
+        )
+        documents = [
+            (
+                job_id,
+                "transcript",
+                row.get("id"),
+                row.get("start"),
+                str(row.get("text") or ""),
             )
-            documents = [
-                (
-                    job_id,
-                    "transcript",
-                    row.get("id"),
-                    row.get("start"),
-                    str(row.get("text") or ""),
-                )
-                for row in transcript
-                if row.get("text")
-            ] + [
-                (
-                    job_id,
-                    "ocr",
-                    row.get("visual_state_ref") or row.get("id"),
-                    row.get("timestamp"),
-                    str(row.get("text") or ""),
-                )
-                for row in ocr
-                if row.get("text")
-            ]
-            database.executemany(
-                "INSERT INTO documents(job_id, kind, ref, timestamp, text) "
-                "VALUES (?, ?, ?, ?, ?)",
-                documents,
+            for row in transcript
+            if row.get("text")
+        ] + [
+            (
+                job_id,
+                "ocr",
+                row.get("visual_state_ref") or row.get("id"),
+                row.get("timestamp"),
+                str(row.get("text") or ""),
             )
+            for row in ocr
+            if row.get("text")
+        ]
+        database.executemany(
+            "INSERT INTO documents(job_id, kind, ref, timestamp, text) "
+            "VALUES (?, ?, ?, ?, ?)",
+            documents,
+        )
         return True
 
-    def search(self, query: str, *, limit: int = 20) -> list[dict]:
+    def search(
+        self, query: str, *, limit: int = 20, eligible_ids: set[str] | None = None,
+    ) -> list[dict]:
         needle = query.strip().casefold()
         if not needle:
             return []
         with self._database() as database:
             packs = database.execute(
                 """
-                SELECT job_id, title, platform, source_id, source_url, updated_ns
+                SELECT job_id, title, platform, source_id, source_url, updated_ns, selection
                 FROM packs
                 ORDER BY updated_ns DESC, job_id DESC
                 """
@@ -177,17 +215,23 @@ class EvidenceIndex:
                 (needle,),
             ).fetchall()
 
-        newest: dict[str, sqlite3.Row] = {}
+        newest: dict[tuple[str, str], sqlite3.Row] = {}
         for pack in packs:
+            if eligible_ids is not None and pack["job_id"] not in eligible_ids:
+                continue
             source_key = (
                 f'{pack["platform"]}:{pack["source_id"]}'
                 if pack["source_id"]
                 else f'job:{pack["job_id"]}'
             )
-            newest.setdefault(source_key, pack)
+            # Generic extractors can use a basename as an ID across unrelated sites.
+            if pack["platform"] == "web":
+                source_key = json.dumps([source_key, pack["source_url"] or pack["job_id"]])
+            # A later frames-only run must not suppress a searchable transcript.
+            newest.setdefault((source_key, pack["selection"]), pack)
 
-        grouped: dict[str, dict] = {}
-        selected_jobs: dict[str, str] = {}
+        grouped: dict[tuple[str, str], dict] = {}
+        selected_jobs: dict[str, tuple[str, str]] = {}
         for source_key, pack in newest.items():
             selected_jobs[pack["job_id"]] = source_key
             if needle not in pack["title"].casefold():
@@ -218,8 +262,17 @@ class EvidenceIndex:
             )
             occurrences = max(row["text"].casefold().count(needle), 1)
             result["score"] += occurrences
-            if len(result["hits"]) < 5:
-                result["hits"].append(
+            hits = result["hits"]
+            if len(hits) < 5:
+                # Keep the first jump in a burst. Anchor to the displayed hit so
+                # a long run cannot hide the same text indefinitely.
+                if (hits and row["kind"] == hits[-1]["kind"] == "ocr"
+                        and row["text"] == hits[-1]["text"]
+                        and isinstance(row["timestamp"], (float, int))
+                        and isinstance(hits[-1]["timestamp"], (float, int))
+                        and 0 <= row["timestamp"] - hits[-1]["timestamp"] <= 5):
+                    continue
+                hits.append(
                     {
                         "kind": row["kind"],
                         "ref": row["ref"],

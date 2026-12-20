@@ -1,0 +1,33 @@
+{
+  "selection": [
+    "speech"
+  ],
+  "seconds": 4.99,
+  "main_peak_mib": 1824.64,
+  "pack_bytes": 13915,
+  "counts": {
+    "candidate_frames": 0,
+    "canonical_visual_states": 0,
+    "ocr_records": 0,
+    "preview_visual_states": 0,
+    "progressive_build_groups": 0,
+    "scenes": 0,
+    "scroll_groups": 0,
+    "transcript_segments": 4
+  },
+  "status": {
+    "ocr": "skipped",
+    "speaker_diarization": "unavailable",
+    "transcript": "complete",
+    "visual_states": "skipped",
+    "word_timing": "complete"
+  },
+  "timings": {
+    "acquisition_seconds": 0.041,
+    "asr_seconds": 4.895,
+    "boundary_rank_seconds": 0.0,
+    "ocr_seconds": 0.0,
+    "preview_seconds": 0.0,
+    "sampling_seconds": 0.041
+  }
+}

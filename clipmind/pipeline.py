@@ -7,13 +7,16 @@ from __future__ import annotations
 import asyncio
 import shutil
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from functools import partial
 from pathlib import Path
 from urllib.parse import quote
 
 from . import acquisition, evidence, media, preflight, render, screen_rank, visual_content, visual_states
 from .config import Settings, settings
 from .fetch import fetch
+from .asr import Transcript
+from . import outputs
 from .providers import ProviderBundle, default_providers
 
 # (label, share of the bar) - fetch and the two analysis legs dominate.
@@ -80,6 +83,33 @@ def cleanup_temporary(workdir: Path, keep_source: bool = False) -> None:
             pass
 
 
+async def _frame_work(function, *args, **kwargs):
+    """Keep long image scans off the server loop and join before file cleanup."""
+    loop = asyncio.get_running_loop()
+    work = loop.run_in_executor(None, partial(function, *args, **kwargs))
+    try:
+        return await asyncio.shield(work)
+    except asyncio.CancelledError:
+        # A cancelled await cannot stop the native reader. Keep its input files
+        # alive even if a second cancellation arrives during shutdown.
+        while not work.done():
+            try:
+                await asyncio.wait({work})
+            except asyncio.CancelledError:
+                continue
+        if not work.cancelled():
+            work.exception()
+        raise
+
+
+def _select_preview(canonical, spoken, include_frames):
+    # These measurements never decide which source images are retained.
+    visual_states.annotate_transcript_alignment(canonical, spoken)
+    visual_states.annotate_structure(canonical, spoken_intervals=spoken)
+    visual_states.annotate_change_kinds(canonical)
+    return visual_content.select_content_frames(canonical, spoken_intervals=spoken) if include_frames else []
+
+
 async def process(
     url: str,
     workdir: Path,
@@ -98,15 +128,23 @@ async def process(
     timings: dict[str, float] = {}
     providers = providers or default_providers(config)
     options = dict(options or {})
+    wanted = outputs.selected(options.get("outputs"))
+    read_text = "ocr" in wanted
+    sample = read_text or "frames" in wanted
+    compact = sample and not read_text
 
     try:
         report("fetching", base, "resolving link")
         stage_started = time.perf_counter()
+        acquisition_config = config
+        if not sample and config.fetch_format == Settings.fetch_format:
+            # Prefer an audio stream. Direct video URLs may only offer a muxed file.
+            acquisition_config = replace(config, fetch_format="ba/b")
         async with pools.fetch:
             item = await fetch(
                 url, workdir,
                 on_note=lambda n: report("fetching", base, n),
-                config=config,
+                config=acquisition_config,
             )
         _apply_uploaded_filename(item, options)
         timings["acquisition_seconds"] = round(time.perf_counter() - stage_started, 3)
@@ -114,22 +152,30 @@ async def process(
         report("sampling", base, item.title)
 
         stage_started = time.perf_counter()
+        fps = config.sample_fps
+        if compact:
+            fps = outputs.quick_sample_fps(item.duration, fps)
         candidates = await media.sample_frames(
             item.video_path,
             workdir / "samples",
-            fps=config.sample_fps,
+            fps=fps,
             width=config.sample_width,
-        )
+        ) if sample else []
         source_samples = [(frame.timestamp, frame.path) for frame in candidates]
-        unique = media.dedupe(candidates, threshold=config.dedupe_threshold)
+        unique = []
+        if candidates:
+            async with pools.ocr:
+                unique = await _frame_work(media.dedupe, candidates, threshold=config.dedupe_threshold)
+        if compact:
+            unique = outputs.compact_frames(unique, outputs.quick_frame_limit(item.duration))
         estimate = preflight.estimate(
             item.duration,
             candidates,
             unique,
             config,
             forced=bool(options.get("force")),
-            asr_provider=providers.transcript.name,
-            ocr_provider=providers.text.name,
+            asr_provider=providers.transcript.name if "speech" in wanted else "skipped",
+            ocr_provider=providers.text.name if read_text else "skipped",
         )
         preflight.write(workdir, estimate)
         report(
@@ -144,16 +190,18 @@ async def process(
 
         native_onsets = workdir / "native_onsets"
         try:
-            await media.refine_native_onsets(item.video_path, source_samples, unique, native_onsets)
+            if read_text:
+                await media.refine_native_onsets(item.video_path, source_samples, unique, native_onsets)
         finally:
             shutil.rmtree(native_onsets, ignore_errors=True)
-        audio_path = await media.extract_audio(item.video_path, workdir / "audio.wav")
+        audio_path = (await media.extract_audio(item.video_path, workdir / "audio.wav")
+                      if "speech" in wanted else None)
         evidence_candidates = await media.sample_frames(
             item.video_path,
             workdir / "evidence_samples",
             fps=config.sample_fps,
             width=config.evidence_width,
-        )
+        ) if read_text else []
         canonical = visual_states.retain_all(
             unique,
             workdir / "visual_states" / "all",
@@ -177,6 +225,8 @@ async def process(
         )
 
         async def speech():
+            if "speech" not in wanted:
+                return Transcript([], engine="skipped"), 0.0
             async with pools.asr:
                 report("analysing", base + 0.05, "transcribing speech")
                 started = time.perf_counter()
@@ -187,6 +237,8 @@ async def process(
                 return value, round(time.perf_counter() - started, 3)
 
         async def vision():
+            if not read_text:
+                return [], [], None, 0.0
             started = time.perf_counter()
             problem = await visual_states.annotate(
                 canonical, pools.ocr, providers.text
@@ -208,22 +260,25 @@ async def process(
             (segment.start, segment.end, segment.text)
             for segment in transcript.segments
         )
-        # Measured on canonical states, never used to decide canonical
-        # membership: an ASR or OCR slip must not be able to delete evidence.
-        visual_states.annotate_transcript_alignment(canonical, spoken)
-        visual_states.annotate_structure(canonical, spoken_intervals=spoken)
-        visual_states.annotate_change_kinds(canonical)
-        selected = visual_content.select_content_frames(canonical, spoken_intervals=spoken)
-        preview = visual_states.materialize_preview(
-            selected,
-            workdir / "visual_states" / "preview",
-        )
+        selected = canonical if compact else []
+        if read_text:
+            report("analysing", base + STAGES[2][1] * 0.8, "Organizing screen changes")
+            async with pools.ocr:
+                selected = await _frame_work(_select_preview, canonical, spoken, "frames" in wanted)
+        preview_dir = workdir / "visual_states" / "preview"
+        if compact:
+            preview_dir.mkdir(parents=True, exist_ok=True)
+            preview = selected  # The same JPEG can serve both roles.
+        else:
+            preview = visual_states.materialize_preview(selected, preview_dir)
         preview_seconds = round(time.perf_counter() - stage_started, 3)
         rank_started = time.perf_counter()
-        async with pools.ocr:
-            ranked = await asyncio.to_thread(
-                screen_rank.annotate_information_boundaries, canonical, item.duration,
-            )
+        ranked = False
+        if read_text:
+            async with pools.ocr:
+                ranked = await _frame_work(
+                    screen_rank.annotate_information_boundaries, canonical, item.duration,
+                )
         timings.update(
             boundary_rank_seconds=round(time.perf_counter()-rank_started,3),
             asr_seconds=asr_seconds,
@@ -243,7 +298,10 @@ async def process(
             timings=timings,
             config=config,
             preflight_result=estimate.public(),
-            preview_algorithm=visual_content.CONTENT_ALGORITHM,
+            outputs=wanted,
+            effective_fps=fps if sample else 0,
+            preview_algorithm=(outputs.QUICK_ALGORITHM if compact else visual_content.CONTENT_ALGORITHM)
+                              if "frames" in wanted else "skipped",
             boundary_algorithm=(screen_rank.ALGORITHM if ranked
                                 else visual_states.INFORMATION_BOUNDARY_ALGORITHM),
         )
@@ -287,7 +345,7 @@ async def process(
         try:
             cleanup_temporary(
                 workdir,
-                keep_source=completed and config.keep_source_video,
+                keep_source=completed and config.keep_source_video and not options.get("temporary_upload"),
             )
         except Exception:  # noqa: BLE001 - cleanup must not replace the root error
             pass

@@ -1,0 +1,39 @@
+.reader-head { margin:52px 0 12px; align-items:center; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px }
+.reader-head h1 { font-size:clamp(34px,4.7vw,64px) }
+.reader-head button { margin:4px 12px 4px 0 }
+.intro-line { color:var(--dim); margin:0 0 32px }
+.intro-line code { display:inline; padding:0 }
+#drop { position:fixed; z-index:10; inset:12px; display:grid; place-items:center; padding:24px;
+  pointer-events:none; text-align:center; font-size:clamp(20px,3vw,32px); font-weight:600;
+  color:var(--ink); background:rgba(239,249,233,.96); border:2px dashed var(--green); border-radius:18px }
+#drop[hidden] { display:none }
+@media(min-width:400px) and (min-height:300px) { .picker-tip { display:none } }
+#notice { color:#8d3614; font-weight:550; margin:0 0 16px }
+#name { font:600 19px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin-bottom:16px; letter-spacing:-.4px; overflow-wrap:anywhere }
+#stamp { color:var(--green); font:14px ui-monospace,Menlo,monospace }
+#passage { white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0 20px; font-size:17px }
+#hits { max-height:430px; margin-bottom:10px }
+#hits button { margin-bottom:6px; grid-template-columns:68px 1fr auto; padding:14px 10px }
+#hits span { overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+#hits button[aria-pressed=true] { border-left:3px solid var(--green) }
+#hits time { font-size:12px }
+#more,#open,#reset,[data-term] { color:var(--green); font-weight:550; text-decoration:underline; text-underline-offset:4px }
+.filters { margin-top:12px }
+#enlarge { width:100%; border-radius:12px; overflow:hidden; background:var(--ink); cursor:zoom-in }
+#shot { display:block; width:100%; max-height:460px; object-fit:contain }
+/* Show the actual slide within the recorded desktop. Zoom keeps the full view. */
+#enlarge.sample { position:relative; aspect-ratio:16 / 9 }
+#enlarge.sample #shot { position:absolute; width:210%; max-width:none; height:auto; max-height:none; top:-59%; left:-22% }
+#context { margin:10px 0 0; font-size:13px }
+.attribution { max-width:80ch; font-size:14px; color:var(--dim); margin:24px 0 48px }
+#zoom { max-width:96vw; max-height:96vh; border-radius:12px; padding:8px 12px 12px; background:#fff }
+#zoom button { display:block; margin:5px 5px 12px auto }
+#large { display:block; max-width:90vw; max-height:80vh }
+@media(max-width:780px) {
+  .reader-head { margin-top:26px }
+  .intro-line { font-size:14px; margin-bottom:19px }
+  #hits { max-height:240px }
+  #hits button { grid-template-columns:64px 1fr auto; padding:10px 6px }
+  #name { font-size:17px }
+  #passage { font-size:16px }
+}

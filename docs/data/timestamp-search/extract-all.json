@@ -1,0 +1,31 @@
+{
+  "selection": "all",
+  "seconds": 22.37,
+  "main_peak_mib": 748.69,
+  "pack_bytes": 204493,
+  "counts": {
+    "candidate_frames": 45,
+    "canonical_visual_states": 12,
+    "ocr_records": 12,
+    "preview_visual_states": 0,
+    "progressive_build_groups": 0,
+    "scenes": 12,
+    "scroll_groups": 0,
+    "transcript_segments": 4
+  },
+  "status": {
+    "ocr": "complete",
+    "speaker_diarization": "unavailable",
+    "transcript": "complete",
+    "visual_states": "complete",
+    "word_timing": "complete"
+  },
+  "timings": {
+    "acquisition_seconds": 0.044,
+    "asr_seconds": 21.303,
+    "boundary_rank_seconds": 0.117,
+    "ocr_seconds": 10.418,
+    "preview_seconds": 0.427,
+    "sampling_seconds": 0.455
+  }
+}
