@@ -137,6 +137,17 @@ class LadderFailureTests(unittest.IsolatedAsyncioTestCase):
         self.engine.stop()
         self.tempdir.cleanup()
 
+    async def test_keep_source_error_before_a_multiline_help_footer(self):
+        message = ("ERROR: [vimeo] Authentication may be needed due to your location.\n"
+                   "See https://example.org/help?token=PRIVATE for more information.")
+        with patch("clipmind.fetch.shutil.which", return_value="/usr/bin/yt-dlp"), \
+             patch("clipmind.fetch._run", return_value=(1, "", message)):
+            with self.assertRaises(fetch.FetchError) as raised:
+                await fetch.fetch("https://vimeo.com/98765", self.root / "job",
+                                  config=Settings(cookie_sources=("-",)))
+        self.assertEqual(raised.exception.code, "login_may_be_required")
+        self.assertNotIn("PRIVATE", str(raised.exception))
+
     async def test_the_explaining_rung_survives_a_long_ladder(self) -> None:
         # Six rungs; only the first says anything useful. This is the shape a
         # window over the tail silently drops.

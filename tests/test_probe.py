@@ -288,6 +288,22 @@ class ProbeContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.status, "unavailable")
         self.assertEqual(result.failure_code, "private_video")
 
+    async def test_probe_explains_access_without_calling_a_login_hint_a_verdict(self):
+        for diagnostic, status, code in [
+            ("Video has been deleted", "unavailable", "video_removed"),
+            ("Not available in your country", "unavailable", "geo_restricted"),
+            ("This video may be deleted or geo-restricted", "unavailable", "removed_or_restricted"),
+            ("Authentication may be needed due to your location", "unknown", "login_may_be_required"),
+        ]:
+            with self.subTest(code=code):
+                response = json.dumps({"metadata": None, "error": diagnostic,
+                                       "network_bytes": 0, "network_requests": 1})
+                with patch("clipmind.fetch.shutil.which", return_value="/usr/bin/yt-dlp"), \
+                     patch("clipmind.fetch._run_budgeted", return_value=(0, response, "")):
+                    result = await fetch.probe("https://example.com/v", config=Settings(cookie_sources=("-",)))
+                self.assertEqual((result.status, result.failure_code), (status, code))
+                self.assertIn(fetch._message_for(code, "web")[0], result.user_message)
+
     async def test_our_own_cookie_problem_is_not_a_verdict_on_the_video(self) -> None:
         async def cookie_failure(args, timeout, **kwargs):
             return 0, json.dumps({'metadata': None, 'error': 'ERROR: could not copy chrome cookie database',

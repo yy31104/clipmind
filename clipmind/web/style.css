@@ -196,11 +196,7 @@ h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; letter-spacing: -.04e
 .fold.open::after { content: "  ▾"; }
 .fold:hover { color: var(--muted); }
 #failed { margin-top: 12px; }
-.job-source {
-  font-size: 12px; color: var(--faint); margin-top: 3px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
+.job.error .job-title { overflow-wrap: anywhere; white-space: normal; }
 
 /* ── library ── */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px; }

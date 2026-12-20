@@ -35,7 +35,7 @@ const context = vm.createContext({
   Option: class {},
   document: { createElement: (name) => element(Symbol(name)), getElementById: element, querySelectorAll: (selector) => rows[selector] || [] },
   window: { scrollY: 0, scrollTo(options) { this.scrolledTo = options; }, addEventListener() {}, matchMedia: () => ({ matches: false }) },
-  navigator: {}, EventSource: class {},
+  navigator: {}, URL, EventSource: class {},
   fetch: () => new Promise(() => {}), setTimeout, clearTimeout, console,
 });
 vm.runInContext(fs.readFileSync(require("path").join(require("path").dirname(process.argv[1]), "exports.js"), "utf8"), context);
@@ -63,6 +63,27 @@ BODY
 
 @unittest.skipUnless(shutil.which("node"), "Node required")
 class ResultReadingTests(unittest.TestCase):
+    def test_new_failure_shows_the_reason_without_retry_noise_or_credentials(self):
+        self.run_app(r"""
+  const send = job => run("events.onmessage({data: " + JSON.stringify(JSON.stringify(job)) + "})");
+  const early = {id:"link", title:"https://vimeo.com/123?token=PRIVATE", status:"running"};
+  await send(early);
+  assert.equal(run("state.showFailed"), false);
+  const failure = {...early, status:"error", stage:"error", note:"trying no cookies",
+    error:"Sign in required", error_action:"Choose a local file."};
+  await send(failure);
+  assert.equal(run("state.showFailed"), true);
+  const html = run("jobCard(state.jobs.get('link'))");
+  assert.ok(html.includes("vimeo.com/123") && html.includes("Sign in required"));
+  assert.ok(html.includes("Choose a local file."));
+  assert.ok(!html.includes("PRIVATE") && !html.includes("trying no cookies"));
+  run("state.showFailed=false");
+  await send(failure);
+  assert.equal(run("state.showFailed"), false);
+  assert.equal(run("failureSource('https://www.youtube.com/watch?v=123&token=PRIVATE')"),
+               'www.youtube.com/watch?v=123');
+""")
+
     def run_app(self, body: str) -> None:
         result = subprocess.run(
             ["node", "-e", HARNESS.replace("BODY", body), str(APP)],

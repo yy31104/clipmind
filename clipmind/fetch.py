@@ -11,8 +11,8 @@ and per host for generic URLs: what worked is a property of one site, not of the
 process.
 
 If every rung fails we raise a FetchError classified across every attempt, so
-the UI can tell the user *why* rather than just "failed". The raw diagnostic is
-logged, never shown: it can carry local paths.
+the UI can tell the user *why* rather than just "failed". Keep raw diagnostics out
+of status messages and logs. They can contain private paths or signed URLs.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import json
 import logging
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -75,14 +76,17 @@ class AttemptFailure:
         return f"{self.label}: {self.reason}" if self.label else self.reason
 
 
-# Most actionable first. This is the order the previous if-chain applied, kept
-# so classification does not shift while it gains structure.
+# Prefer a specific answer from the source over a failed cookie or network attempt.
 _RANKED_CODES = (
     "live_stream_unsupported",
     "private_video",
+    "video_removed",
+    "geo_restricted",
+    "removed_or_restricted",
     "source_metadata_unavailable",
     "cookies_stale",
     "login_required",
+    "login_may_be_required",
     "cookies_unavailable",
     "link_unavailable",
     "media_fetch_failed",
@@ -109,13 +113,29 @@ def _message_for(code: str, platform: str) -> tuple[str, str]:
             f"This {platform} video is private.",
             "Use a public video or change its visibility, then retry.",
         ),
+        "video_removed": (
+            "The site says this video was removed.",
+            "Ask the publisher for a replacement link or use a saved copy.",
+        ),
+        "geo_restricted": (
+            "The site does not offer this video in your region.",
+            "Choose a version available in your region or use a local file.",
+        ),
+        "removed_or_restricted": (
+            "The video may have been removed or blocked in your region.",
+            "The site did not specify which. Ask the publisher for another link or choose a local file.",
+        ),
+        "login_may_be_required": (
+            "The site may require you to sign in from your location.",
+            "Check access while signed in. If the link still fails, choose a local file.",
+        ),
         "cookies_stale": (
             f"{platform.title()} rejected the browser cookies.",
             f"Open {platform.title()} in Chrome, refresh the page, then copy a fresh share link and retry.",
         ),
         "login_required": (
-            f"{platform.title()} requires a signed-in Chrome session for this video.",
-            f"Sign in to {platform.title()} in Chrome, refresh the video, and retry.",
+            "The site requires you to sign in to watch this video.",
+            "Sign in with an account that has access. Retry with that browser configured or use a local file.",
         ),
         "cookies_unavailable": (
             "ClipMind could not read Chrome cookies.",
@@ -137,7 +157,8 @@ def _message_for(code: str, platform: str) -> tuple[str, str]:
 def classify_generic(failure: AttemptFailure) -> str | None:
     """Transport and tool-level classification every adapter shares."""
     reason = failure.reason
-    lowered = reason.lower()
+    # Never infer a site's verdict from a URL slug in an error.
+    lowered = re.sub(r"https?://\S+", "", reason.lower())
     # Scheduled streams and premieres fail during extraction, before any
     # metadata reaches the filter below, with the platform's own wording.
     if (
@@ -154,9 +175,34 @@ def classify_generic(failure: AttemptFailure) -> str | None:
         or '\u4ec5\u81ea\u5df1' in reason
     ):
         return "private_video"
+    # Some extractors report multiple possible causes for the same response.
+    if "deleted or geo-restricted" in lowered or "removed or geo-restricted" in lowered:
+        return "removed_or_restricted"
+    if "authentication may be needed due to your location" in lowered:
+        return "login_may_be_required"
+    if any(phrase in lowered for phrase in (
+        "geo-restricted", "geo restriction", "geographically restricted",
+        "not available in your country", "not available in your region",
+        "not available from your location", "not available in your location",
+        "not made this video available in your country", "blocked in your country",
+        "\u5730\u533a\u9650\u5236", "\u5730\u533a\u4e0d\u53ef\u89c2\u770b",
+    )):
+        return "geo_restricted"
+    if (re.search(r"\b(?:video|content|recording|post) (?:has been |was |is |has already been )?"
+                  r"(?:removed|deleted)\b", lowered)
+            or "no longer available because it was deleted" in lowered
+            or "removed by the uploader" in lowered
+            or "\u5df2\u88ab\u5220\u9664" in lowered or "\u89c6\u9891\u5df2\u5220\u9664" in lowered):
+        return "video_removed"
     if "fresh cookies" in lowered:
         return "cookies_stale"
-    if "sign in" in lowered or "login required" in lowered or "log in" in lowered:
+    if any(phrase in lowered for phrase in (
+        "sign in", "login required", "login is required", "requires login", "log in",
+        "must login", "please login", "only available when logged in",
+        "authentication required", "authentication is required", "must be logged in",
+        "only works when logged-in", "only available for registered users",
+        "only available to registered users", "\u8bf7\u5148\u767b\u5f55", "\u9700\u8981\u767b\u5f55",
+    )):
         return "login_required"
     if "could not copy chrome cookie" in lowered or "failed to decrypt" in lowered:
         return "cookies_unavailable"
@@ -206,8 +252,6 @@ def classify_failures(
     not the last one tried, and with more strategies it can fall outside any
     fixed window entirely.
     """
-    diagnostic = "\n".join(failure.diagnostic for failure in failures)
-    logger.warning("%s acquisition failed after all strategies: %s", platform, diagnostic)
     best: str | None = None
     for failure in failures:
         code = _code_for(failure, adapter)
@@ -215,8 +259,9 @@ def classify_failures(
             continue
         if best is None or _RANK[code] < _RANK[best]:
             best = code
-    message, action = _message_for(best or "media_fetch_failed", platform)
-    return FetchError(best or "media_fetch_failed", message, action)
+    code = best or "media_fetch_failed"
+    logger.warning("%s acquisition failed after %d attempts (%s)", platform, len(failures), code)
+    return FetchError(code, *_message_for(code, platform))
 
 
 def _fetch_error(errors: list[str], platform: str = "source") -> FetchError:
@@ -328,7 +373,10 @@ class CookieRung:
         )
         if code != 0 or not out.strip():
             detail = (err or out).strip()
-            return None, self._failed(detail.splitlines()[-1] if detail else "failed")
+            # yt-dlp can append a help URL below the actual error line.
+            lines = detail.splitlines()
+            error = next((line for line in reversed(lines) if line.lstrip().startswith("ERROR:")), None)
+            return None, self._failed(error or (lines[-1] if lines else "failed"))
 
         try:
             info = json.loads(out.splitlines()[-1])
@@ -522,6 +570,8 @@ class ProbeResult:
         """Explain the result without changing its source-reachability status."""
         if self.status == "reachable":
             return "Source metadata resolved. This does not guarantee acquisition will succeed."
+        if self.failure_code in _ACCESS_CODES:
+            return " ".join(_message_for(self.failure_code, self.platform))
         if self.status == "unavailable":
             return "This probe reported the source as unavailable."
         if self.failure_code == "probe_budget_exceeded":
@@ -532,10 +582,12 @@ class ProbeResult:
         return "ClipMind could not determine whether this source is reachable."
 
 
+_ACCESS_CODES = frozenset({"login_required", "login_may_be_required", "video_removed",
+                           "removed_or_restricted", "geo_restricted"})
 # Only these say something about the source. The rest say something about us --
 # our cookies, our network, our clock -- and must not be reported as a verdict
 # on the video.
-_PROBE_UNAVAILABLE = frozenset({"private_video", "link_unavailable", "login_required"})
+_PROBE_UNAVAILABLE = {"private_video", "link_unavailable"} | (_ACCESS_CODES - {"login_may_be_required"})
 # A single video's metadata is kilobytes. Far past that means we are reading
 # something a probe was never meant to read.
 _PROBE_OUTPUT_LIMIT = 4 * 1024 * 1024

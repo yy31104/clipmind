@@ -54,6 +54,62 @@ class FetchErrorTests(unittest.TestCase):
         self.assertNotIn("/Users/", str(error))
         self.assertNotIn("/Users/", error.action)
 
+    def test_access_denials_have_distinct_recovery_advice(self) -> None:
+        cases = [
+            ("Login is required to watch this video", "login_required", "sign in"),
+            ("The web client only works when logged-in", "login_required", "sign in"),
+            ("This video is only available to registered users", "login_required", "sign in"),
+            ("You must be logged in to view this video", "login_required", "sign in"),
+            ("Authentication required", "login_required", "sign in"),
+            ("This video is no longer available because it was deleted", "video_removed", "removed"),
+            ("Video has been removed by the uploader.", "video_removed", "removed"),
+            ("This video is not available in your country", "geo_restricted", "region"),
+            ("The uploader has not made this video available in your country", "geo_restricted", "region"),
+            ("This content is geo-restricted", "geo_restricted", "region"),
+            ("\u8be5\u89c6\u9891\u5df2\u88ab\u5220\u9664", "video_removed", "removed"),
+            ("\u5f53\u524d\u5730\u533a\u4e0d\u53ef\u89c2\u770b", "geo_restricted", "region"),
+            ("\u8bf7\u5148\u767b\u5f55", "login_required", "sign in"),
+        ]
+        for message, code, word in cases:
+            with self.subTest(message=message):
+                error = fetch._fetch_error(["ERROR: " + message], platform="web")
+                self.assertEqual(error.code, code)
+                self.assertIn(word, error.user_message.lower())
+                self.assertTrue(error.action)
+                self.assertNotIn("Chrome", error.user_message + error.action)
+
+    def test_ambiguous_source_diagnostics_preserve_uncertainty(self) -> None:
+        for message, code, words in [
+            ("[BiliBili] This video may be deleted or geo-restricted. Try a VPN or proxy.",
+             "removed_or_restricted", ("may", "removed", "region")),
+            ("[vimeo] Authentication may be needed due to your location. Use --cookies",
+             "login_may_be_required", ("may", "sign in", "location")),
+        ]:
+            with self.subTest(code=code):
+                error = fetch._fetch_error([
+                    "could not copy Chrome cookie database",
+                    "ERROR: " + message + " https://example.com/?token=PRIVATE",
+                    "ERROR: connection reset",
+                ], platform="web")
+                self.assertEqual(error.code, code)
+                for word in words:
+                    self.assertIn(word, error.user_message.lower())
+                for private in ("PRIVATE", "VPN", "proxy", "cookies", "example.com"):
+                    self.assertNotIn(private, error.user_message + error.action)
+
+    def test_http_statuses_and_url_slugs_do_not_establish_a_cause(self) -> None:
+        for message in ("HTTP Error 403: Forbidden", "HTTP Error 404: Not Found",
+                        "Unsupported URL: https://example.org/geo-restricted/video-deleted",
+                        "Requested format is not available", "not logged in, retrying"):
+            code = fetch._fetch_error([message], platform="web").code
+            self.assertIn(code, {"media_fetch_failed", "link_unavailable"})
+
+    def test_link_diagnostics_do_not_log_private_query_values(self) -> None:
+        with self.assertLogs("clipmind.fetch", level="WARNING") as logs:
+            fetch._fetch_error(["Login required https://example.com/v?token=PRIVATE"])
+        self.assertIn("login_required", logs.output[0])
+        self.assertNotIn("PRIVATE", logs.output[0])
+
     def test_safari_is_not_a_default_cookie_source(self) -> None:
         with patch.dict("os.environ", {}, clear=True):
             configured = Settings.from_env()

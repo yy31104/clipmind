@@ -316,13 +316,23 @@ function analysisTime(value) {
   return `<div class="hint">Estimated analysis time: about ${interval}. ${esc(value.time_estimate_note || "")}</div>`;
 }
 
+function failureSource(title) {
+  if (!urlish(title)) return title;
+  try {
+    const url = new URL(title.replace(/^\/(?=https?:)/i, ""));
+    // Keep the site and recording identifiable without rendering credentials.
+    const id = /(^|\.)youtube\.com$/.test(url.hostname) && url.searchParams.get("v");
+    return url.hostname ? url.hostname + url.pathname + (id ? "?v=" + id : "")
+      : url.pathname.split("/").pop();
+  } catch {
+    return title.split(/[?#]/)[0].split("/").pop() || "Media";
+  }
+}
+
 function jobCard(job) {
   const percent = Math.round((job.progress || 0) * 100);
   const failed = ["error", "interrupted"].includes(job.status);
-  const title = failed && urlish(job.title) ? "Unable to process media" : job.title;
-  const source = failed && urlish(job.title)
-    ? `<div class="job-source">${esc(job.title.replace(/^\/+/, ""))}</div>`
-    : "";
+  const title = failed ? failureSource(job.title) : job.title;
   const retry = job.options?.temporary_upload
     ? '<p class="hint">Temporary upload. Choose the file again and keep its copy to allow retries.</p>'
     : job.error_code === "cost_limit_exceeded"
@@ -334,8 +344,7 @@ function jobCard(job) {
       <div class="job-title">${esc(title)}</div>
       <div class="job-time">${failed ? esc(STAGE_LABEL[job.status]) : `${percent}% / ${job.elapsed}s`}</div>
     </div>
-    ${source}
-    <div class="job-note">${esc(STAGE_LABEL[job.stage] || job.stage)}${job.note ? ` / ${esc(job.note)}` : ""}</div>
+    ${failed ? "" : `<div class="job-note">${esc(STAGE_LABEL[job.stage] || job.stage)}${job.note ? ` / ${esc(job.note)}` : ""}</div>`}
     ${!failed ? analysisTime(job.processing_estimate) : ""}
     ${failed
       ? `<div class="job-error">${esc(job.error || "")}</div>
@@ -583,7 +592,7 @@ async function openDetail(id, focus = null) {
       noImages ? "" : `${state.detail.states.length || frames.length} ${quick ? "quick frames" : "retained frames"}`,
       quick || noImages ? "" : `${frames.length} selected previews`,
     ].filter(Boolean).join(" · ");
-    const hint = quick ? "Quick frames use a lower sample rate. Short changes may be missing."
+    const hint = quick ? "Quick frames can miss brief changes. Select On-screen text to sample more often and search inside slides."
       : noImages ? "Transcript only. No frames were captured."
       : "Open Frames to check the original images. Compact exports may omit screenshots.";
     $("pane-summary").innerHTML = `${ocrWarning}<p class="summary-lead">${description}</p>
@@ -837,7 +846,7 @@ function refreshBatch() {
   $("output-help").textContent = !outputs.length ? "Select at least one output."
     : outputs.includes("ocr") ? "Screen text keeps its source frames for checking. " +
       (outputs.includes("speech") ? "" : "Speech recognition is off.")
-    : outputs.includes("frames") ? "Up to 24 frames at reduced resolution. Short changes may be missed. No OCR."
+    : outputs.includes("frames") ? "Keeps distinct frames within a budget of 6 per minute (24–720 total). Brief changes can be missed. No OCR."
     : "Audio only. Skips screenshots and on-screen text recognition.";
   $("analyze").disabled = busy || !outputs.length || (!count && !$("input").value.trim());
   $("analyze").textContent = busy ? "Adding…" : count > 1 ? `Extract ${count}` : "Extract";
@@ -902,7 +911,7 @@ async function analyze() {
   for (const id of ["input", "outputs", "choose-file"]) $(id).disabled = false;
   refreshBatch();
   if (errors.length) showError(errors.join(" · "));
-  else $("detected").textContent = `${added} queued · ${reused} reused · ${skipped} already running`;
+  else $("detected").textContent = `${added} submitted · ${reused} reused · ${skipped} already running`;
   render();
 }
 
@@ -954,11 +963,18 @@ function renderSearchResults() {
   wireDynamicActions();
 }
 
+// Draw attention to a new failure, but leave history folded on startup and
+// respect a manual collapse when the same result is delivered again.
+function newlyFailed(job) {
+  return job.status === "error" && ["queued", "running"].includes(state.jobs.get(job.id)?.status);
+}
+
 async function refreshJobs(attempt = 0) {
   try {
     const response = await fetch("/api/jobs?summary=true");
     if (!response.ok) throw new Error(`snapshot failed: ${response.status}`);
     const data = await response.json();
+    if (data.jobs.some(newlyFailed)) state.showFailed = true;
     state.jobs.clear();
     for (const job of data.jobs) state.jobs.set(job.id, job);
     state.searchResults = state.searchResults.filter((hit) => state.jobs.has(hit.job_id));
@@ -1064,6 +1080,7 @@ events.onmessage = async (event) => {
     return;
   }
   if (!job.id) return;
+  if (newlyFailed(job)) state.showFailed = true;
   state.jobs.set(job.id, job);
   if (state.view === "home") render();
 };
