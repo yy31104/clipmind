@@ -152,6 +152,9 @@ async def check_hit(page, case, capture, *, allow_missing=False):
     if capture:
         await page.screenshot(path=f"{capture}-selected-row.png", animations="disabled")
 
+    if kind == "transcript" and capture:
+        await check_subtitles(page, snippet)
+        await row.focus()
     back_tabs = await tab_to(page, page.get_by_role("button", name="Back to Library", exact=True))
     await page.keyboard.press("Enter")
     return {
@@ -165,6 +168,23 @@ async def check_hit(page, case, capture, *, allow_missing=False):
         "tabs_to_back_button": back_tabs, "dialog_horizontal_overflow_px": dialog_overflow,
         "target_visible_after_dismissal": visible_after, "target_focused_after_dismissal": focused_after,
     }
+
+
+async def check_subtitles(page, snippet):
+    for extension in ("txt", "srt", "vtt"):
+        await page.get_by_label("Transcript format").select_option(extension, timeout=5000)
+        async with page.expect_download() as downloading:
+            await page.get_by_role("button", name="Save transcript").click()
+        item = await downloading.value
+        assert item.suggested_filename.endswith("." + extension)
+        body = (await item.path()).read_text(encoding="utf-8")
+        assert snippet in body
+        if extension == "txt":
+            assert " --> " not in body
+        elif extension == "srt":
+            assert "00:00:27,000 --> " in body
+        else:
+            assert body.startswith("WEBVTT") and "00:00:27.000 --> " in body
 
 
 async def check_viewport(browser, origin, name, viewport, output):

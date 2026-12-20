@@ -637,6 +637,7 @@ async function openDetail(id, focus = null) {
     : metadata.evidence_pack?.completeness?.transcript === "skipped" ? `<p class="hint">Transcript was not requested.</p>`
     : `<p class="hint">This media has no speech to transcribe.${metadata.asr_error ? esc(` (${metadata.asr_error})`) : ""}</p>`;
 
+  ClipMindExports.mountTranscript($("pane-transcript"), job);
   $("pane-timeline").innerHTML = timeline(job, frames.length ? frames : state.detail.states, modernFrames);
   for (const element of document.querySelectorAll("#pane-timeline [data-context-at]")) {
     element.onclick = () => openFrameContext(Number(element.dataset.contextAt));
@@ -795,8 +796,19 @@ let batchFiles = [];
 let busy = false;
 const choices = () => [...document.querySelectorAll("#outputs .choices input:checked")].map((x) => x.value);
 
+function pastedLinks(text) {
+  // Mirror the share-caption punctuation handled by links.extract_urls.
+  const urls = text.match(/https?:\/\/[^\s<>"'，。；！？、（）【】]+/gi) || [];
+  return [...new Set(urls.map(url => url.replace(/[。，、；：！？）」』】…,.;:!?)\]}]+$/u, "").replace(/\/+$/, "")))];
+}
+
+function fileSize(bytes) {
+  const unit = Math.min(3, Math.floor(Math.log(Math.max(1, bytes)) / Math.log(1024)));
+  return Number((bytes / 1024 ** unit).toFixed(1)) + " " + ["B", "KiB", "MiB", "GiB"][unit];
+}
+
 function refreshBatch() {
-  const links = [...new Set($("input").value.match(/https?:\/\/[^\s<>"'，。；！？、（）【】]+/gi) || [])];
+  const links = pastedLinks($("input").value);
   const count = links.length + batchFiles.length;
   $("serial-option").hidden = count < 2;
   const outputs = choices();
@@ -809,7 +821,7 @@ function refreshBatch() {
   }
   $("batch-list").innerHTML = [...hosts].map(([host, n]) =>
     `<span>${esc(host)} × ${n}</span>`).join("") + batchFiles.map((file, i) =>
-    `<button type="button" aria-label="Remove ${esc(file.name)}" data-remove-file="${i}" ${busy ? "disabled" : ""}>${esc(file.name)} ×</button>`).join("");
+    `<button type="button" aria-label="Remove ${esc(file.name)}" data-remove-file="${i}" ${busy ? "disabled" : ""}>${esc(file.name)} · ${fileSize(file.size)} ×</button>`).join("");
   for (const button of document.querySelectorAll("[data-preset]")) {
     button.setAttribute("aria-pressed", String(button.dataset.preset === outputs.join(",")));
   }
@@ -825,10 +837,8 @@ function refreshBatch() {
 
 function stageFiles(files) {
   if (busy) return;
-  for (const file of files) {
-    if (!batchFiles.some((f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified))
-      batchFiles.push(file);
-  }
+  // Two recordings in different folders can share name, size and timestamp.
+  for (const file of files) if (!batchFiles.includes(file)) batchFiles.push(file);
   $("file-input").value = "";
   refreshBatch();
 }

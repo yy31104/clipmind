@@ -472,7 +472,8 @@ dialog p { line-height: 1.6; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 
 .search-results .composer-actions { justify-content:flex-end; flex-wrap:wrap; margin: 0 0 12px; }
-.search-results select { font:inherit; font-size:13px; color:var(--text); background:var(--surface); padding:7px; border: 1px solid var(--line); border-radius:8px; }
+.transcript-exports { flex-wrap:wrap; margin:0 0 16px; }
+.search-results select, .transcript-exports select { font:inherit; font-size:13px; color:var(--text); background:var(--surface); padding:7px; border: 1px solid var(--line); border-radius:8px; }
 #outputs { min-width: 0; border: 0; padding: 8px 18px 14px; margin: 0; border-bottom: 1px solid var(--line); }
 #outputs legend, #output-help { font-size: 13px; color: var(--muted); }
 #outputs legend { font-weight: 600; padding: 0; }
@@ -491,7 +492,8 @@ dialog p { line-height: 1.6; }
 #detected { color:var(--muted); }
 #composer[aria-busy=true] { opacity:.78; }
 @media(max-width:520px) {
-  .presets button { font-size:12px; padding:7px 9px; }
+  .presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .presets button { font-size:12px; padding:7px 5px; }
   .choices { gap: 4px 12px; }
   .composer-foot { flex-wrap:wrap; gap:10px; }
 }

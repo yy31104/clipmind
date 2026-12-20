@@ -42,10 +42,13 @@ async def run(output, media, packs):
                 await page.get_by_label("Keyframes", exact=True).check()
                 await expect(page.locator("#analyze")).to_have_text("Extract 3")
                 await expect(page.locator("#serial")).to_be_checked()
-                for name, width in [("wide", 1280), ("mobile", 390)]:
+                await expect(page.locator("[data-remove-file]")).to_contain_text("KiB")
+                await expect(page.locator(".topbar")).to_have_count(1)
+                for name, width in [("wide", 1280), ("mobile", 390), ("narrow", 320)]:
                     await page.set_viewport_size({"width": width, "height": 900})
                     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                    await page.screenshot(path=output / f"batch-{name}.png")
+                    await page.evaluate("window.scrollTo(0,0)")
+                    await page.screenshot(path=output / f"batch-{name}.png", full_page=True, animations="disabled")
                 await page.locator("#analyze").click()
 
                 async def wait_for(count):
@@ -78,8 +81,9 @@ async def run(output, media, packs):
                 await first.evaluate("(image) => image.decode()")
                 await page.locator('[data-mode="inbox"]').click()
                 await expect(page.locator("#pane-frames img")).to_have_count(0)
-                await page.get_by_text("On-screen text", exact=True).first.click()
-                await page.get_by_label("Keyframes", exact=True).uncheck()
+                await page.get_by_text("Screen text only", exact=True).click()
+                await expect(page.get_by_label("Keyframes", exact=True)).not_to_be_checked()
+                await expect(page.get_by_label("On-screen text", exact=True)).to_be_checked()
                 await page.locator("#file-input").set_input_files(sample)
                 await page.locator("#analyze").click()
                 await wait_for(4)

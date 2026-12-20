@@ -70,6 +70,30 @@ class ResultReadingTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_transcript_exports_keep_subsecond_timing_and_literal_code(self) -> None:
+        self.run_app(r"""
+  run('const segments = [{start: 59.9998, end: 60.25, text: "Read a < b & c\\nnow", speaker: "One"}, {start: 3601, end: 3601.0001, text: "\\u7ed3\\u675f"}]');
+  assert.equal(run("ClipMindExports.transcript('txt', segments)"), 'One: Read a < b & c now\n\u7ed3\u675f\n');
+  assert.equal(run("ClipMindExports.transcript('srt', segments)"),
+    '1\n00:01:00,000 --> 00:01:00,250\nOne: Read a &lt; b &amp; c now\n\n2\n01:00:01,000 --> 01:00:01,001\n\u7ed3\u675f\n\n');
+  assert.equal(run("ClipMindExports.transcript('vtt', segments)"),
+    'WEBVTT\n\n00:01:00.000 --> 00:01:00.250\nOne: Read a &lt; b &amp; c now\n\n01:00:01.000 --> 01:00:01.001\n\u7ed3\u675f\n\n');
+  assert.equal(run("ClipMindExports.canTime([{start: 0, text:'no end'}])"), false);
+  assert.equal(run("ClipMindExports.canTime([{start: 2, end: 1}])"), false);
+  assert.equal(run("ClipMindExports.canTime([{start: 1, end: 2}, {start: 0, end: 1}])"), false);
+  assert.throws(() => run("ClipMindExports.transcript('srt', [{start: 1, end: null}])"), /timing/i);
+""")
+
+    def test_link_preview_matches_the_pasted_share_text(self) -> None:
+        self.run_app(r"""
+  const links = run("pastedLinks('https://v.example/test/ \\u300a https://v.example/test\\u3002 https://v.example/another).')");
+  assert.deepStrictEqual([...links], ['https://v.example/test', 'https://v.example/another']);
+  assert.equal(run("fileSize(500)"), '500 B');
+  assert.equal(run("fileSize(2048)"), '2 KiB');
+  assert.equal(run("fileSize(1572864)"), '1.5 MiB');
+  assert.equal(run("fileSize(2147483648)"), '2 GiB');
+""")
+
     def test_moment_helpers(self) -> None:
         self.run_app(r"""
   assert.equal(run('coveringIndex([0, 5, 10], 7)'), 1);
