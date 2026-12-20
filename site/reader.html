@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Read an exported ClipMind Evidence Pack offline. Search speech and screen text without starting a server.">
+  <title>ClipMind · Offline reader</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="pack-zip.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<noscript>Enable JavaScript to open the offline reader.</noscript>
+<header>
+  <a class="wordmark" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ClipMind</a>
+  <nav><a href="index.html#demo">Demo</a><a href="index.html#start">Install</a></nav>
+</header>
+<main>
+  <section class="guide reader-head">
+    <div><p class="eyebrow"><span class="dot"></span> Offline reader</p>
+      <h1>Explore the evidence.</h1>
+    </div>
+    <div>
+      <button class="cta" id="open-zip">Open ZIP <span>↑</span></button>
+      <input id="archive" type="file" accept=".zip,application/zip" hidden>
+      <button id="open">Open folder</button>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+      <button id="reset" hidden>Close pack</button>
+    </div>
+  </section>
+  <p class="intro-line">Choose a ClipMind ZIP or the folder containing <code>manifest.json</code>. Search locally and load screenshots as you go. Nothing is uploaded.</p>
+  <p id="reading" role="status" hidden>Opening local evidence…</p>
+  <p id="notice" role="alert" hidden></p>
+  <section class="desk">
+    <div class="find">
+      <div class="tiny"><span id="origin">39C3 · Talk excerpt</span><button id="clear">Clear search</button></div>
+      <label class="bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input aria-label="Search speech and frames" type="search" id="q" placeholder="Search words or code" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filters" role="group" aria-label="Filter evidence">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="screen" aria-pressed="false">Screen</button>
+        <button data-filter="speech" aria-pressed="false">Speech</button>
+        <output id="count" aria-live="polite"></output>
+      </div>
+      <div id="hits"></div>
+      <button hidden id="more">Show more matches</button>
+    </div>
+    <article class="viewer">
+      <h2 id="name"></h2>
+      <div id="selected">
+        <div class="tiny"><span id="stamp"></span><button id="copy">Copy citation</button></div>
+        <p id="passage"></p>
+        <button id="enlarge" aria-label="View full-size image"><img id="shot" alt=""></button>
+        <p id="context" class="caption"></p>
+      </div>
+      <p id="empty" hidden>No matches. Try a shorter word or clear your search.</p>
+    </article>
+  </section>
+  <section class="attribution" id="credit">
+    <p>Excerpt from <a href="https://media.ccc.de/v/39c3-xous-a-pure-rust-rethink-of-the-embedded-operating-system" target="_blank" rel="noreferrer">Xous: A Pure-Rust Rethink of the Embedded Operating System</a> by bunnie and Sean “xobs” Cross. Published by CCC under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. ClipMind added transcription, OCR and the interface shown here.</p>
+    <p>Try <button data-term="a string that is moved">a string that is moved</button> or <button data-term="ownership">ownership</button>. The 12:01.76 speech hit refers to a slide first seen at 11:54. Some code was missed by OCR.</p>
+  </section>
+  <footer><span>ClipMind · Local files only</span><a href="index.html">Back to home</a></footer>
+</main>
+<dialog id="zoom"><button id="dismiss" autofocus>Close</button><img id="large" alt=""></dialog>
+</body>
+</html>

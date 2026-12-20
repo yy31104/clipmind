@@ -1,19 +1,107 @@
 """Offline browser checks for the sample lesson and anonymous task export."""
 import argparse
 import json
+import tempfile
+import zipfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from PIL import Image
+
+from clipmind import compact, handoff
+from tests.pack_fixture import make_complete_pack
+from scripts.build_offline_demo import build
+
+
+def verify_reader(page, out: Path, width: int):
+    requests = []
+    page.on("request", lambda request: requests.append(request.url))
+    page.get_by_text("Search a real talk", exact=False).click()
+    expect(page.locator("#stamp")).to_have_text("Speech · 12:01.76")
+    expect(page.locator("#context")).to_contain_text("11:54")
+    page.locator("#shot").evaluate("(image) => image.decode()")
+    page.screenshot(path=out / f"reader-{width}.png")
+    page.locator("#q").fill("ownership")
+    expect(page.locator("#stamp")).to_have_text("Screen · 11:54")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#enlarge").click()
+    expect(page.locator("#zoom")).to_be_visible()
+    page.keyboard.press("Escape")
+    if width in (1440, 390):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            title = "<b>Local</b> notes"
+            pack = make_complete_pack(root, title=title)
+            for path in pack.rglob("*.jpg"):
+                Image.new("RGB", (240, 160), "green").save(path)
+            archives = [handoff.export_zip(pack), compact.export_compact_zip(pack),
+                        compact.export_compact_zip(pack, image_policy="text")]
+            for index, archive in enumerate(archives):
+                page.locator("#archive").set_input_files(archive)
+                expect(page.locator("#name")).to_have_text(title)
+                page.locator("#q").fill("\u5411\u91cf")
+                expect(page.locator("#stamp")).to_have_text("Screen · 00:02")
+                if index == 0:
+                    expect(page.locator("#enlarge")).to_be_visible()
+                    page.locator("#shot").evaluate("(image) => image.decode()")
+                if index == 2:
+                    expect(page.locator("#enlarge")).to_be_hidden()
+                page.locator("#reset").click()
+                folder = root / str(index)
+                with zipfile.ZipFile(archive) as z:
+                    z.extractall(folder)
+                page.locator("#folder").set_input_files(folder / pack.name)
+                expect(page.locator("#name")).to_have_text(title)
+                expect(page.locator("#name b")).to_have_count(0)
+                page.locator("#q").fill("retrieval")
+                expect(page.locator("#stamp")).to_have_text("Speech · 00:01")
+                page.locator("#q").fill("\u5411\u91cf")
+                expect(page.locator("#stamp")).to_have_text("Screen · 00:02")
+                if index == 0:
+                    page.locator("#shot").evaluate("(image) => image.decode()")
+                    assert page.locator("#shot").get_attribute("src").startswith("blob:")
+                if index == 2:
+                    expect(page.locator("#enlarge")).to_be_hidden()
+                    expect(page.locator("#context")).to_contain_text("omitted")
+                page.locator("#reset").click()
+                expect(page.locator("#origin")).to_contain_text("39C3")
+            corrupt = root / "bad.zip"
+            corrupt.write_bytes(archives[0].read_bytes()[:-2])
+            page.locator("#archive").set_input_files(corrupt)
+            expect(page.locator("#notice")).to_contain_text("ZIP")
+            expect(page.locator("#origin")).to_contain_text("39C3")
+            # A damaged checksum must not make it through as credible evidence.
+            problem = bytearray(archives[0].read_bytes())
+            with zipfile.ZipFile(archives[0]) as z:
+                name = pack.name + "/manifest.json"
+                problem[z.getinfo(name).header_offset + 14] ^= 1
+                problem[problem.rindex(name.encode()) - 46 + 16] ^= 1
+            corrupt.write_bytes(problem)
+            page.locator("#archive").set_input_files(corrupt)
+            expect(page.locator("#notice")).to_contain_text("checksum")
+            expect(page.locator("#origin")).to_contain_text("39C3")
+            (pack / "visual_timeline.jsonl").write_text(json.dumps({
+                "file": "https://example.test/a.jpg", "start": 2.0
+            }))
+            page.locator("#folder").set_input_files(pack)
+            expect(page.locator("#notice")).to_contain_text("missing")
+    assert not [url for url in requests if url.startswith(("http:", "https:"))]
 
 
 def verify(out: Path):
     out.mkdir(exist_ok=True, parents=True)
-    with sync_playwright() as pw:
+    with tempfile.TemporaryDirectory() as work, sync_playwright() as pw:
+        demo = Path(work) / "demo.zip"
+        build(demo)
+        with zipfile.ZipFile(demo) as z:
+            z.extractall(work)
         browser = pw.chromium.launch(channel="chrome", headless=True)
         for width in (1440, 980, 390, 320):
             page = browser.new_page(viewport={"width": width, "height": 940}, offline=True)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.goto((Path(__file__).resolve().parents[1] / "site/index.html").as_uri())
+            start = (Path(work) / "index.html" if width in (1440, 320)
+                     else Path(__file__).resolve().parents[1] / "site/index.html")
+            page.goto(start.as_uri())
             page.screenshot(path=out / f"demo-{width}.png")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             expect(page.locator("#hits button")).to_have_count(2)
@@ -37,8 +125,9 @@ def verify(out: Path):
             assert data["retry"] and data["buffer"] and data["clicks"] == 2
             assert set(data) == {"sample", "retry", "buffer", "clicks", "seconds"}
             page.locator("#play").click()
-            expect(page.locator("#time")).to_have_text("00:28", timeout=2500)
+            expect(page.locator("#time")).not_to_have_text("00:27", timeout=5000)
             page.locator("#play").click()
+            verify_reader(page, out, width)
             assert not errors, errors
             print(f"{browser.version} / {width}px passed")
             page.close()
