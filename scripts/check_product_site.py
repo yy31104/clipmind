@@ -13,15 +13,11 @@ from scripts.build_offline_demo import build
 
 
 def choose_folder(page, folder: Path) -> None:
-    # Playwright's directory helper can miss the native input event on Linux.
-    # Give Chrome the same real directory, then await the reader's visible state.
-    client = page.context.new_cdp_session(page)
-    try:
-        root = client.send("DOM.getDocument")["root"]["nodeId"]
-        node = client.send("DOM.querySelector", {"nodeId": root, "selector": "#folder"})["nodeId"]
-        client.send("DOM.setFileInputFiles", {"nodeId": node, "files": [str(folder.resolve())]})
-    finally:
-        client.detach()
+    """Open the visible picker so the browser receives a real user gesture."""
+    with page.expect_file_chooser() as picker:
+        page.locator("#open").click()
+    assert picker.value.is_multiple()
+    picker.value.set_files(folder.resolve(), timeout=10000)
 
 
 def verify_reader(page, out: Path, width: int):
@@ -39,6 +35,9 @@ def verify_reader(page, out: Path, width: int):
     expect(page.locator("#zoom")).to_be_visible()
     page.keyboard.press("Escape")
     if width in (1440, 390):
+        page.on("console", lambda msg: print(f"{width}px: {msg.text}", flush=True))
+        page.locator("#folder").evaluate("""el => el.addEventListener("change", () =>
+            console.log("Directory files", el.files.length), {capture: true})""")
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             title = "<b>Local</b> notes"
@@ -106,8 +105,8 @@ def verify(out: Path):
         build(demo)
         with zipfile.ZipFile(demo) as z:
             z.extractall(work)
-        browser = pw.chromium.launch(channel="chrome", headless=True)
         for width in (1440, 980, 390, 320):
+            browser = pw.chromium.launch(channel="chrome", headless=True)
             page = browser.new_page(viewport={"width": width, "height": 940}, offline=True)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -139,11 +138,14 @@ def verify(out: Path):
             page.locator("#play").click()
             expect(page.locator("#time")).not_to_have_text("00:27", timeout=5000)
             page.locator("#play").click()
-            verify_reader(page, out, width)
+            try:
+                verify_reader(page, out, width)
+            except Exception:
+                print(f"{width}px: {errors=}, notice={page.locator('#notice').text_content()!r}", flush=True)
+                raise
             assert not errors, errors
             print(f"{browser.version} / {width}px passed")
-            page.close()
-        browser.close()
+            browser.close()
 
 
 if __name__ == "__main__":
