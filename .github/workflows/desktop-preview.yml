@@ -60,6 +60,9 @@ jobs:
         shell: pwsh
         run: |
           $env:CLIPMIND_OUT = Join-Path $env:RUNNER_TEMP "test-library"
+          $env:CLIPMIND_COOKIE_SOURCES = "-"
+          $env:CLIPMIND_DOUYIN_BROWSER = "0"
+          $env:PYTHON_DOTENV_DISABLED = "1"
           if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
             choco install ffmpeg -y --no-progress
             if ($LASTEXITCODE) { throw "Cannot prepare the FFmpeg fixture" }

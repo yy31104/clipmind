@@ -32,7 +32,10 @@ analysis = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     # MLX uses native weights. Keep optional trainers and unrelated build tools out.
-    excludes=["torch", "mlx_whisper.torch_whisper", "twine", "pytest"],
+    excludes=[
+        "torch", "mlx_whisper.torch_whisper", "mlx.extension",
+        "setuptools", "twine", "pytest",
+    ],
     noarchive=False,
 )
 archive = PYZ(analysis.pure)
