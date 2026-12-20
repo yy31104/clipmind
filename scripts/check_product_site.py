@@ -12,6 +12,18 @@ from tests.pack_fixture import make_complete_pack
 from scripts.build_offline_demo import build
 
 
+def choose_folder(page, folder: Path) -> None:
+    # Playwright's directory helper can miss the native input event on Linux.
+    # Give Chrome the same real directory, then await the reader's visible state.
+    client = page.context.new_cdp_session(page)
+    try:
+        root = client.send("DOM.getDocument")["root"]["nodeId"]
+        node = client.send("DOM.querySelector", {"nodeId": root, "selector": "#folder"})["nodeId"]
+        client.send("DOM.setFileInputFiles", {"nodeId": node, "files": [str(folder.resolve())]})
+    finally:
+        client.detach()
+
+
 def verify_reader(page, out: Path, width: int):
     requests = []
     page.on("request", lambda request: requests.append(request.url))
@@ -49,7 +61,7 @@ def verify_reader(page, out: Path, width: int):
                 folder = root / str(index)
                 with zipfile.ZipFile(archive) as z:
                     z.extractall(folder)
-                page.locator("#folder").set_input_files(folder / pack.name)
+                choose_folder(page, folder / pack.name)
                 expect(page.locator("#name")).to_have_text(title)
                 expect(page.locator("#name b")).to_have_count(0)
                 page.locator("#q").fill("retrieval")
@@ -82,7 +94,7 @@ def verify_reader(page, out: Path, width: int):
             (pack / "visual_timeline.jsonl").write_text(json.dumps({
                 "file": "https://example.test/a.jpg", "start": 2.0
             }))
-            page.locator("#folder").set_input_files(pack)
+            choose_folder(page, pack)
             expect(page.locator("#notice")).to_contain_text("missing")
     assert not [url for url in requests if url.startswith(("http:", "https:"))]
 

@@ -204,7 +204,6 @@ $("open").onclick = () => $("folder").click();
 $("archive").onchange = $("folder").onchange = async event => {
   const token = ++readToken;
   const selected = Array.from(event.target.files);
-  event.target.value = "";
   if (!selected.length) return;
   $("open").disabled = $("open-zip").disabled = true;
   $("notice").hidden = true;
@@ -219,6 +218,7 @@ $("archive").onchange = $("folder").onchange = async event => {
       $("notice").hidden = false;
     }
   } finally {
+    event.target.value = "";
     $("reading").hidden = true;
     $("open").disabled = $("open-zip").disabled = false;
   }
