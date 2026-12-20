@@ -3,6 +3,11 @@
 .reader-head button { margin:4px 12px 4px 0 }
 .intro-line { color:var(--dim); margin:0 0 32px }
 .intro-line code { display:inline; padding:0 }
+#drop { position:fixed; z-index:10; inset:12px; display:grid; place-items:center; padding:24px;
+  pointer-events:none; text-align:center; font-size:clamp(20px,3vw,32px); font-weight:600;
+  color:var(--ink); background:rgba(239,249,233,.96); border:2px dashed var(--green); border-radius:18px }
+#drop[hidden] { display:none }
+@media(min-width:400px) and (min-height:300px) { .picker-tip { display:none } }
 #notice { color:#8d3614; font-weight:550; margin:0 0 16px }
 #name { font:600 19px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin-bottom:16px; letter-spacing:-.4px; overflow-wrap:anywhere }
 #stamp { color:var(--green); font:14px ui-monospace,Menlo,monospace }

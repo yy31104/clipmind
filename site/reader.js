@@ -201,15 +201,15 @@ async function openPack(files) {
 
 $("open-zip").onclick = () => $("archive").click();
 $("open").onclick = () => $("folder").click();
-$("archive").onchange = $("folder").onchange = async event => {
+async function loadFiles(selected, archive) {
+  if (!selected.length || !$("reading").hidden) return;
   const token = ++readToken;
-  const selected = Array.from(event.target.files);
-  if (!selected.length) return;
   $("open").disabled = $("open-zip").disabled = true;
   $("notice").hidden = true;
   $("reading").hidden = false;
   try {
-    const files = event.target.id === "archive" ? await ClipMindZip.open(selected[0]) : folderEntries(selected);
+    if (archive && selected.length !== 1) throw new Error("Open one ZIP at a time.");
+    const files = archive ? await ClipMindZip.open(selected[0]) : folderEntries(selected);
     const pack = await openPack(files);
     if (token === readToken) display(...pack);
   } catch (error) {
@@ -218,11 +218,30 @@ $("archive").onchange = $("folder").onchange = async event => {
       $("notice").hidden = false;
     }
   } finally {
-    event.target.value = "";
     $("reading").hidden = true;
     $("open").disabled = $("open-zip").disabled = false;
   }
+}
+$("archive").onchange = $("folder").onchange = async event => {
+  const input = event.target;
+  await loadFiles(Array.from(input.files), input.id === "archive");
+  input.value = "";
 };
+window.addEventListener("dragover", event => {
+  if (!event.dataTransfer.types.includes("Files")) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = $("reading").hidden ? "copy" : "none";
+  if ($("reading").hidden) $("drop").hidden = false;
+});
+window.addEventListener("dragleave", event => {
+  if (!event.relatedTarget) $("drop").hidden = true;
+});
+window.addEventListener("drop", event => {
+  $("drop").hidden = true;
+  if (!event.dataTransfer.types.includes("Files")) return;
+  event.preventDefault();
+  loadFiles(Array.from(event.dataTransfer.files), true);
+});
 $("reset").onclick = sampleLesson;
 $("q").oninput = () => search();
 $("q").onkeydown = event => {

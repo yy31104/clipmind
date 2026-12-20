@@ -12,12 +12,33 @@ from tests.pack_fixture import make_complete_pack
 from scripts.build_offline_demo import build
 
 
-def choose_folder(page, folder: Path) -> None:
-    """Open the visible picker so the browser receives a real user gesture."""
-    with page.expect_file_chooser() as picker:
-        page.locator("#open").click()
-    assert picker.value.is_multiple()
-    picker.value.set_files(folder.resolve(), timeout=10000)
+def choose(page, path: Path) -> None:
+    # Desktop Chrome on Linux blocks native pickers in windows below 400 x 300.
+    # Return to the test width immediately and exercise ZIP drops at that width too.
+    viewport = page.viewport_size
+    narrow = viewport["width"] < 400
+    if narrow:
+        page.set_viewport_size({**viewport, "width": 440})
+    try:
+        with page.expect_file_chooser() as picker:
+            page.locator("#open" if path.is_dir() else "#open-zip").click()
+        assert picker.value.is_multiple() == path.is_dir()
+        picker.value.set_files(path.resolve(), timeout=10000)
+    finally:
+        if narrow:
+            page.set_viewport_size(viewport)
+
+
+def drop(page, archives: list[Path]) -> None:
+    page.evaluate("""files => {
+        const data = new DataTransfer();
+        files.forEach(bytes => data.items.add(new File([Uint8Array.from(bytes)], 'clip.zip')));
+        for (const type of ['dragover', 'drop']) {
+            const event = new DragEvent(type, {bubbles:true, cancelable:true, dataTransfer:data});
+            document.querySelector('main').dispatchEvent(event);
+            if (!event.defaultPrevented) throw new Error('Dropped ZIP could replace the page');
+        }
+    }""", [list(archive.read_bytes()) for archive in archives])
 
 
 def verify_reader(page, out: Path, width: int):
@@ -34,10 +55,8 @@ def verify_reader(page, out: Path, width: int):
     page.locator("#enlarge").click()
     expect(page.locator("#zoom")).to_be_visible()
     page.keyboard.press("Escape")
-    if width in (1440, 390):
+    if width in (1440, 390, 320):
         page.on("console", lambda msg: print(f"{width}px: {msg.text}", flush=True))
-        page.locator("#folder").evaluate("""el => el.addEventListener("change", () =>
-            console.log("Directory files", el.files.length), {capture: true})""")
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             title = "<b>Local</b> notes"
@@ -46,8 +65,15 @@ def verify_reader(page, out: Path, width: int):
                 Image.new("RGB", (240, 160), "green").save(path)
             archives = [handoff.export_zip(pack), compact.export_compact_zip(pack),
                         compact.export_compact_zip(pack, image_policy="text")]
+            drop(page, archives[:2])
+            expect(page.locator("#notice")).to_contain_text("one ZIP")
+            expect(page.locator("#origin")).to_contain_text("39C3")
             for index, archive in enumerate(archives):
-                page.locator("#archive").set_input_files(archive)
+                drop(page, [archive])
+                expect(page.locator("#name")).to_have_text(title)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#reset").click()
+                choose(page, archive)
                 expect(page.locator("#name")).to_have_text(title)
                 page.locator("#q").fill("\u5411\u91cf")
                 expect(page.locator("#stamp")).to_have_text("Screen · 00:02")
@@ -60,7 +86,7 @@ def verify_reader(page, out: Path, width: int):
                 folder = root / str(index)
                 with zipfile.ZipFile(archive) as z:
                     z.extractall(folder)
-                choose_folder(page, folder / pack.name)
+                choose(page, folder / pack.name)
                 expect(page.locator("#name")).to_have_text(title)
                 expect(page.locator("#name b")).to_have_count(0)
                 page.locator("#q").fill("retrieval")
@@ -77,7 +103,7 @@ def verify_reader(page, out: Path, width: int):
                 expect(page.locator("#origin")).to_contain_text("39C3")
             corrupt = root / "bad.zip"
             corrupt.write_bytes(archives[0].read_bytes()[:-2])
-            page.locator("#archive").set_input_files(corrupt)
+            choose(page, corrupt)
             expect(page.locator("#notice")).to_contain_text("ZIP")
             expect(page.locator("#origin")).to_contain_text("39C3")
             # A damaged checksum must not make it through as credible evidence.
@@ -87,13 +113,13 @@ def verify_reader(page, out: Path, width: int):
                 problem[z.getinfo(name).header_offset + 14] ^= 1
                 problem[problem.rindex(name.encode()) - 46 + 16] ^= 1
             corrupt.write_bytes(problem)
-            page.locator("#archive").set_input_files(corrupt)
+            choose(page, corrupt)
             expect(page.locator("#notice")).to_contain_text("checksum")
             expect(page.locator("#origin")).to_contain_text("39C3")
             (pack / "visual_timeline.jsonl").write_text(json.dumps({
                 "file": "https://example.test/a.jpg", "start": 2.0
             }))
-            choose_folder(page, pack)
+            choose(page, pack)
             expect(page.locator("#notice")).to_contain_text("missing")
     assert not [url for url in requests if url.startswith(("http:", "https:"))]
 

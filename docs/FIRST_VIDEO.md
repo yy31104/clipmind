@@ -10,7 +10,7 @@
 
 Open [site/reader.html](../site/reader.html). The example shows a Rust talk at 12:01.76. The slide starts at 11:54. Choose **ownership** to switch from the spoken line to screen text. Select the image to see the full [original search view](REAL_TALK_DEMO.md).
 
-Choose **Open ZIP** to read an existing ClipMind export directly. Search a phrase, filter by **Speech** or **Screen**, then copy the citation. Press Enter in the search field to select the first hit. **Close pack** returns to the example. There is no upload or local server. The reader loads one image at a time. Full, compact and text-only packs work. Text-only exports have no images.
+Drag one ZIP onto the reader or choose **Open ZIP** to read an existing ClipMind export. If desktop Chrome hides the file picker in a narrow window, widen it first. Search a phrase, filter by **Speech** or **Screen**, then copy the citation. Press Enter in the search field to select the first hit. **Close pack** returns to the example. There is no upload or local server. The reader loads one image at a time. Full, compact and text-only packs work. Text-only exports have no images.
 
 For a ZIP64 file or a browser without raw DEFLATE support, unzip the archive and choose **Open folder**. Select the inner folder that contains `manifest.json`. The reader limits input to 64 MiB of text and 32 MiB per screenshot. Use the ClipMind app for larger sets. Open the whole extracted demo folder together so the scripts and still are available.
 
