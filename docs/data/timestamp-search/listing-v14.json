@@ -1,0 +1,12 @@
+{
+  "full": {
+    "bytes": 2759583,
+    "serialization_peak_bytes": 5538392,
+    "elapsed_ms_with_tracing": 102.162
+  },
+  "summary": {
+    "bytes": 11559,
+    "serialization_peak_bytes": 34857,
+    "elapsed_ms_with_tracing": 1.058
+  }
+}

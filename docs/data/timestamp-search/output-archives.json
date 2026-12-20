@@ -1,0 +1,269 @@
+[
+  {
+    "outputs": [
+      "speech"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 4494,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 7269,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 7276,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 98555,
+    "speech": 0,
+    "images": 12,
+    "ocr": 12,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 5392,
+    "speech": 0,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 5372,
+    "speech": 0,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "frames"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 41865,
+    "speech": 0,
+    "images": 10,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "frames"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 43909,
+    "speech": 0,
+    "images": 10,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "frames"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 5079,
+    "speech": 0,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 99522,
+    "speech": 4,
+    "images": 12,
+    "ocr": 12,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 7604,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 7583,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "frames"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 42834,
+    "speech": 4,
+    "images": 10,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "frames"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 46164,
+    "speech": 4,
+    "images": 10,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "frames"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 7310,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr",
+      "frames"
+    ],
+    "archive": "full",
+    "schema": "1.4.0",
+    "bytes": 98580,
+    "speech": 0,
+    "images": 12,
+    "ocr": 12,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr",
+      "frames"
+    ],
+    "archive": "content",
+    "schema": "1.4.0",
+    "bytes": 5407,
+    "speech": 0,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "ocr",
+      "frames"
+    ],
+    "archive": "text",
+    "schema": "1.4.0",
+    "bytes": 5386,
+    "speech": 0,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr",
+      "frames"
+    ],
+    "archive": "full",
+    "schema": "1.3.0",
+    "bytes": 99491,
+    "speech": 4,
+    "images": 12,
+    "ocr": 12,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr",
+      "frames"
+    ],
+    "archive": "content",
+    "schema": "1.3.0",
+    "bytes": 7564,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  },
+  {
+    "outputs": [
+      "speech",
+      "ocr",
+      "frames"
+    ],
+    "archive": "text",
+    "schema": "1.3.0",
+    "bytes": 7542,
+    "speech": 4,
+    "images": 0,
+    "ocr": 0,
+    "opened": true
+  }
+]

@@ -6,7 +6,7 @@ These are local builds. GitHub releases still provide Python packages and a cont
 
 Install FFmpeg, uv and Python 3.12. Run `./scripts/build_macos_app.sh` from the checkout. Open the DMG and drag ClipMind to Applications. Launch it, open **Settings** and wait for the local checks. The browser connects to 127.0.0.1. Quit the application to stop the server. Your library stays under `~/Library/Application Support/ClipMind`.
 
-The bundle includes the local FFmpeg and ffprobe binaries and their libraries. Frozen workers run through dedicated entry points. An Apple Silicon build with a local signature processed a generated spoken slide video with four transcript segments and twelve OCR records. Shutdown after that run logged a Python resource-tracker warning about one semaphore. A public build still needs a dependency and license review, a distribution certificate and notarization.
+The bundle includes the local FFmpeg and ffprobe binaries and their libraries. Frozen workers run through dedicated entry points. An Apple Silicon build with a local signature processed a generated spoken slide video with four transcript segments and twelve OCR records. An earlier build logged a semaphore warning after transcription on SIGTERM. The Mac server now uses a process-local progress lock. The same shutdown completed without that warning. A public build still needs a dependency and license review, a distribution certificate and notarization.
 
 ## Windows x64
 
@@ -18,11 +18,11 @@ To reproduce the build, use Python 3.12, Git and NSIS 3 with `makensis` on PATH.
 python scripts/build_windows_installer.py uv.whl
 ```
 
-The builder checks the wheel's SHA-256, includes the uv license files and stages tracked application sources only. [Windows CI](../.github/workflows/desktop-preview.yml) exercises silent setup and removal. This does not cover SmartScreen, optional WinGet prompts, GPU support or recognition quality.
+The builder checks the wheel's SHA-256, includes the uv license files and stages tracked application sources only. [Windows CI](../.github/workflows/desktop-preview.yml) exercises silent setup, starts the installed server, extracts quick frames from a six-second video, checks the ZIP and uninstalls while preserving a library marker. It supplies FFmpeg separately. SmartScreen, interactive WinGet prompts, GPU support and Windows recognition quality still need a clean desktop trial.
 
 ## Other distribution experiments
 
 - The [Python launcher](../packaging/launcher/) installs under the separate command `clipmind-local`. Build with `python -m build packaging/launcher` and install the generated wheel in a virtual environment. `clipmind-local --help` uses the pinned official v1.6.2 wheel. This is a local package, unpublished on PyPI.
-- The [Homebrew formula](../Formula/clipmind-local.rb) builds the v1.6.2 source distribution with a separate executable. Its Ruby syntax has been checked. A clean tap install still needs testing. No tap or cask is published.
+- The [Homebrew formula](../Formula/clipmind-local.rb) builds the v1.6.2 source distribution with a separate executable. The syntax check passed. The source hash, installation commands and doctor check passed in an isolated prefix using Homebrew Python 3.12 and uv on Apple Silicon. A clean tap install still needs testing. No tap or cask is published.
 
 For stable installs today use [the CLI or Docker](INSTALL.md).

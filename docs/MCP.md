@@ -50,12 +50,18 @@ Keep the library local and readable by only the intended user/agent.
 
 ### `clipmind.extract_video`
 
-Input: `source` plus optional `reprocess` and `force`. The source may be a
+Supply `source` and, optionally, `reprocess` or `force`. The source may be a
 verified YouTube/Douyin URL, unedited share text containing supported URLs, a
 source recognized by an installed adapter, or an explicit local path. The call
 waits for durable terminal state and returns complete pack IDs. A cost refusal
 remains an error unless `force` is explicitly true; forcing never truncates the
 pack.
+
+The preview also accepts `outputs` and `serial`. Pass
+`{"source":"lecture.mp4","outputs":["speech"],"serial":true}` for transcription
+only. A single share string can contain several public URLs. Each requested
+output name must be unique. Omitting the list keeps all three. Check the
+pack's completeness before interpreting an empty transcript or timeline.
 
 ### `clipmind.get_transcript`
 

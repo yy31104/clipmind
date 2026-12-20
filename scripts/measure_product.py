@@ -78,15 +78,44 @@ def extract(root: Path, source: Path, outputs: list[str] | None) -> dict:
                 counts=manifest["counts"], status=manifest["completeness"], timings=manifest["timings"])
 
 
+def compare_modes(source: Path) -> dict:
+    """Rotate the first position and give every run a fresh interpreter and pack."""
+    import subprocess
+    import sys
+
+    modes = ["all", "speech", "frames", "ocr"]
+    trials = []
+    for offset in range(len(modes)):
+        for mode in modes[offset:] + modes[:offset]:
+            command = [sys.executable, "-m", "scripts.measure_product", "--video", str(source)]
+            if mode != "all":
+                command.extend(["--output", mode])
+            report = json.loads(subprocess.check_output(command))
+            trials.append({"round": offset + 1, "mode": mode, **report})
+            print(offset + 1, mode, report["seconds"], report["main_peak_mib"], file=sys.stderr,
+                  flush=True)
+    medians = {
+        mode: {k: statistics.median(t[k] for t in trials if t["mode"] == mode)
+               for k in ("seconds", "main_peak_mib", "pack_bytes")} for mode in modes
+    }
+    return {"medians": medians, "trials": trials}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path)
     parser.add_argument("--listing", action="store_true")
+    parser.add_argument("--compare-modes", action="store_true",
+                        help="run four fresh processes per selection on the given video")
     parser.add_argument("--output", choices=["frames", "ocr", "speech"], action="append")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)
-        if args.listing:
+        if args.compare_modes:
+            if not args.video or args.output or args.listing:
+                parser.error("--compare-modes requires --video and no other measurement mode")
+            result = compare_modes(args.video)
+        elif args.listing:
             result = listing()
         else:
             result = extract(path, args.video, args.output) if args.video else search(path)

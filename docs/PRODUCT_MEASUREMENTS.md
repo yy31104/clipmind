@@ -27,6 +27,17 @@ On a larger generated library, cached SDK searches now skip parsing unchanged JS
 
 Run `python -m scripts.measure_product`. The first call includes index construction. It regressed in this run. Timing depends on filesystem caches and concurrent work.
 
+The table above is the first cache-only implementation. A second change refreshes the whole library in one SQLite transaction. The [first run](data/timestamp-search/search-session.json) took 52.04 ms to build and query the index, then 7.73 ms at the warm median.
+
+We repeated the comparison in four pairs, switching which build ran first in each pair. The baseline uses the retrieval change in `7dc9210` without caching. Each of the eight processes started with a new library and ran one initial query plus 30 warm queries. All eight hit lists had the same SHA-256. These are medians of the four measurements in each column. [All 248 calls](data/timestamp-search/search-pairs.json)
+
+| 24 packs, 19,200 rows | Build & search | Warm median | Warm p95 |
+| --- | ---: | ---: | ---: |
+| Original sync | 71.96 ms | 35.83 ms | 42.68 ms |
+| Cached, batched sync | 47.62 ms | 6.64 ms | 8.92 ms |
+
+The browser now fetches a cover and counts for each card. The detail view requests the full job only when opened. Run `python -m scripts.measure_product --listing` to serialize 24 synthetic jobs with 400 states each. The [summary measurement](data/timestamp-search/listing-v14.json) used 11,559 bytes of JSON instead of 2,759,583. Peak Python allocations during serialization fell from 5,538,392 to 34,857 bytes. This covers serialization alone. [Earlier run](data/timestamp-search/library-cards.json)
+
 ## How much work do the checkboxes skip?
 
 One 22.4-second generated clip, four repeating slides and local synthesized English speech. Each row used a fresh Python process on the same Mac, with cached model files and default MLX Whisper and Apple Vision. Runs are listed in order.
@@ -38,6 +49,23 @@ One 22.4-second generated clip, four repeating slides and local synthesized Engl
 | [Quick frames](data/timestamp-search/extract-frames.json) | 0.15 | 182.05 | 139,143 | 0 | 0 |
 | [On-screen text](data/timestamp-search/extract-ocr.json) | 2.38 | 288.56 | 198,688 | 0 | 12 |
 
-Quick frames kept 10 images. The full path kept 12 visual states but selected no previews for these sparse slides. Speech-only wrote a smaller pack and had a higher measured peak RSS. The measurement excludes worker processes, GPU allocations and source media. One run per mode cannot isolate cache warmup or guarantee resource savings.
+This first run caught duplicate JPEGs. Quick frames now use one file per image for both viewing and export. The same 10 frames took [85,609 bytes](data/timestamp-search/quick-reuse.json) after the change. The full path kept 12 states and selected no previews for these sparse slides.
 
-Run `python -m scripts.measure_product --video recording.mp4` in a fresh process for each selection. Add `--output speech`, `--output frames` or `--output ocr`. The RSS probe uses the Unix resource module. For an end-to-end loopback test of two distinct URLs, a duplicate, a local upload and three downloads, run `python -m scripts.check_batch_ui --out build/checks` with Chrome, FFmpeg and OCR installed.
+### Repeated measurements
+
+We rotated the four modes so each went first once. Each selection ran in a fresh process. The [first series](data/timestamp-search/extraction-matrix.json) preceded the selective pack format. Its medians were 6.19 s for full extraction and 4.64 s for speech. The table shows the [second series](data/timestamp-search/extraction-matrix-v14.json) with the final pack format. Each cell reports a median over four runs.
+
+| Mode | Seconds | Main process peak RSS (MiB) | Pack (KiB) |
+| --- | ---: | ---: | ---: |
+| Everything | 5.365 | 1,800.5 | 199.7 |
+| Transcript only | 3.890 | 1,874.6 | 13.6 |
+| Quick frames | 0.140 | 155.6 | 83.7 |
+| Screen text only | 2.275 | 269.9 | 194.1 |
+
+Speech-only skipped image work and wrote a much smaller result. Its main-process peak RSS was higher in both series. These figures exclude worker RSS, GPU allocations and source bytes. One short generated video with cached weights is a poor predictor of long recordings on other computers.
+
+The same fixture also went through all seven checkbox combinations and three ZIP profiles. All [21 archives](data/timestamp-search/output-archives.json) passed manifest and CRC checks and opened in the offline reader. The test checks skipped channels, the transcript count and image decoding where images exist.
+
+Run the repeated comparison with `python -m scripts.measure_product --video recording.mp4 --compare-modes`. For the ZIP check, install `jsonschema` in the test environment and run `python -m scripts.check_output_roundtrip --video recording.mp4 --out build/archives.json`. Use a short local video with speech and readable screen text.
+
+Run `python -m scripts.measure_product --video recording.mp4` in a fresh process for each selection. Add `--output speech`, `--output frames` or `--output ocr`. The RSS probe uses the Unix resource module. For an end-to-end loopback test of two HTTP origins serving different videos with the same filename, a duplicate, a temporary upload and three search export formats, run `python -m scripts.check_batch_ui --out build/checks` with Chrome, FFmpeg and OCR installed.

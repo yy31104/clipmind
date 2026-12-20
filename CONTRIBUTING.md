@@ -26,7 +26,7 @@ Add it in a local script loaded after `exports.js` and before `app.js`:
 
 ```js
 ClipMindExports.register("plain", "Plain text", "txt", (query, rows) =>
-  rows.map(row => [row.time, row.title, row.text].join(" ")).join("\\n")
+  rows.map(row => [row.time, row.title, row.text].join(" ")).join("\n")
 )
 ```
 

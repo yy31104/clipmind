@@ -19,9 +19,9 @@ All retained frames stay available, and search still uses their recognized text.
 
 ## Try the preview
 
-Open `site/index.html` in a browser from a local checkout. Search for `retry_limit` and compare 00:04 with 00:36. The sample works offline.
+From a checkout, open [site/index.html](site/index.html) in a browser and search for `retry_limit`. Compare 00:04 with 00:36. The [offline reader](site/reader.html) opens a real conference excerpt or a saved ClipMind ZIP. Both work without a running service. To share the static files, run `python scripts/build_offline_demo.py` and unzip `dist/ClipMind-offline-demo.zip`.
 
-In the [source build](docs/FIRST_VIDEO.md), mix links and files in one batch. Keep a transcript, screen text, quick frames or a full pack. Export matching timestamps to Obsidian, Anki or JSON. These controls are newer than the v1.6.2 release.
+In the [source build](docs/FIRST_VIDEO.md), paste several links and drop files into the same batch. Choose speech, screen text, quick frames or all three. Process one recording at a time and discard upload copies to save disk space. Save transcripts as TXT, SRT or WebVTT and export search results to Obsidian, Anki or JSON. These controls are newer than v1.6.2.
 
 On four scripted test lessons, the intended moment landed in the first three jumps for **18 of 20** queries, up from 14. First-hit accuracy stayed at 13 of 20. [Results and limits](docs/PRODUCT_MEASUREMENTS.md)
 
@@ -125,6 +125,7 @@ Evidence Pack files are the source of truth. The search index can be rebuilt, an
 - Source sites can reject downloads, change their responses, or remove media. Browser cookies are optional and grant access to the configured cookie store; see [privacy](docs/PRIVACY.md).
 - OCR, speech recognition, and preview selection can miss information. Full packs contain states retained by sampling and deduplication; brief changes can be missed. The retained set is uncapped, so long videos can require substantial time and disk space.
 - Check [source support](docs/PLATFORMS.md) before relying on extraction from a particular site.
+- Selective extractions use Evidence Pack 1.4.0. Open them with this preview. Full extractions still use 1.3.0.
 - The web server has no authentication and binds to loopback by default. Keep it local; share exported packs only after reviewing their contents.
 
 ## Releases
@@ -133,6 +134,7 @@ The stable release is [v1.6.2](https://github.com/yy31104/clipmind/releases/tag/
 
 ## Docs
 
+- [First video and offline reader](docs/FIRST_VIDEO.md) · [Search and performance](docs/PRODUCT_MEASUREMENTS.md) · [First-use study](docs/USER_TEST.md)
 - [Project facts and known issues](docs/FACTS.md)
 - [Installation and platform setup](docs/INSTALL.md)
 - [CLI, SDK, REST, and MCP usage](docs/USAGE.md)

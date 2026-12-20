@@ -134,8 +134,18 @@ CLIPMIND_DOUYIN_BROWSER=0
 
 ## Local uploads and files
 
-The browser upload endpoint streams the selected file into a randomized private
-path inside the ClipMind library and enforces the configured size limit. Direct
+Browser uploads normally keep a private copy under `.uploads` for retries. With
+**Discard upload copies after processing** (`temporary=true`), ClipMind streams
+a file into its own job workspace, with no separate retry copy. It removes the
+upload after success, failure or cancellation, even when `CLIPMIND_KEEP_VIDEO=1`.
+Waiting jobs keep their files until processed. An interrupted transfer is
+discarded on recovery. This setting applies only to newly selected uploads.
+
+The offline reader reads files in your browser. The demo task can save a local
+JSON with elapsed time, two outcome flags and a click count. Neither page sends
+files or responses to a server. Opening external links takes you to other sites.
+
+Direct
 CLI/SDK local-file ingestion copies the original into the job directory before
 processing. ClipMind never edits the original. The durable library `job.json`
 keeps the original path so an explicit local retry can work; exported ZIPs and
@@ -224,7 +234,7 @@ dialog precedes removal. Running and queued jobs cannot be removed this way.
 Removal moves the job directory to `<library>/.trash/<batch>/<job-id>` and removes
 it from the visible library and search index. This is **not secure erasure** and
 does not reclaim disk space; retained media and transcripts remain on disk.
-Original local files, upload originals and separately exported copies are untouched.
+Original local files, retained browser uploads and separately exported copies are untouched.
 To recover manually, stop ClipMind and move the job directory back to the library
 root, only if that job ID does not already exist, then restart. Never overwrite
 an existing directory. There is no automatic trash purge.
