@@ -84,6 +84,14 @@ class ResultReadingTests(unittest.TestCase):
   assert.throws(() => run("ClipMindExports.transcript('srt', [{start: 1, end: null}])"), /timing/i);
 """)
 
+    def test_similarly_named_web_files_keep_their_own_card(self) -> None:
+        self.run_app(r"""
+  const count = run(`groupPacks(['a', 'b', 'a'].map((host, id) => ({
+    id, result: { platform:'web', id:'lesson' }, url: 'https://' + host + '/lesson.mp4'
+  }))).length`);
+  assert.equal(count, 2);
+""")
+
     def test_link_preview_matches_the_pasted_share_text(self) -> None:
         self.run_app(r"""
   const links = run("pastedLinks('https://v.example/test/ \\u300a https://v.example/test\\u3002 https://v.example/another).')");

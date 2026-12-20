@@ -83,6 +83,15 @@ def canonicalize_generic_source(source: str) -> str:
         (key, item) for key, item in query if key.casefold() not in _TRACKING_KEYS
     )
     host = canonical_host(source)
+    if ":" in host:
+        host = f"[{host}]"
+    # Two local media servers may serve the same path on different ports.
+    try:
+        port = parsed.port
+    except ValueError:
+        return source.strip()
+    if port is not None:
+        host += f":{port}"
     encoded_query = urlencode(stable_query)
     if not host and not path.startswith("/"):
         # urlunsplit's output for a hostless relative path changed between

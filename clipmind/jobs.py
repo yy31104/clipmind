@@ -61,6 +61,8 @@ class Job:
             frames = previews or self.result.get("visual_states") or []
             cover = frames[len(frames) // 2] if isinstance(frames, list) and frames else {}
             brief = {key: self.result.get(key) for key in ("id", "platform", "duration")}
+            if brief["platform"] == "web":
+                brief["url"] = self.result.get("url")
             brief.update(
                 cover=cover.get("file") if isinstance(cover, dict) else None,
                 preview_frame_count=len(previews),

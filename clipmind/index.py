@@ -224,6 +224,9 @@ class EvidenceIndex:
                 if pack["source_id"]
                 else f'job:{pack["job_id"]}'
             )
+            # Generic extractors can use a basename as an ID across unrelated sites.
+            if pack["platform"] == "web":
+                source_key = json.dumps([source_key, pack["source_url"] or pack["job_id"]])
             # A later frames-only run must not suppress a searchable transcript.
             newest.setdefault((source_key, pack["selection"]), pack)
 

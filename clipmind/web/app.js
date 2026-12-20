@@ -195,7 +195,9 @@ function markdown(source) {
 function groupPacks(done) {
   const groups = new Map();
   for (const job of done) {
-    const key = `${job.result?.platform || "source"}:${job.result?.id || job.id}:${(job.options?.outputs || ["speech","ocr","frames"]).join(",")}`;
+    const source = job.result?.platform === "web" ? (job.result.url || job.url || job.id) : "";
+    const key = JSON.stringify([job.result?.platform, job.result?.id || job.id,
+      source, job.options?.outputs || ["speech", "ocr", "frames"]]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(job);
   }
@@ -822,7 +824,7 @@ function refreshBatch() {
   const hosts = new Map();
   for (const link of links) {
     try {
-      const host = new URL(link).hostname.replace(/^www\./, "");
+      const host = new URL(link).host.replace(/^www\./, "");
       hosts.set(host, (hosts.get(host) || 0) + 1);
     } catch { /* The server validates each source separately. */ }
   }

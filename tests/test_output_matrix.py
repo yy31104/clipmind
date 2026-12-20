@@ -10,7 +10,7 @@ import zipfile
 
 from PIL import Image
 
-from clipmind import compact, evidence, pipeline, server
+from clipmind import compact, evidence, fetch, pipeline, server
 from clipmind.links import extract_sources
 from clipmind.mcp import MCPServer
 from clipmind.asr import Segment, Transcript
@@ -119,6 +119,34 @@ class SelectionMatrixTests(unittest.IsolatedAsyncioTestCase):
                             for frame in rows:
                                 self.assertTrue(read(frame["file"]))
                     self.assertEqual(evidence.load_complete_pack(pack.root), pack.manifest)
+
+    async def test_unreported_direct_url_duration_comes_from_the_download(self):
+        target = self.root / "source.mp4"
+        item = Media(target, {"id": "clip"})
+        with patch.object(fetch.shutil, "which", return_value="yt-dlp"), \
+                patch.object(fetch._engine, "acquire", return_value=item), \
+                patch.object(fetch, "_probe_local", return_value={"duration": 12.5}) as measure:
+            url = "https://cdn.example/clip.mp4"
+            self.assertEqual((await fetch.fetch(url, self.root)).duration, 12.5)
+            item.info["duration"] = 20
+            self.assertEqual((await fetch.fetch(url, self.root)).duration, 20)
+        measure.assert_awaited_once_with(target)
+
+    async def test_same_filename_on_two_origins_is_two_jobs_and_two_search_results(self):
+        first, second = ("https://cdn.example:8080/lesson.mp4", "https://cdn.example:8081/lesson.mp4")
+        store = JobStore(self.root)
+        with patch.object(server, "store", store), patch.object(store, "_schedule"):
+            created = await server.submit(server.SubmitBody(text=first + " " + second))
+        self.assertEqual([j["url"] for j in created["jobs"]], [first, second])
+        for number, url in enumerate([first, second, first]):
+            pack = make_complete_pack(self.root, name=f"demo-{number}")
+            source = pack / "source.json"
+            info = json.loads(source.read_bytes())
+            info.update(platform="web", source_id="lesson", url=url)
+            source.write_text(json.dumps(info), encoding="utf-8")
+        results = PackLibrary(self.root).search("retrieval")
+        self.assertEqual(len(results), 2)
+        self.assertEqual({row["source_url"] for row in results}, {first, second})
 
     def test_explicit_mixed_inputs_preserve_order_and_path_spaces(self):
         path = self.root / "my lesson.mp4"

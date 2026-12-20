@@ -485,7 +485,13 @@ async def fetch(
             "Install ClipMind's dependencies (including yt-dlp), then restart ClipMind.",
         )
 
-    return await _engine.acquire(url, workdir, adapter, on_note, config=config)
+    asset = await _engine.acquire(url, workdir, adapter, on_note, config=config)
+    # A direct HTTP file often has no duration in the extractor response.
+    # Measure only the acquired file, never another remote URL.
+    if adapter.generic and (asset.duration <= 0 or not math.isfinite(asset.duration)):
+        metadata = await _probe_local(asset.media_path)
+        asset.info["duration"] = metadata["duration"]
+    return asset
 
 
 @dataclass(frozen=True)
@@ -841,7 +847,8 @@ async def _probe_local(path: Path) -> dict:
         return {"duration": 0.0}
     try:
         payload = json.loads(out)
-        return {"duration": float(payload.get("format", {}).get("duration") or 0.0)}
+        duration = float(payload.get("format", {}).get("duration") or 0.0)
+        return {"duration": duration if math.isfinite(duration) and duration > 0 else 0.0}
     except (json.JSONDecodeError, TypeError, ValueError):
         return {"duration": 0.0}
 
