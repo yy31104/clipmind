@@ -148,6 +148,16 @@ class SelectionMatrixTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(results), 2)
         self.assertEqual({row["source_url"] for row in results}, {first, second})
 
+    async def test_invalid_port_cannot_partially_submit_a_batch(self):
+        store = JobStore(self.root)
+        with patch.object(server, "store", store), patch.object(store, "_schedule"):
+            with self.assertRaises(server.HTTPException) as error:
+                await server.submit(server.SubmitBody(
+                    text="https://cdn.example/one.mp4 https://cdn.example:bad/two.mp4"
+                ))
+        self.assertEqual(error.exception.status_code, 400)
+        self.assertFalse(store.jobs)
+
     def test_explicit_mixed_inputs_preserve_order_and_path_spaces(self):
         path = self.root / "my lesson.mp4"
         path.write_bytes(b"fixture")

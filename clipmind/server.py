@@ -24,7 +24,7 @@ from . import compact, handoff
 from .outputs import Output, selected
 from .config import WEB_DIR
 from .jobs import JobStore
-from .links import extract_sources, guess_title, normalize_url
+from .links import cache_identity, extract_sources, guess_title
 from .evidence import EvidencePackError
 from .ocr import _close_vision_worker, _worker_exiting
 from .providers import TextRecognizer, TranscriptProvider
@@ -132,14 +132,17 @@ async def submit(body: SubmitBody, summary: bool = False):
     if not urls:
         raise HTTPException(400, "No supported URL or local media source was found.")
     outputs = selected(body.outputs)
+    try:
+        keys = [cache_identity(url) for url in urls]
+    except ValueError as exc:
+        raise HTTPException(400, "Check the host and port in each media link.") from exc
     active = {
-        normalize_url(j.url)
+        cache_identity(j.url)
         for j in store.jobs.values()
         if j.status in ("queued", "running") and selected(j.options.get("outputs")) == outputs
     }
     jobs, skipped, reused = [], 0, 0
-    for url in urls:
-        cache_key = normalize_url(url)
+    for url, cache_key in zip(urls, keys, strict=True):
         if cache_key in active:
             skipped += 1
             continue

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .sources.registry import canonicalize_source, source_id
 
@@ -39,6 +40,13 @@ def extract_sources(text: str | list[str]) -> list[str]:
 def normalize_url(url: str) -> str:
     """Compatibility wrapper for the selected adapter's stable cache key."""
     return canonicalize_source(url)
+
+
+def cache_identity(source: str) -> tuple[str, int | None]:
+    """The public canonical URL omits ports. Queues and reuse need that distinction."""
+    parsed = urlsplit(source)
+    port = parsed.port if parsed.scheme in {"http", "https"} else None
+    return normalize_url(source), port
 
 
 def source_id_from_url(url: str) -> str | None:

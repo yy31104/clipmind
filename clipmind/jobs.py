@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import acquisition, evidence
 from .config import OUT_DIR, Settings, settings
-from .links import normalize_url, source_id_from_url
+from .links import cache_identity, source_id_from_url
 from .index import EvidenceIndex
 from .outputs import selected
 from .pipeline import Pools, cleanup_temporary, process
@@ -243,7 +243,7 @@ class JobStore:
 
     def reusable(self, url: str, *, outputs=None) -> Job | None:
         """Find the newest complete Evidence Pack for the same known source."""
-        key = normalize_url(url)
+        key = cache_identity(url)
         source_id = source_id_from_url(url)
         candidates = sorted(
             (job for job in self.jobs.values() if job.status == "done"),
@@ -254,7 +254,13 @@ class JobStore:
             if selected(job.options.get("outputs")) != selected(outputs):
                 continue
             media_id = str((job.result or {}).get("id") or "")
-            same_url = normalize_url(job.url) == key
+            try:
+                stored = cache_identity(job.url)
+            except ValueError:
+                continue
+            if key[1] != stored[1]:
+                continue
+            same_url = stored == key
             if not allows_source_reuse(url, job.url, media_id, same_canonical=same_url):
                 continue
             same_source = bool(
