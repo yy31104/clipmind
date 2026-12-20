@@ -1,38 +1,5 @@
 "use strict";
-// This excerpt mirrors docs/data/real-talk-ui-demo.json. Other speech times
-// use the one-second resolution shown by the recorded interface.
-const sample = [
-  {
-    "at": 714,
-    "kind": "screen",
-    "text": "The Three Ownership Types: Function Calls\nPOWER CYCLES\narg'may be accessed but not modified\nfn _borrow（b： &String）｛•・｝\n3903\nPOWER CYCLES"
-  },
-  {
-    "at": 711,
-    "kind": "speech",
-    "text": "And from these rules, you actually get this motif that gets repeated in Rust,"
-  },
-  {
-    "at": 717,
-    "kind": "speech",
-    "text": "where you have things that are either move, borrow, or mutable borrow."
-  },
-  {
-    "at": 721.76,
-    "kind": "speech",
-    "text": "So in the first function there, A is a string that is moved when you make this function call,"
-  },
-  {
-    "at": 726,
-    "kind": "speech",
-    "text": "which means it's no longer available in the source function."
-  },
-  {
-    "at": 729,
-    "kind": "speech",
-    "text": "B there is borrowed, which means that we now know that no other part of this program during"
-  }
-];
+const sample = xous;
 const $ = id => document.getElementById(id);
 const limit = 100;
 let imageTask = Promise.resolve(), imageToken = 0;

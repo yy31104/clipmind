@@ -76,7 +76,7 @@ function choose(kind) {
   search();
 }
 for (const tab of document.querySelectorAll("[data-filter]")) tab.onclick = () => choose(tab.dataset.filter);
-for (const hint of document.querySelectorAll(".suggestions button")) {
+for (const hint of document.querySelectorAll("#lesson .suggestions button")) {
   hint.onclick = () => {
     $("q").value = hint.textContent;
     choose("all");
@@ -88,7 +88,8 @@ $("q").onkeydown = event => {
   if (event.key === "Enter") $("hits").firstElementChild?.click();
 };
 document.addEventListener("keydown", event => {
-  if (event.key === "/" && event.target !== $("q") && !$("study").open) {
+  if (event.key === "/" && !event.defaultPrevented && event.target !== $("q") && !$("study").open &&
+      (study || $("lesson").contains(event.target))) {
     event.preventDefault();
     $("q").focus();
     $("q").select();
@@ -128,7 +129,7 @@ $("study").onclose = () => {
   taskStatus();
   $("trial").disabled = true;
   $("progress").hidden = false;
-  $("demo").scrollIntoView();
+  $("sample-demo").scrollIntoView();
 };
 $("cancel").onclick = () => { study = null; $("progress").hidden = true; $("trial").disabled = false; };
 $("finish").onclick = () => {

@@ -4,7 +4,7 @@ No independent-user results have been collected for this preview. Browser automa
 
 ## Participant
 
-Open `site/index.html` from a checkout or `index.html` from the extracted [demo bundle](FIRST_VIDEO.md). Choose **Try a usability task**. Read the two prompts and select **Start**. Stop whenever you like. **Finish & save JSON** downloads a summary. **Discard** clears the session. No response goes to a server. Inspect the file before choosing whether to share it.
+Open `site/index.html` from a checkout or `index.html` from the extracted [demo bundle](FIRST_VIDEO.md). Expand **Try a second example** and choose **Try a usability task**. Read the two prompts and select **Start**. Stop whenever you like. **Finish & save JSON** downloads a summary. **Discard** clears the session. No response goes to a server. Inspect the file before choosing whether to share it.
 
 ## Observer
 

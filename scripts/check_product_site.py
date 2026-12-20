@@ -1,9 +1,12 @@
-"""Offline browser checks for the sample lesson and anonymous task export."""
+"""Check the real talk, the scripted lesson, task export and offline reader."""
 import argparse
 import json
 import tempfile
 import zipfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from PIL import Image
 
@@ -44,7 +47,7 @@ def drop(page, archives: list[Path]) -> None:
 def verify_reader(page, out: Path, width: int):
     requests = []
     page.on("request", lambda request: requests.append(request.url))
-    page.get_by_text("Search a real talk", exact=False).click()
+    page.locator("header a[href='reader.html']").click()
     expect(page.locator("#stamp")).to_have_text("Speech · 12:01.76")
     expect(page.locator("#context")).to_contain_text("11:54")
     page.locator("#shot").evaluate("(image) => image.decode()")
@@ -124,11 +127,73 @@ def verify_reader(page, out: Path, width: int):
     assert not [url for url in requests if url.startswith(("http:", "https:"))]
 
 
-def verify(out: Path):
+def verify_talk(page, bundled: bool):
+    panel = page.locator("#demo")
+    hits = panel.locator("#talk-results button")
+    video = panel.locator("#talk-video")
+    query = panel.locator("#talk-query")
+    expect(panel).to_be_visible()
+    expect(panel.locator(".viewer")).to_be_in_viewport()
+    expect(hits).to_have_count(3)
+    expect(hits.first).to_contain_text("_borrow")
+    expect(page.locator("#talk-time")).to_have_text("11:54")
+    page.keyboard.press("/")
+    expect(query).to_be_focused()
+    query.fill("ownership")
+    query.press("Enter")
+    expect(hits).to_have_count(1)
+    expect(hits.first).to_contain_text("Screen")
+    panel.locator('[data-kind="speech"]').click()
+    expect(hits).to_have_count(0)
+    panel.get_by_role("button", name="string that is moved").click()
+    expect(page.locator("#talk-time")).to_have_text("12:01.76")
+    expect(page.locator("#talk-caption")).to_contain_text("string that is moved")
+    expect(hits).to_have_count(1)
+    expect(hits.first).to_contain_text("Speech")
+    if bundled:
+        page.wait_for_function("""() => {
+            const v = document.querySelector("video");
+            return v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - 11.2) < 0.02;
+        }""")
+        assert video.evaluate("v => v.paused && v.videoWidth === 1920 && v.duration > 35")
+        panel.locator("#talk-sound").click()
+        panel.locator("#talk-play").click()
+        page.wait_for_function("() => document.querySelector('video').currentTime > 11.6")
+        panel.locator("#talk-toggle").click()
+        assert video.evaluate("v => v.paused && v.muted")
+        panel.locator("#talk-seek").press("Home")
+        expect(page.locator("#talk-time")).to_have_text("11:50")
+        panel.get_by_role("button", name="ownership", exact=True).click()
+        page.wait_for_function("() => Math.abs(document.querySelector('video').currentTime - 3.44) < 0.02")
+    else:
+        assert video.evaluate("v => !v.currentSrc && v.paused")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def verify_static_host(browser, directory):
+    # SimpleHTTPRequestHandler replies with 200 even for a media range request.
+    # A clock update alone cannot prove that the browser moved to the frame.
+    handler = partial(SimpleHTTPRequestHandler, directory=directory)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        page = browser.new_page(viewport={"width": 1280, "height": 720})
+        try:
+            origin = f"http://127.0.0.1:{server.server_port}/"
+            requests = []
+            page.on("request", lambda r: requests.append(r.url.removeprefix("blob:")))
+            page.goto(origin)
+            verify_talk(page, True)
+            assert all(url.startswith(origin) for url in requests), requests
+        finally:
+            page.close()
+            server.shutdown()
+
+
+def verify(out: Path, source: Path | None = None):
     out.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as work, sync_playwright() as pw:
         demo = Path(work) / "demo.zip"
-        build(demo)
+        build(demo, source=source)
         with zipfile.ZipFile(demo) as z:
             z.extractall(work)
         for width in (1440, 980, 390, 320):
@@ -136,10 +201,16 @@ def verify(out: Path):
             page = browser.new_page(viewport={"width": width, "height": 940}, offline=True)
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            start = (Path(work) / "index.html" if width in (1440, 320)
+            remote = []
+            page.on("request", lambda r: remote.append(r.url) if r.url.startswith(("http:", "https:")) else None)
+            start = (Path(work) / "index.html" if source or width in (1440, 320)
                      else Path(__file__).resolve().parents[1] / "site/index.html")
             page.goto(start.as_uri())
+            page.locator("#talk-still").evaluate("img => img.decode()")
             page.screenshot(path=out / f"demo-{width}.png")
+            verify_talk(page, bool(source))
+            assert not remote, remote
+            page.locator("#lesson summary").click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             expect(page.locator("#hits button")).to_have_count(2)
             page.locator("#hits button").first.click()
@@ -170,6 +241,8 @@ def verify(out: Path):
                 print(f"{width}px: {errors=}, notice={page.locator('#notice').text_content()!r}", flush=True)
                 raise
             assert not errors, errors
+            if source and width == 1440:
+                verify_static_host(browser, work)
             print(f"{browser.version} / {width}px passed")
             browser.close()
 
@@ -177,4 +250,6 @@ def verify(out: Path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    verify(parser.parse_args().out)
+    parser.add_argument("--xous-source", type=Path, help="Also test playback of the local excerpt")
+    args = parser.parse_args()
+    verify(args.out, args.xous_source)

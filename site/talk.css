@@ -1,0 +1,135 @@
+/* The excerpt clock stays in the original talk's time base. */
+.home .intro { margin:clamp(32px,3.8vw,46px) 0 32px }
+.home h1 { font-size:clamp(44px,5.75vw,76px) }
+#demo .viewer { display:flex; flex-direction:column }
+#demo .tiny { min-height:24px; height:auto; gap:5px }
+.muted { color:#91a499; font-weight:400; margin:0 3px }
+#talk-results { display:grid; overflow:auto; max-height:262px; padding:9px 3px; margin:0 -3px; color:var(--dim); font-size:14px; gap:3px }
+#talk-results button {
+  display:grid; grid-template-columns:46px 1fr; width:100%; text-align:left;
+  padding:11px 12px; border-radius:10px; column-gap:12px; align-items:baseline;
+  color:var(--ink); line-height:1.42; font-size:14px
+}
+#talk-results button:hover { text-decoration:none; background:#f3f7f1 }
+#talk-results button:focus-visible { outline-offset:-2px }
+#talk-results time { padding-top:1px; font-size:13px; font-variant-numeric:tabular-nums }
+#talk-results small { grid-column:1; grid-row:2; font-size:11px; line-height:1.4 }
+#talk-results button span { grid-row:1 / 3; grid-column:2; margin:auto 0; overflow-wrap:anywhere; text-wrap:pretty }
+#talk-results [aria-pressed=true] { background:#e8f4e3; color:#103e29 }
+#talk-results [aria-pressed=true] time { color:#0a5839; font-weight:700 }
+#talk-results [aria-pressed=true] small { color:#316247 }
+#talk-results mark { border-radius:2px; background:#ffe9a7 }
+#talk-player { overflow:hidden; background:#121917; color:#fff }
+.film { position:relative; aspect-ratio:16 / 9; overflow:hidden; background:#161713 }
+.film video,.talk-still,#talk-toggle { display:block; position:absolute; width:100%; height:100%; inset:0 }
+.talk-still { pointer-events:none; overflow:hidden }
+.talk-still img { position:absolute; top:-59%; left:-22%; width:210%; height:auto }
+#talk-player[data-clip]:not([data-clip=""]) .talk-still img { inset:0; width:100% }
+.ready .talk-still,.before-slide .talk-still { visibility:hidden }
+.before-slide:not(.ready) .film::before { content:"Before the code slide"; position:absolute; top:40%; width:100%; text-align:center; font-size:14px }
+#talk-toggle span {
+  position:absolute; left:15px; bottom:13px; display:flex; gap:9px; align-items:center;
+  padding:8px 13px; background:#0a241de8; border:1px solid #ffffff50; border-radius:23px;
+  color:white; font-size:13px; font-weight:550
+}
+#talk-toggle span::before { content:""; border-left:9px solid var(--mint); border-block:5px solid transparent }
+#talk-toggle span::after { content:"Play excerpt" }
+#talk-player[data-clip=""] #talk-toggle span::after { content:"Play from CCC ↗" }
+#talk-toggle:hover span { background:var(--green) }
+.playing #talk-toggle span { display:none }
+#talk-toggle:focus-visible { outline-offset:-3px; outline-color:var(--mint) }
+#talk-player .controls { gap:10px; padding:4px 11px; background:#142821; font-variant-numeric:tabular-nums }
+#talk-player .controls button { height:40px; width:34px; display:grid; place-items:center; flex-shrink:0; border-radius:7px }
+#talk-player .controls button:hover { background:#ffffff1a }
+#talk-player .controls :focus-visible { outline-color:var(--mint); outline-offset:0 }
+#talk-seek {
+  margin:0 4px; appearance:none; cursor:pointer; min-width:0; flex:1; height:36px;
+  background:linear-gradient(to right,#c0efaa var(--at,0%),#617369 var(--at,0%)) 0 50% / 100% 4px no-repeat;
+  accent-color:var(--mint)
+}
+#talk-seek::-webkit-slider-thumb { appearance:none; width:13px; height:13px; background:var(--mint); border-radius:50% }
+#talk-seek::-moz-range-thumb { width:13px; height:13px; background:var(--mint); border:0; border-radius:50% }
+#demo .caption { align-items:baseline; margin-top:14px; min-height:2.9em; text-wrap:pretty }
+.clip-status { color:var(--dim); margin:12px 0 0; font-size:13px }
+.credit { display:flex; justify-content:space-between; gap:4px 20px; flex-wrap:wrap; margin:15px 3px 0; font-size:13px; color:var(--dim) }
+.credit a:hover,summary:hover { color:var(--green) }
+#lesson { margin-top:34px; border-block:1px solid var(--rule) }
+#lesson summary { padding:18px 4px; cursor:pointer; font-size:16px; font-weight:600 }
+#lesson summary span { color:var(--dim); font-size:14px; font-weight:400; margin-left:14px }
+#lesson .desk { box-shadow:none; border-radius:14px }
+#lesson .footnote { margin-bottom:22px }
+#lesson[open] { padding-bottom:8px }
+#lesson + .guide { margin:64px 0 80px }
+@media (min-width:981px) and (max-width:1120px) {
+  .home .intro { gap:25px; grid-template-columns:1.25fr 1fr }
+  .home .find,.home .viewer { padding:20px }
+  .home .subtle { margin-left:10px }
+}
+@media (max-width:980px) {
+  .home .intro { margin:32px 0 28px }
+  #talk-results button { padding:9px 8px; gap:1px 5px }
+  #talk-results { max-height:228px }
+  #talk-player .controls { gap:7px; padding-inline:6px }
+}
+@media (min-width:781px) and (max-height:855px) {
+  .home { max-width:clamp(960px,153vh,1216px) }
+  .home header { height:64px }
+  .home .intro { margin:24px 0; gap:26px; grid-template-columns:1.35fr 1fr }
+  .home h1 { font-size:clamp(42px,min(5.25vw,7.7vh),64px) }
+  .home .eyebrow { margin-bottom:11px }
+  .home .pitch p { font-size:15px; margin-bottom:12px; line-height:1.45 }
+  .home .pitch { padding:0 }
+  .home .cta { padding:10px 16px; font-size:14px }
+  #demo .find,#demo .viewer { padding:16px 21px 12px }
+  #demo .tiny { margin-bottom:11px }
+  #demo .caption { margin-top:10px }
+  #demo .suggestions { padding:12px 0 }
+  #talk-results button { padding:9px 10px }
+}
+@media (min-width:781px) and (max-width:980px) and (max-height:855px) {
+  .home .intro { grid-template-columns:1.2fr 1fr }
+  .home .subtle { display:inline-block; margin:0 0 0 6px; font-size:13px }
+  .home .cta { padding:10px 12px; gap:9px }
+  #demo .find,#demo .viewer { padding-inline:16px }
+}
+@media (max-width:780px) {
+  #demo .viewer { grid-row:1; border:0; border-bottom:1px solid var(--rule) }
+  #demo .caption { font-size:13px; margin-top:10px }
+  #demo .viewer { padding-bottom:12px }
+  .home .intro { margin:24px 3px 22px; gap:13px }
+  .home .pitch { padding:0 }
+  .home .pitch p { max-width:56ch; margin-bottom:12px }
+  .home h1 { font-size:clamp(36px,10.3vw,54px) }
+  .home .eyebrow { margin-bottom:10px }
+  .home .subtle { margin:0 0 0 5px; padding-left:6px }
+  #lesson summary span { display:block; margin:4px 0 0 17px }
+  #lesson + .guide { margin:42px 0 }
+}
+@media (max-width:540px) {
+  #talk-toggle span { font-size:12px; left:8px; bottom:7px; padding:4px 10px }
+  .home .tiny { font-size:14px; margin-bottom:9px }
+  .home header { height:60px }
+  .home .pitch p { font-size:15px; line-height:1.45 }
+  .home .desk { border-radius:16px }
+  #demo .viewer { padding:12px 12px 6px }
+  #demo .find { padding:12px }
+  #demo .tiny button { font-size:12px; min-height:32px }
+  #demo .bar { height:44px }
+  #demo .caption { min-height:4.2em; gap:9px }
+  #demo .filters { gap:17px }
+  #demo .suggestions { gap:5px }
+  #demo .suggestions button { padding:6px 9px }
+  #talk-results { max-height:245px }
+  #talk-player .controls { padding:1px 3px; gap:4px; font-size:11px }
+  #talk-seek { height:40px }
+  .credit { font-size:12px }
+  #lesson { margin-top:22px }
+}
+@media (max-width:370px) {
+  .home .cta { padding:9px 12px; gap:5px }
+  .home .subtle { font-size:13px }
+  .home .tiny,.home .tiny button { font-size:12px }
+  #talk-player .controls button { width:29px }
+  #demo .suggestions button { font-size:11px; padding:5px 7px }
+  #demo .caption { min-height:5.6em }
+}

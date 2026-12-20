@@ -7,7 +7,7 @@ ClipMind finds the moment a word was spoken or appeared on screen. It transcribe
 
 Open a local file or a supported video link in the web app. Search for a phrase, inspect the matching frame and jump to the timestamp. Python, CLI, REST and MCP clients can query the same index.
 
-[Try the offline demo](site/index.html) · [First video](docs/FIRST_VIDEO.md) · [Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
+[Try the Xous demo](site/index.html) · [First video](docs/FIRST_VIDEO.md) · [Run locally](#run-locally) · [Measured quality](docs/SCREEN_QUALITY.md) · [MCP demo](docs/REAL_TALK_DEMO.md#a-real-agent-used-the-mcp-tools) · [Docs](#docs)
 
 ![Search a real Xous talk and jump to the corresponding code slide](docs/images/real-talk-search.gif)
 
@@ -19,7 +19,7 @@ All retained frames stay available, and search still uses their recognized text.
 
 ## Try the preview
 
-From a checkout, open [site/index.html](site/index.html) in a browser and search for `retry_limit`. Compare 00:04 with 00:36. The [offline reader](site/reader.html) opens a real conference excerpt or a saved ClipMind ZIP. Both work without a running service. To share the static files, run `python scripts/build_offline_demo.py` and unzip `dist/ClipMind-offline-demo.zip`.
+Open [site/index.html](site/index.html) in a local checkout. Search `borrow` in the Xous talk, then switch between **Screen** and **Speech**. The first result points to code at 11:54. The speaker explains it a few seconds later. Search works offline. Press Play to stream from CCC, or [build a self-contained copy](docs/FIRST_VIDEO.md#build-the-static-demo) with a 36-second clip. The [offline reader](site/reader.html) also opens a saved ClipMind ZIP.
 
 In the [source build](docs/FIRST_VIDEO.md), paste several links and drop files into the same batch. Choose speech, screen text, quick frames or all three. Process one recording at a time and discard upload copies to save disk space. Save transcripts as TXT, SRT or WebVTT and export search results to Obsidian, Anki or JSON. These controls are newer than v1.6.2.
 

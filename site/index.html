@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' https: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Search the words people say and the code they show. Try a local ClipMind search in your browser.">
   <title>ClipMind · Search inside videos</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="talk.css">
+  <script defer src="xous.js"></script>
   <script defer src="demo.js"></script>
+  <script defer src="talk.js"></script>
 </head>
-<body>
+<body class="home">
 <noscript>The demo needs JavaScript. You can still read the installation steps below.</noscript>
 <header>
   <a class="wordmark" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ClipMind</a>
@@ -22,12 +26,63 @@
       <h1>Find the moment<br>the captions <em>missed.</em></h1>
     </div>
     <div class="pitch">
-      <p>Search speech, slides and code together. Open the frame where a value changed, even if nobody said it aloud.</p>
+      <p>Search speech, slides and code together. Try the Xous talk here, then run ClipMind locally for your own videos.</p>
       <a class="cta" href="#start">Get ClipMind <span>↓</span></a>
-      <a class="subtle" href="reader.html">Search a real talk →</a>
+      <a class="subtle" href="reader.html">Open a ClipMind ZIP →</a>
     </div>
   </section>
-  <section class="desk" id="demo" aria-label="Interactive example">
+  <section class="desk" id="demo" aria-label="Search a real Xous talk excerpt">
+    <div class="find">
+      <div class="tiny"><label for="talk-query">Find a moment</label><span class="pill">39C3 · Xous</span></div>
+      <div class="bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="talk-query" type="search" value="borrow" placeholder="Search words or code" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-controls="talk-results">
+        <kbd>/</kbd>
+      </div>
+      <div class="suggestions" aria-label="Example searches">
+        <button>ownership</button><button>string that is moved</button><button>borrow</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter talk results">
+        <button data-kind="all" aria-pressed="true">All</button>
+        <button data-kind="screen" aria-pressed="false">Screen</button>
+        <button data-kind="speech" aria-pressed="false">Speech</button>
+        <output id="talk-count" aria-live="polite"></output>
+      </div>
+      <div id="talk-results" aria-label="Matching moments"></div>
+    </div>
+    <div class="viewer">
+      <div class="tiny"><span>Xous <span class="muted">/</span> Rust ownership</span><button id="talk-copy">Copy timestamp</button></div>
+      <div class="player" id="talk-player" data-clip="" data-online="https://cdn.media.ccc.de/congress/2025/h264-hd/39c3-1317-eng-Xous_A_Pure-Rust_Rethink_of_the_Embedded_Operating_System.mp4">
+        <div class="film">
+          <video id="talk-video" aria-label="Xous, an excerpt from 39C3" playsinline preload="none" aria-describedby="talk-caption"></video>
+          <div class="talk-still"><img id="talk-still" alt="The Three Ownership Types slide showing Rust function calls" src="../docs/images/real-talk-search.png"></div>
+          <button id="talk-toggle" aria-label="Play lecture excerpt"><span></span></button>
+        </div>
+        <div class="controls">
+          <button id="talk-play" aria-label="Play lecture excerpt">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2v16l13-8z"/></svg>
+          </button>
+          <span id="talk-time">11:54</span>
+          <input id="talk-seek" aria-label="Seek in the original talk" type="range" min="710.56" max="746.24" step="0.01" value="714">
+          <span>12:26</span>
+          <button id="talk-sound" aria-label="Mute">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15.5 9a4 4 0 0 1 0 6M18.5 5.5a9 9 0 0 1 0 13"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="clip-status" id="talk-status" role="status" hidden></p>
+      <div class="caption"><span>Speech</span><p id="talk-caption"></p></div>
+    </div>
+  </section>
+  <div class="credit">
+    <span>Excerpt from <a href="https://media.ccc.de/v/39c3-xous-a-pure-rust-rethink-of-the-embedded-operating-system">Xous</a> by bunnie and Sean “xobs” Cross · CCC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span id="talk-source">Search offline · Play from CCC</span>
+  </div>
+  <details id="lesson">
+    <summary>Try a second example <span>Scripted lesson · Finding a changed value</span></summary>
+  <section class="desk" id="sample-demo" aria-label="Scripted example">
     <div class="find">
       <div class="tiny"><span>Try a search</span><span class="pill">Sample lesson</span></div>
       <label class="bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -61,14 +116,15 @@
     </div>
   </section>
   <div class="footnote"><span>Scripted, silent sample · No uploads or analytics</span><button id="trial">Try a usability task ↗</button></div>
+  </details>
   <section class="guide" id="start">
     <div><p class="eyebrow">Run it locally</p><h2>Your recordings,<br>your library.</h2>
-      <p>Start the stable release with Docker. The first run downloads the image and model weights. Choose a video you can use and open the local address.</p>
+      <p>Start Docker, copy the command into a terminal and leave it running. The first run downloads the app. Speech recognition downloads its model on first use.</p>
     </div>
     <div class="steps">
       <div class="tiny"><span>Docker · stable v1.6.2</span><button id="copy-install">Copy command</button></div>
       <code id="command">docker run --rm -p 127.0.0.1:8420:8420 -v clipmind-data:/data ghcr.io/yy31104/clipmind:v1.6.2</code>
-      <p>Open <a href="http://127.0.0.1:8420">127.0.0.1:8420</a> and search your Library after extraction.</p>
+      <p>Open <a href="http://127.0.0.1:8420">127.0.0.1:8420</a> to add a recording. Search your Library when it finishes.</p>
       <a href="https://github.com/yy31104/clipmind/blob/main/docs/INSTALL.md">Native CLI setup ↗</a>
     </div>
   </section>

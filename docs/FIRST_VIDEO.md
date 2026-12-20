@@ -1,10 +1,37 @@
 # From a video to a timestamp
 
-**No install:** open [the interactive sample](../site/index.html) from a local checkout in a browser. It works offline. On GitHub, download the source first. The example uses a scripted lesson with a silent, interactive timeline.
+Open [the demo](../site/index.html) from a local checkout. You can search the
+indexed excerpt without installing ClipMind. The source checkout contacts the
+conference media host only when you press Play.
 
-1. Search for `retry_limit` and choose the second result. The value changes from 1 at 00:04 to 5 at 00:36.
-2. Select **Speech**. There are no spoken matches for that field name.
-3. Search for `drain` and press Enter. The speech cue starts at 00:27. Use **Copy timestamp** to keep the context.
+1. Search for `borrow` and select **Screen**. The code at 11:54 shows a Rust function.
+2. Select **Speech** to hear how the speaker describes borrowing. Choose a result, then press Play.
+3. Search for `a string that is moved` and press Enter. **Copy timestamp** copies the line at 12:01.76 with the source link.
+
+The clock uses the original recording. [The talk and its license](REAL_TALK_DEMO.md)
+cover the excerpt, transcription and slide. The second example, under **Try a
+second example**, is a scripted, silent lesson. Search for `retry_limit` to
+compare 00:04 with 00:36.
+
+## Build the static demo
+
+For offline playback, use Python 3.11 or later, curl and FFmpeg. From the repository root run
+
+```sh
+python scripts/build_offline_demo.py --fetch-xous --site-dir dist/website
+```
+
+This downloads the [346 MiB source](https://github.com/yy31104/clipmind/releases/download/v1.4.0/clipmind-v1.4.0-xous-input.mp4)
+to a temporary folder, checks its SHA-256 and copies about 36 seconds of video
+and audio without re-encoding. If you have the same file, replace `--fetch-xous`
+with `--xous-source path/to/recording.mp4`. Omit both flags for a smaller demo
+that streams on demand.
+
+Open `index.html` inside the extracted `dist/ClipMind-offline-demo.zip`, or serve
+only the contents of `dist/website` on a static host. Use an empty output folder.
+The static site includes a precomputed example and a browser-only reader.
+It needs no database, keys or server functions. Index your own recordings
+in the local app.
 
 ## Open a real talk or your own Evidence Pack
 
@@ -29,7 +56,7 @@ Open [the Inbox](http://127.0.0.1:8420). Paste one public media link per line an
 | --- | --- | --- |
 | Everything | Speech, full screen analysis, OCR, selected previews | Lectures and walkthroughs |
 | Transcript only | Speech with timestamps. Requests audio first where available | Podcasts, interviews and audio files |
-| Quick frames | One lower-resolution video pass. At most 24 frames, no speech or OCR | Checking which recording to keep |
+| Quick frames | One lower-resolution pass that keeps distinct frames up to a duration-based limit. No speech or OCR | Checking which recording to keep |
 | Screen text only | Full screen analysis and OCR with the corresponding source images, no speech or separate preview | Slides and code |
 
 Combine checkboxes to suit the job. At least one must stay checked. A compact frame pass can miss short changes. Keep on-screen text enabled for the full frame path. Selecting everything still keeps all deduplicated states. The app can reuse a previous result with the same source and selection. Reprocess keeps the original selection.
@@ -40,9 +67,20 @@ For files, check **Discard upload copies after processing** to avoid keeping a s
 
 Choose **Extract**. Files transfer one at a time to the local service. A failed transfer stays in the file list. For audio files choose **Transcript only**.
 
+**Quick frames** keeps every distinct image up to a budget of six per minute,
+rounded up, between 24 and 720. A 16-minute lecture has room for 96 images.
+[See what it missed](PRODUCT_MEASUREMENTS.md#quick-frames-on-a-16-minute-talk).
+Turn on **Screen text** for smaller changes or searchable slides.
+
 For a small public example, try [MDN’s flower clip](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4) and [OJjnr’s elephant video on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elephant.webm) with **Quick frames**. Paste the actual link addresses on separate lines. The [live checks](PRODUCT_MEASUREMENTS.md#public-links) include a page that did not work. Set `CLIPMIND_COOKIE_SOURCES=-` before starting the server to try these without browser cookies.
 
-YouTube, Douyin and local files have dedicated adapters. Other HTTP(S) links use yt-dlp. A site can require a login or refuse access. Playlists and live streams are outside this workflow. [Sources](PLATFORMS.md) · [Cookies and privacy](PRIVACY.md)
+YouTube, Douyin and local files have dedicated adapters. Other HTTP(S) links use yt-dlp. A site can require a login or refuse access. Playlists and live streams are outside this workflow.
+
+If a site asks you to sign in, check access in the browser you configured for
+ClipMind. For a regional block, choose a version available in your region.
+For a removed video, ask the publisher for a replacement. Some sites give
+the same reply for a deleted video and a regional block. ClipMind shows both
+possibilities in that case. [Sources](PLATFORMS.md) · [Cookies and privacy](PRIVACY.md)
 
 ## Search and take notes
 
