@@ -36,6 +36,32 @@ def search(root: Path) -> dict:
                 warm_p95_ms=sorted(times[1:])[28], trace_ms=times, sha256=hashes.pop())
 
 
+def listing() -> dict:
+    """Compare serialization of completed library cards and the full API response."""
+    import tracemalloc
+    from clipmind.jobs import Job
+
+    jobs = []
+    for i in range(24):
+        frames = [{"file": f"visual_states/all/{k}.jpg", "timestamp": k, "text": "Queue state " * 16}
+                  for k in range(400)]
+        jobs.append(Job(id=f"job-{i}", url="local", title="Example", status="done",
+                        result={"visual_states": frames, "visual_preview": frames[::10]}))
+    report = {}
+    for summary in [False, True]:
+        tracemalloc.start()
+        start = time.perf_counter()
+        payload = json.dumps([job.public(summary=summary) for job in jobs]).encode()
+        elapsed = time.perf_counter() - start
+        peak = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+        report["summary" if summary else "full"] = {
+            "bytes": len(payload), "serialization_peak_bytes": peak,
+            "elapsed_ms_with_tracing": round(elapsed * 1000, 3),
+        }
+    return report
+
+
 def extract(root: Path, source: Path, outputs: list[str] | None) -> dict:
     import resource
     import sys
@@ -55,9 +81,13 @@ def extract(root: Path, source: Path, outputs: list[str] | None) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path)
+    parser.add_argument("--listing", action="store_true")
     parser.add_argument("--output", choices=["frames", "ocr", "speech"], action="append")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)
-        result = extract(path, args.video, args.output) if args.video else search(path)
+        if args.listing:
+            result = listing()
+        else:
+            result = extract(path, args.video, args.output) if args.video else search(path)
         print(json.dumps(result, indent=2))

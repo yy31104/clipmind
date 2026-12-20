@@ -22,12 +22,13 @@ from .sources import supported_sources
 
 
 async def main(
-    text: str,
+    text: str | list[str],
     *,
     reprocess: bool = False,
     force: bool = False,
     json_output: bool = False,
     outputs: list[str] | None = None,
+    serial: bool = False,
 ) -> int:
     """Analyze sources and stream durable job progress to stdout."""
     urls = extract_sources(text)
@@ -52,17 +53,14 @@ async def main(
         job = store.submit(
             url,
             guess_title(text, url) or url,
-            options={"force": force, "outputs": list(selected(outputs))},
+            options={"force": force, "outputs": list(selected(outputs)), "serial": serial},
         )
         labels[job.id] = f"[{index}]"
         pending.add(job.id)
 
     try:
-        while pending:
-            event = await queue.get()
-            job_id = event.get("id")
-            if job_id not in pending:
-                continue
+        async for event in store.pending_events(queue, pending):
+            job_id = event["id"]
             label = labels[job_id]
             if json_output:
                 print(json.dumps(event, ensure_ascii=False), flush=True)
@@ -134,6 +132,7 @@ def _parser() -> argparse.ArgumentParser:
     analyze.add_argument("text", nargs="*")
     analyze.add_argument("--output", dest="outputs", choices=ALL, action="append",
                          help="select one or more outputs (repeat flag, default: all)")
+    analyze.add_argument("--serial", action="store_true", help="process one recording at a time")
     analyze.add_argument("--reprocess", action="store_true")
     analyze.add_argument("--force", action="store_true", help="process the complete source despite a cost refusal")
     analyze.add_argument("--json", action="store_true", dest="json_output")
@@ -201,12 +200,13 @@ def entrypoint(argv: list[str] | None = None) -> int:
     library = PackLibrary()
     try:
         if args.command == "analyze":
-            source = " ".join(args.text) or sys.stdin.read()
+            source = args.text or sys.stdin.read()
             return asyncio.run(
                 main(
                     source,
                     reprocess=args.reprocess,
                     outputs=args.outputs,
+                    serial=args.serial,
                     force=args.force,
                     json_output=args.json_output,
                 )

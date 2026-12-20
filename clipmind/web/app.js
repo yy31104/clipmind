@@ -344,15 +344,16 @@ function jobCard(job) {
 
 function libraryCard(group) {
   const [current, ...superseded] = group;
-  const modern = Array.isArray(current.result?.visual_preview);
-  const frames = modern ? current.result.visual_preview : (current.result?.keyframes || []);
+  const modern = current.result?.modern_frames ?? Array.isArray(current.result?.visual_preview);
+  const frames = (modern ? current.result.visual_preview : current.result?.keyframes) || [];
   const coverFrames = frames.length ? frames : (current.result?.visual_states || []);
-  const cover = coverFrames.length
-    ? `<img class="thumb" loading="lazy" src="${frameUrl(current.id, coverFrames[Math.floor(coverFrames.length / 2)], modern, frames.length ? null : "visual_states/all")}" alt="">`
+  const thumbnail = current.result?.cover ? {file: current.result.cover} : coverFrames[Math.floor(coverFrames.length / 2)];
+  const cover = thumbnail
+    ? `<img class="thumb" loading="lazy" src="${frameUrl(current.id, thumbnail, modern)}" alt="">`
     : `<div class="thumb empty-thumb">${esc((current.result?.platform || "video").toUpperCase())}</div>`;
   const metadata = [
     clock(current.result?.duration || 0),
-    current.options?.outputs?.length < 3 ? current.options.outputs.join(" + ") : `Preview frames: ${frames.length}`,
+    current.options?.outputs?.length < 3 ? current.options.outputs.map(k => ({speech:"Speech", frames:"Frames", ocr:"OCR"})[k]).join(" + ") : `Preview frames: ${current.result?.preview_frame_count ?? frames.length}`,
     dateLabel(current.finished_at || current.created_at),
   ].filter(Boolean).join(" / ");
   return `<article class="pack-entry"><button class="card" data-open="${current.id}">
@@ -456,13 +457,15 @@ function openFrameContext(at, returnRow = null) {
   $("frame-dialog-time").textContent = label;
   $("frame-dialog-image").src = frameUrl(detail.job.id, item, detail.modernFrames, collection);
   $("frame-dialog-image").alt = `Frame at ${label}`;
-  $("frame-dialog-ocr").innerHTML = item.text
+  const complete = detail.job.result?.evidence_pack?.completeness || {};
+  $("frame-dialog-ocr").innerHTML = complete.ocr === "skipped" ? `<p class="hint">Screen text was not requested.</p>` : item.text
     ? `<p class="frame-dialog-text">${esc(item.text)}</p>`
     : `<p class="hint">No text was recognized in this frame.</p>`;
   const speech = nearbySpeech(detail.job.transcript || [], at);
   const current = speech.findIndex((segment) =>
     Number(segment.start) <= at && at <= Number(segment.end ?? segment.start));
-  $("frame-dialog-speech").innerHTML = speech.length
+  $("frame-dialog-transcript").hidden = !detail.job.transcript?.length;
+  $("frame-dialog-speech").innerHTML = complete.transcript === "skipped" ? `<p class="hint">Transcript was not requested.</p>` : speech.length
     ? speech.map((segment, index) => `<div class="line${index === current ? " current" : ""}"><span class="ts">${clock(segment.start)}</span><span>${esc(segment.text)}</span></div>`).join("")
     : `<p class="hint">No speech within ${SPEECH_WINDOW_SECONDS} seconds of this frame.</p>`;
   const dialog = $("frame-dialog");
@@ -497,13 +500,14 @@ function renderDetailFrames() {
   const frames = view === "all" ? detail.states : view === "changes" ? changes : detail.frames;
   const collection = view === "all" || view === "changes" ? "visual_states/all" : null;
   const labels = { all: "all frames", changes: "information changes" };
+  const toggleAll = detail.states.length && (view !== "all" || detail.frames.length);
   const description = detail.states.length
     ? `Showing ${labels[view] || "selected frames"} (${frames.length}).`
     : "This pack has no separate list of all frames.";
   $("pane-frames").innerHTML = `<div class="frames-toolbar"><span>${description}</span>
     <div class="frames-options">
       ${hasClassification ? `<button class="secondary compact" id="toggle-information-frames" aria-pressed="${view === "changes"}">Information changes (${changes.length})</button>` : ""}
-      ${detail.states.length ? `<button class="secondary compact" id="toggle-all-frames">${view === "all" ? "Selected frames only" : `View all frames (${detail.states.length})`}</button>` : ""}
+      ${toggleAll ? `<button class="secondary compact" id="toggle-all-frames">${view === "all" ? "Selected frames only" : `View all frames (${detail.states.length})`}</button>` : ""}
     </div></div>`
     + (frames.map((frame) => `
     <article class="frame" data-at="${Number(frame.timestamp) || 0}">
@@ -515,7 +519,7 @@ function renderDetailFrames() {
     </article>`).join("") || (view === "changes"
       ? `<p class="hint">No information changes identified.</p>`
       : `<p class="hint">No charts, code, or document screenshots selected. Read the transcript for speech; all sampled frames remain available.</p>`));
-  if (detail.states.length) {
+  if (toggleAll) {
     $("toggle-all-frames").onclick = () => {
       detail.frameView = view === "all" ? "selected" : "all";
       renderDetailFrames();
@@ -523,7 +527,7 @@ function renderDetailFrames() {
   }
   if (hasClassification) {
     $("toggle-information-frames").onclick = () => {
-      detail.frameView = view === "changes" ? "selected" : "changes";
+      detail.frameView = view === "changes" ? (detail.frames.length ? "selected" : "all") : "changes";
       renderDetailFrames();
     };
   }
@@ -567,20 +571,31 @@ async function openDetail(id, focus = null) {
     const ocrWarning = complete.ocr && complete.ocr !== "complete" && complete.ocr !== "skipped"
       ? `<aside class="quality-warning"><strong>Some on-screen text was not recognized</strong><p>All screenshots are retained, but search, notes, and selected frames may miss text. Restart with the latest version, then reprocess, or use the local OCR repair tool to recognize existing screenshots again.</p></aside>`
       : "";
-    $("pane-summary").innerHTML = `${ocrWarning}<p class="summary-lead">Saved ${(job.transcript || []).length} speech segments, ${state.detail.states.length || frames.length} full frames, and ${frames.length} selected previews. Open a screenshot to see on-screen text and nearby speech together.</p>
+    const noImages = complete.visual_states === "skipped";
+    const quick = complete.visual_states === "compact";
+    const noSpeech = complete.transcript === "skipped";
+    const description = [
+      noSpeech ? "" : `${(job.transcript || []).length} speech segments`,
+      noImages ? "" : `${state.detail.states.length || frames.length} ${quick ? "quick frames" : "retained frames"}`,
+      quick || noImages ? "" : `${frames.length} selected previews`,
+    ].filter(Boolean).join(" · ");
+    const hint = quick ? "Quick frames use a lower sample rate. Short changes may be missing."
+      : noImages ? "Transcript only. No frames were captured."
+      : "Open Frames to check the original images. Compact exports may omit screenshots.";
+    $("pane-summary").innerHTML = `${ocrWarning}<p class="summary-lead">${description}</p>
     <div class="actions">
-      <button class="primary action" id="copy-transcript">Copy full transcript</button>
+      <button class="primary action" id="copy-transcript" ${noSpeech ? "hidden" : ""}>Copy full transcript</button>
       <a class="secondary action" href="/api/jobs/${job.id}/evidence.md" download>Export notes (Markdown)</a>
-      <a class="primary action" href="/api/jobs/${job.id}/evidence.zip?profile=compact" download>Download compact pack (selected screenshots)</a>
+      <a class="primary action" href="/api/jobs/${job.id}/evidence.zip?profile=${noImages || quick ? "full" : "compact"}" download>${noImages ? "Download transcript pack" : quick ? "Download quick frames (ZIP)" : "Download compact pack (selected screenshots)"}</a>
       ${sourceUrl ? `<a class="secondary action" href="${esc(sourceUrl)}" target="_blank" rel="noopener">Open source video</a>` : ""}
     </div>
     <div class="actions quiet-actions">
-      <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=text" download>Download text-only pack</a>
-      <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=full" download>Download full pack (all screenshots)</a>
+      <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=text" ${noImages || (quick && noSpeech) ? "hidden" : ""} download>Download text-only pack</a>
+      <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=full" ${quick || noImages ? "hidden" : ""} download>Download full pack (all screenshots)</a>
       <button class="secondary action" id="reprocess">Reprocess</button>
       <button class="secondary action" id="send-kb" ${state.kbInbox ? "" : "hidden"}>Send to knowledge base</button>
     </div>
-    <p class="hint">Compact packs keep speech as text and include screenshots for charts, code, documents, and other visual content. Full packs retain all sampled frames.</p>
+    <p class="hint">${hint}</p>
     <p id="handoff-status" class="hint"></p>
     <details class="developer">
       <summary>Developer details</summary>
@@ -610,6 +625,11 @@ async function openDetail(id, focus = null) {
       + `<a class="secondary action" href="/api/jobs/${job.id}/note.md" download>Download legacy Markdown</a>`;
   }
 
+  const completeness = metadata.evidence_pack?.completeness || {};
+  for (const tab of document.querySelectorAll("[data-tab]")) {
+    tab.hidden = (tab.dataset.tab === "frames" && completeness.visual_states === "skipped")
+      || (tab.dataset.tab === "transcript" && completeness.transcript === "skipped");
+  }
   renderDetailFrames();
 
   $("pane-transcript").innerHTML = (job.transcript || []).length
@@ -617,7 +637,7 @@ async function openDetail(id, focus = null) {
     : metadata.evidence_pack?.completeness?.transcript === "skipped" ? `<p class="hint">Transcript was not requested.</p>`
     : `<p class="hint">This media has no speech to transcribe.${metadata.asr_error ? esc(` (${metadata.asr_error})`) : ""}</p>`;
 
-  $("pane-timeline").innerHTML = timeline(job, frames, modernFrames);
+  $("pane-timeline").innerHTML = timeline(job, frames.length ? frames : state.detail.states, modernFrames);
   for (const element of document.querySelectorAll("#pane-timeline [data-context-at]")) {
     element.onclick = () => openFrameContext(Number(element.dataset.contextAt));
   }
@@ -713,6 +733,13 @@ function selectTab(name) {
 }
 
 function show(view) {
+  if (state.view === "detail" && view !== "detail") {
+    state.current = state.detail = null;
+    for (const pane of document.querySelectorAll(".pane")) pane.innerHTML = "";
+    $("frame-dialog-image").removeAttribute("src");
+    $("frame-dialog-transcript").onclick = null;
+    $("frame-dialog-speech").innerHTML = $("frame-dialog-ocr").innerHTML = "";
+  }
   state.view = view;
   $("view-home").hidden = view !== "home";
   $("view-settings").hidden = view !== "settings";
@@ -766,11 +793,12 @@ function showError(message) {
 
 let batchFiles = [];
 let busy = false;
-const choices = () => [...document.querySelectorAll("#outputs input:checked")].map((x) => x.value);
+const choices = () => [...document.querySelectorAll("#outputs .choices input:checked")].map((x) => x.value);
 
 function refreshBatch() {
   const links = [...new Set($("input").value.match(/https?:\/\/[^\s<>"'，。；！？、（）【】]+/gi) || [])];
   const count = links.length + batchFiles.length;
+  $("serial-option").hidden = count < 2;
   const outputs = choices();
   const hosts = new Map();
   for (const link of links) {
@@ -808,6 +836,7 @@ function stageFiles(files) {
 async function analyze() {
   const text = $("input").value.trim();
   const outputs = choices();
+  const serial = !$("serial-option").hidden && $("serial").checked;
   if (busy || !outputs.length || (!text && !batchFiles.length)) return;
   busy = true;
   $("composer").setAttribute("aria-busy", "true");
@@ -818,9 +847,9 @@ async function analyze() {
   let added = 0, reused = 0, skipped = 0;
   if (text) {
     try {
-      const response = await fetch("/api/jobs", {
+      const response = await fetch("/api/jobs?summary=true", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, outputs }),
+        body: JSON.stringify({ text, outputs, serial }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || "Unable to submit links");
@@ -835,7 +864,7 @@ async function analyze() {
   for (const file of [...batchFiles]) {
     try {
       $("detected").textContent = `Adding ${file.name}`;
-      const params = new URLSearchParams({ filename: file.name, outputs: outputs.join(",") });
+      const params = new URLSearchParams({ filename: file.name, outputs: outputs.join(","), serial });
       const response = await fetch(`/api/uploads?${params}`, {
         method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file,
       });
@@ -905,7 +934,7 @@ function renderSearchResults() {
 
 async function refreshJobs(attempt = 0) {
   try {
-    const response = await fetch("/api/jobs");
+    const response = await fetch("/api/jobs?summary=true");
     if (!response.ok) throw new Error(`snapshot failed: ${response.status}`);
     const data = await response.json();
     state.jobs.clear();
@@ -971,7 +1000,7 @@ $("batch-list").onclick = (event) => {
 for (const button of document.querySelectorAll("[data-preset]")) {
   button.onclick = () => {
     const values = button.dataset.preset.split(",");
-    for (const input of document.querySelectorAll("#outputs input")) input.checked = values.includes(input.value);
+    for (const input of document.querySelectorAll("#outputs .choices input")) input.checked = values.includes(input.value);
     refreshBatch();
   };
 }
@@ -1005,7 +1034,7 @@ $("library-search").addEventListener("input", () => {
   searchTimer = setTimeout(searchEvidence, 180);
 });
 
-const events = new EventSource("/api/events");
+const events = new EventSource("/api/events?summary=true");
 events.onmessage = async (event) => {
   const job = JSON.parse(event.data);
   if (job.type === "hello" || job.type === "resync") {

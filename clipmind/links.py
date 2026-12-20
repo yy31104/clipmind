@@ -19,14 +19,20 @@ def extract_urls(text: str) -> list[str]:
     return list(seen)
 
 
-def extract_sources(text: str) -> list[str]:
-    """Extract URLs, or accept one explicit existing local path."""
+def extract_sources(text: str | list[str]) -> list[str]:
+    """A list can mix explicit paths and links. Share text stays a single input."""
+    if isinstance(text, list):
+        return list(dict.fromkeys(source for entry in text for source in extract_sources(entry)))
     urls = extract_urls(text)
     if urls:
         return urls
     value = (text or "").strip().removeprefix("file://")
-    if value and Path(value).expanduser().is_file():
-        return [str(Path(value).expanduser().resolve())]
+    try:
+        if value and Path(value).expanduser().is_file():
+            return [str(Path(value).expanduser().resolve())]
+    except (OSError, ValueError, RuntimeError):
+        # A long caption or an invalid path is not a local input.
+        return []
     return []
 
 
@@ -40,8 +46,10 @@ def source_id_from_url(url: str) -> str | None:
     return source_id(url)
 
 
-def guess_title(text: str, url: str) -> str | None:
+def guess_title(text: str | list[str], url: str) -> str | None:
     """Best-effort title from share text, shown until metadata resolves."""
+    if isinstance(text, list):
+        text = next((entry for entry in text if url in entry), "")
     head = (text or "").split(url)[0]
     # Share captions belong to one line, never to the previous video.
     head = _URL_RE.split(head)[-1].split("\n")[-1]

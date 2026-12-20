@@ -64,6 +64,7 @@ app = FastAPI(title="ClipMind", lifespan=lifespan)
 
 
 class SubmitBody(BaseModel):
+    serial: bool = False
     outputs: list[Output] | None = Field(default=None, min_length=1)
     text: str
     reprocess: bool = False
@@ -127,7 +128,7 @@ def _pack(pack_id: str):
 
 
 @app.post("/api/jobs")
-async def submit(body: SubmitBody):
+async def submit(body: SubmitBody, summary: bool = False):
     urls = extract_sources(body.text)
     if not urls:
         raise HTTPException(400, "No supported URL or local media source was found.")
@@ -145,14 +146,14 @@ async def submit(body: SubmitBody):
             continue
         cached = None if body.reprocess else store.reusable(url, outputs=outputs)
         if cached is not None:
-            jobs.append(cached.public())
+            jobs.append(cached.public(summary=summary))
             reused += 1
             continue
         jobs.append(
             store.submit(
                 url,
                 guess_title(body.text, url) or url,
-                options={"force": body.force, "outputs": list(outputs)},
+                options={"force": body.force, "outputs": list(outputs), "serial": body.serial},
             ).public()
         )
         active.add(cache_key)
@@ -165,7 +166,8 @@ async def submit(body: SubmitBody):
 
 
 @app.post("/api/uploads")
-async def upload(request: Request, filename: str, force: bool = False, outputs: str | None = None):
+async def upload(request: Request, filename: str, force: bool = False,
+                 outputs: str | None = None, serial: bool = False):
     """Stream one browser-selected local file into the durable local library."""
     try:
         selection = selected(outputs.split(",") if outputs is not None else None)
@@ -198,7 +200,8 @@ async def upload(request: Request, filename: str, force: bool = False, outputs: 
         job = store.submit(
             str(destination),
             Path(safe_name).stem,
-            options={"force": force, "uploaded_filename": safe_name, "outputs": list(selection)},
+            options={"force": force, "uploaded_filename": safe_name,
+                     "outputs": list(selection), "serial": serial},
         )
         return job.public()
     except Exception:
@@ -221,8 +224,8 @@ async def reprocess(job_id: str, body: ReprocessBody | None = None):
 
 
 @app.get("/api/jobs")
-async def listing():
-    return {"jobs": store.listing(), "capacity": store.config.max_videos}
+async def listing(summary: bool = False):
+    return {"jobs": store.listing(summary=summary), "capacity": store.config.max_videos}
 
 
 @app.get("/api/search")
@@ -406,9 +409,9 @@ async def note_file(job_id: str):
 
 
 @app.get("/api/events")
-async def events():
+async def events(summary: bool = False):
     async def stream():
-        queue = store.subscribe()
+        queue = store.subscribe(summary=summary)
         try:
             yield f"data: {json.dumps({'type': 'hello'})}\n\n"
             while True:

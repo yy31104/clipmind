@@ -41,7 +41,9 @@ def load_complete_pack(dest: Path) -> dict:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise EvidencePackError("missing or invalid manifest.json") from exc
-    schema = manifest.get("schema") or {}
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("schema"), dict):
+        raise EvidencePackError("missing or invalid manifest schema")
+    schema = manifest["schema"]
     if (
         schema.get("name") != SCHEMA_NAME
         or schema.get("version") not in READABLE_SCHEMA_VERSIONS

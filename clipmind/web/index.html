@@ -6,7 +6,7 @@
 <meta name="description" content="Local-first multimodal video ingestion for humans and AI agents.">
 <title>ClipMind</title>
 <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="/static/style.css?v=9">
+    <link rel="stylesheet" href="/static/style.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -48,6 +48,7 @@
             <label><input type="checkbox" value="frames" checked> Keyframes</label>
           </div>
           <p id="output-help" aria-live="polite"></p>
+          <label id="serial-option" hidden><input type="checkbox" id="serial" checked> Process one video at a time</label>
         </fieldset>
         <div class="drop-message" id="drop-message" hidden>Drop to add local media</div>
         <div class="composer-foot">
@@ -157,6 +158,6 @@
   </form>
 </dialog>
 <script src="/static/exports.js?v=1"></script>
-<script src="/static/app.js?v=15"></script>
+<script src="/static/app.js?v=16"></script>
 </body>
 </html>

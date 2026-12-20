@@ -6,6 +6,7 @@ import os
 import shutil
 import tempfile
 import threading
+import zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,7 +19,7 @@ from scripts.check_search_ui import ROOT, local_server
 async def run(output, media, packs):
     env = {key: value for key, value in os.environ.items() if not key.startswith("CLIPMIND_")}
     env.update(CLIPMIND_OUT=str(packs), CLIPMIND_COOKIE_SOURCES="-", CLIPMIND_DOUYIN_BROWSER="0",
-               HF_HUB_OFFLINE="1", PYTHON_DOTENV_DISABLED="1", CLIPMIND_MAX_VIDEOS="1",
+               HF_HUB_OFFLINE="1", PYTHON_DOTENV_DISABLED="1", CLIPMIND_MAX_VIDEOS="3",
                NO_PROXY="127.0.0.1,localhost")
     sample = build_sample_video(media)
     shutil.copyfile(sample, media / "other.mp4")
@@ -40,6 +41,7 @@ async def run(output, media, packs):
                 await expect(page.locator("#analyze")).to_be_disabled()
                 await page.get_by_label("Keyframes", exact=True).check()
                 await expect(page.locator("#analyze")).to_have_text("Extract 3")
+                await expect(page.locator("#serial")).to_be_checked()
                 for name, width in [("wide", 1280), ("mobile", 390)]:
                     await page.set_viewport_size({"width": width, "height": 900})
                     assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -56,9 +58,26 @@ async def run(output, media, packs):
                     raise AssertionError("Batch did not finish")
                 jobs = await wait_for(3)
                 for j in jobs:
+                    assert j["options"]["serial"]
                     pack = json.loads((packs / j["id"] / "manifest.json").read_text())
                     assert pack["completeness"]["ocr"] == pack["completeness"]["transcript"] == "skipped"
                     assert 0 < pack["counts"]["preview_visual_states"] <= 24
+                snapshot = await (await page.request.get(origin + "/api/jobs?summary=true")).json()
+                assert all("visual_states" not in job["result"] for job in snapshot["jobs"])
+                await page.locator("#library .card").first.click()
+                await expect(page.locator('[data-tab="transcript"]')).to_be_hidden()
+                async with page.expect_download() as downloading:
+                    await page.get_by_text("Download quick frames (ZIP)").click()
+                with zipfile.ZipFile(await (await downloading.value).path()) as archive:
+                    names = archive.namelist()
+                    assert any(name.endswith(".jpg") for name in names)
+                    assert not any("/preview/" in name and name.endswith(".jpg") for name in names)
+                await page.locator('[data-tab="frames"]').click()
+                first = page.locator("#pane-frames .frame img").first
+                await expect(first).to_be_visible()
+                await first.evaluate("(image) => image.decode()")
+                await page.locator('[data-mode="inbox"]').click()
+                await expect(page.locator("#pane-frames img")).to_have_count(0)
                 await page.get_by_text("On-screen text", exact=True).first.click()
                 await page.get_by_label("Keyframes", exact=True).uncheck()
                 await page.locator("#file-input").set_input_files(sample)
@@ -78,7 +97,7 @@ async def run(output, media, packs):
                         assert json.loads(body)["rows"][0]["kind"] == "Screen"
                 await browser.close()
                 assert not errors, errors
-                print("PASS: two direct URLs, one duplicate URL, one local file, OCR-only retry and three exports")
+                print("PASS: serial batch, two direct URLs, one duplicate URL, one local file, quick ZIP, OCR-only and three exports")
         finally:
             srv.shutdown()
 

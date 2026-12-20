@@ -238,10 +238,12 @@ async def process(
             visual_states.annotate_change_kinds(canonical)
             if "frames" in wanted:
                 selected = visual_content.select_content_frames(canonical, spoken_intervals=spoken)
-        preview = visual_states.materialize_preview(
-            selected,
-            workdir / "visual_states" / "preview",
-        )
+        preview_dir = workdir / "visual_states" / "preview"
+        if compact:
+            preview_dir.mkdir(parents=True, exist_ok=True)
+            preview = selected  # The same JPEG can serve both roles.
+        else:
+            preview = visual_states.materialize_preview(selected, preview_dir)
         preview_seconds = round(time.perf_counter() - stage_started, 3)
         rank_started = time.perf_counter()
         ranked = False

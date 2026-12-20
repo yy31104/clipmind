@@ -12,7 +12,9 @@ ALL = ("speech", "ocr", "frames")
 def selected(outputs=None) -> tuple[str, ...]:
     if outputs is None:
         return ALL
-    if not outputs or isinstance(outputs, str) or set(outputs).difference(ALL):
+    if not isinstance(outputs, (list, tuple, set, frozenset)) or not outputs or any(
+        name not in ALL for name in outputs
+    ):
         raise ValueError("Choose speech, ocr, frames, or a combination.")
     return tuple(name for name in ALL if name in outputs)
 

@@ -6,7 +6,8 @@ import json
 import logging
 import time
 import uuid
-from dataclasses import asdict, dataclass, field, fields
+from contextlib import nullcontext
+from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 
 from . import acquisition, evidence
@@ -51,8 +52,23 @@ class Job:
             return 0.0
         return (self.finished_at or time.time()) - self.started_at
 
-    def public(self) -> dict:
-        data = asdict(self)
+    def public(self, *, summary: bool = False) -> dict:
+        if summary and self.result:
+            # The browser only needs the cover until a reader opens this job.
+            # Project first so asdict never deep-copies thousands of OCR rows.
+            modern = isinstance(self.result.get("visual_preview"), list)
+            previews = (self.result.get("visual_preview") if modern else self.result.get("keyframes")) or []
+            frames = previews or self.result.get("visual_states") or []
+            cover = frames[len(frames) // 2] if isinstance(frames, list) and frames else {}
+            brief = {key: self.result.get(key) for key in ("id", "platform", "duration")}
+            brief.update(
+                cover=cover.get("file") if isinstance(cover, dict) else None,
+                preview_frame_count=len(previews),
+                modern_frames=modern,
+            )
+            data = asdict(replace(self, result=brief))
+        else:
+            data = asdict(self)
         if self.status == "error" and not self.error_code:
             data.update(
                 error="A previous processing attempt failed.",
@@ -86,7 +102,9 @@ class JobStore:
         self.index = EvidenceIndex(self.storage.root / ".evidence-index.sqlite3")
         self.pools = Pools.from_settings(self.config)
         self._slots = asyncio.Semaphore(self.config.max_videos)
+        self._serial = asyncio.Semaphore(1)
         self._subscribers: set[asyncio.Queue] = set()
+        self._summary_queues: set[asyncio.Queue] = set()
         self._tasks: set[asyncio.Task] = set()
         self._started = False
         for record in self.storage.load():
@@ -98,19 +116,36 @@ class JobStore:
                 self.jobs[job.id] = job
 
     # --- pub/sub ----------------------------------------------------------
-    def subscribe(self) -> asyncio.Queue:
+    def subscribe(self, *, summary: bool = False) -> asyncio.Queue:
         queue: asyncio.Queue = asyncio.Queue(maxsize=256)
         self._subscribers.add(queue)
+        if summary:
+            self._summary_queues.add(queue)
         return queue
 
     def unsubscribe(self, queue: asyncio.Queue) -> None:
         self._subscribers.discard(queue)
+        self._summary_queues.discard(queue)
+
+    async def pending_events(self, queue: asyncio.Queue, pending: set[str]):
+        """CLI and SDK consumers remove IDs as they handle terminal status."""
+        while pending:
+            event = await queue.get()
+            if event.get("type") == "resync":
+                # A batch can fill a bounded queue before the consumer runs.
+                for job_id in sorted(pending):
+                    yield self.jobs[job_id].public()
+            elif event.get("id") in pending:
+                yield event
 
     def _publish(self, job: Job) -> None:
-        payload = job.public()
+        payloads = {}
         for queue in list(self._subscribers):
+            summary = queue in self._summary_queues
+            if summary not in payloads:
+                payloads[summary] = job.public(summary=summary)
             try:
-                queue.put_nowait(payload)
+                queue.put_nowait(payloads[summary])
             except asyncio.QueueFull:
                 # A stalled listener must not block the pipeline.
                 while True:
@@ -183,8 +218,13 @@ class JobStore:
             if not same_url and not same_source:
                 continue
             try:
-                evidence.load_complete_pack(self.workdir(job.id))
-            except evidence.EvidencePackError:
+                manifest = evidence.load_complete_pack(self.workdir(job.id))
+                config = manifest.get("configuration", {})
+                if not isinstance(config, dict) or "compact" in config:
+                    continue
+                if "outputs" in config and selected(config["outputs"]) != selected(outputs):
+                    continue
+            except (evidence.EvidencePackError, ValueError):
                 continue
             return job
         return None
@@ -220,7 +260,9 @@ class JobStore:
         task.add_done_callback(self._tasks.discard)
 
     async def _run(self, job: Job) -> None:
-        async with self._slots:
+        # Waiting serial jobs must not reserve normal capacity.
+        sequence = self._serial if job.options.get("serial") else nullcontext()
+        async with sequence, self._slots:
             job.status = "running"
             job.started_at = time.time()
             job.finished_at = None
@@ -286,19 +328,17 @@ class JobStore:
     def _persist(self, job: Job) -> None:
         self.storage.save(job.id, job.record())
 
-    def listing(self) -> list[dict]:
-        return [j.public() for j in sorted(
+    def listing(self, *, summary: bool = False) -> list[dict]:
+        return [j.public(summary=summary) for j in sorted(
             self.jobs.values(), key=lambda j: j.created_at, reverse=True)]
 
     def workdir(self, job_id: str) -> Path:
         return self.storage.workdir(job_id)
 
     def search(self, query: str, *, limit: int = 20) -> list[dict]:
-        eligible = set()
-        for job in self.jobs.values():
-            if job.status == "done":
-                self._sync_index(job)
-                eligible.add(job.id)
+        eligible = self.index.sync_many(
+            (j.id, self.workdir(j.id)) for j in self.jobs.values() if j.status == "done"
+        )
         return self.index.search(query, limit=limit, eligible_ids=eligible)
 
     def _sync_index(self, job: Job) -> None:
