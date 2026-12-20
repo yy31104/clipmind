@@ -5,8 +5,8 @@
   --line: #e6e5e1;
   --line-strong: #d6d5d0;
   --text: #1a1a18;
-  --muted: #76756e;
-  --faint: #a3a29b;
+  --muted: #696962;
+  --faint: #74736d;
   --accent: #2f6f4e;
   --accent-soft: #e7f0ea;
   --danger: #a33a2c;
@@ -22,7 +22,7 @@
     --line-strong: #3a3a37;
     --text: #ecebe7;
     --muted: #9a9992;
-    --faint: #6d6c66;
+    --faint: #a4a39c;
     --accent: #7bc39a;
     --accent-soft: #1e2a24;
     --danger: #e08b7c;
@@ -431,7 +431,8 @@ h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.08; letter-spacing: -.04e
   .hero-copy { padding-top: 0; }
   .sub { max-width: 34ch; }
   .source-list { margin-top: 14px; }
-  .library-head { display: grid; align-items: stretch; }
+  .library-head { display: grid; grid-template-columns:minmax(0,1fr); justify-items:stretch; align-items: stretch; }
+  .search-field input { width:100%; min-width:0; }
   .search-field, .search-field.prominent { width: 100%; }
   .cost-estimate, .pack-overview, .settings-grid { grid-template-columns: 1fr 1fr; }
   .setting-row.wide { grid-column: 1 / -1; }
@@ -482,9 +483,11 @@ dialog p { line-height: 1.6; }
 .presets button, #batch-list button { background:var(--surface-2); color:var(--text); font: inherit; font-size: 13px; border:1px solid transparent; padding:6px 12px; cursor:pointer; border-radius: 20px; }
 .presets button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
 .choices { margin: 12px 0 4px; font-size: 14px; }
-.choices label, #serial-option { display:inline-flex; gap:6px; align-items:center; cursor:pointer; min-height:32px; }
-#serial-option { font-size:14px; margin-top:6px; }
-.choices input, #serial { accent-color:var(--accent); width:17px; height:17px; margin:0; }
+.choices label, #serial-option, #upload-options label { display:inline-flex; gap:6px; align-items:center; cursor:pointer; min-height:32px; }
+#serial-option, #upload-options { font-size:14px; margin-top:6px; }
+#upload-help { margin:0 0 2px 23px; color:var(--muted); line-height:1.45; }
+#upload-options input { flex-shrink:0; }
+.choices input, #serial, #temporary { accent-color:var(--accent); width:17px; height:17px; margin:0; }
 #output-help { margin: 3px 0 0; }
 #batch-list:not(:empty) { padding:0 18px 12px; font-size:13px; gap: 6px; }
 #batch-list button { max-width:100%; overflow-wrap:anywhere; }

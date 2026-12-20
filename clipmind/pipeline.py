@@ -318,7 +318,7 @@ async def process(
         try:
             cleanup_temporary(
                 workdir,
-                keep_source=completed and config.keep_source_video,
+                keep_source=completed and config.keep_source_video and not options.get("temporary_upload"),
             )
         except Exception:  # noqa: BLE001 - cleanup must not replace the root error
             pass

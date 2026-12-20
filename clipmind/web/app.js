@@ -321,7 +321,9 @@ function jobCard(job) {
   const source = failed && urlish(job.title)
     ? `<div class="job-source">${esc(job.title.replace(/^\/+/, ""))}</div>`
     : "";
-  const retry = job.error_code === "cost_limit_exceeded"
+  const retry = job.options?.temporary_upload
+    ? '<p class="hint">Temporary upload. Choose the file again and keep its copy to allow retries.</p>'
+    : job.error_code === "cost_limit_exceeded"
     ? `<button class="primary compact" data-force="${job.id}">Process anyway</button>`
     : `<button class="secondary compact" data-reprocess="${job.id}">Reprocess</button>`;
   return `<article class="job ${failed ? "error" : job.status}">
@@ -592,10 +594,10 @@ async function openDetail(id, focus = null) {
     <div class="actions quiet-actions">
       <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=text" ${noImages || (quick && noSpeech) ? "hidden" : ""} download>Download text-only pack</a>
       <a class="secondary action" href="/api/jobs/${job.id}/evidence.zip?profile=full" ${quick || noImages ? "hidden" : ""} download>Download full pack (all screenshots)</a>
-      <button class="secondary action" id="reprocess">Reprocess</button>
+      <button class="secondary action" id="reprocess" ${job.options?.temporary_upload ? "hidden" : ""}>Reprocess</button>
       <button class="secondary action" id="send-kb" ${state.kbInbox ? "" : "hidden"}>Send to knowledge base</button>
     </div>
-    <p class="hint">${hint}</p>
+    <p class="hint">${hint}${job.options?.temporary_upload ? " This upload was temporary. Select the file again to reprocess it." : ""}</p>
     <p id="handoff-status" class="hint"></p>
     <details class="developer">
       <summary>Developer details</summary>
@@ -811,6 +813,11 @@ function refreshBatch() {
   const links = pastedLinks($("input").value);
   const count = links.length + batchFiles.length;
   $("serial-option").hidden = count < 2;
+  $("upload-options").hidden = !batchFiles.length;
+  if (!batchFiles.length) $("temporary").checked = false;
+  $("upload-help").textContent = $("temporary").checked
+    ? "The copy is removed even on failure. Select the original again to retry."
+    : "A copy stays in this library for retries. Your original stays untouched.";
   const outputs = choices();
   const hosts = new Map();
   for (const link of links) {
@@ -847,6 +854,7 @@ async function analyze() {
   const text = $("input").value.trim();
   const outputs = choices();
   const serial = !$("serial-option").hidden && $("serial").checked;
+  const temporary = $("temporary").checked;
   if (busy || !outputs.length || (!text && !batchFiles.length)) return;
   busy = true;
   $("composer").setAttribute("aria-busy", "true");
@@ -873,8 +881,10 @@ async function analyze() {
   // Send one file at a time. Leave failures in the queue for a deliberate retry.
   for (const file of [...batchFiles]) {
     try {
+      const limit = state.health?.max_upload_mb;
+      if (limit && file.size > limit * 1024 * 1024) throw new Error(`Larger than the ${limit} MiB upload limit.`);
       $("detected").textContent = `Adding ${file.name}`;
-      const params = new URLSearchParams({ filename: file.name, outputs: outputs.join(","), serial });
+      const params = new URLSearchParams({ filename: file.name, outputs: outputs.join(","), serial, temporary });
       const response = await fetch(`/api/uploads?${params}`, {
         method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file,
       });

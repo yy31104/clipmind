@@ -145,9 +145,9 @@ class ServerEventTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("Bilibili", html)
         self.assertNotIn("TikTok", html)
         self.assertNotIn('\u5c0f\u7ea2\u4e66', html)
-        self.assertIn('/static/style.css?v=11', html)
-        self.assertIn('/static/app.js?v=17', html)
-        self.assertLess(html.index('/static/exports.js?v=2'), html.index('/static/app.js?v=17'))
+        self.assertIn('/static/style.css?v=12', html)
+        self.assertIn('/static/app.js?v=18', html)
+        self.assertLess(html.index('/static/exports.js?v=2'), html.index('/static/app.js?v=18'))
         self.assertIn('SOURCE_LABEL[item.platform] || item.platform', javascript)
         self.assertIn('supportedSourceLabels(health.supported_sources)', javascript)
 

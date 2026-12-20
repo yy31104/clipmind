@@ -10,7 +10,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import uuid
 from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
@@ -167,46 +166,34 @@ async def submit(body: SubmitBody, summary: bool = False):
 
 @app.post("/api/uploads")
 async def upload(request: Request, filename: str, force: bool = False,
-                 outputs: str | None = None, serial: bool = False):
-    """Stream one browser-selected local file into the durable local library."""
+                 outputs: str | None = None, serial: bool = False, temporary: bool = False):
+    """Stream a browser upload to the retry library or directly into a temporary job."""
     try:
         selection = selected(outputs.split(",") if outputs is not None else None)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    safe_name = Path(filename).name
+    safe_name = Path(filename.replace("\\", "/")).name
     suffix = Path(safe_name).suffix.casefold()
     if not safe_name or suffix not in MEDIA_EXTENSIONS:
         raise HTTPException(
             415,
             "Unsupported media type. Choose a video or audio file supported by FFmpeg.",
         )
-    upload_root = store.storage.root / ".uploads"
-    upload_root.mkdir(parents=True, exist_ok=True)
-    destination = upload_root / f"{uuid.uuid4().hex}{suffix}"
     maximum = store.config.max_upload_mb * 1024 * 1024
     written = 0
-    try:
-        with destination.open("xb") as handle:
-            async for chunk in request.stream():
-                written += len(chunk)
-                if written > maximum:
-                    raise HTTPException(
-                        413,
-                        f"File exceeds the configured {store.config.max_upload_mb} MB upload limit.",
-                    )
-                handle.write(chunk)
+    options = {"force": force, "outputs": list(selection), "serial": serial}
+    with store.upload(safe_name, temporary=temporary, options=options) as (job, handle):
+        async for chunk in request.stream():
+            written += len(chunk)
+            if written > maximum:
+                raise HTTPException(
+                    413,
+                    f"File exceeds the configured {store.config.max_upload_mb} MB upload limit.",
+                )
+            handle.write(chunk)
         if written == 0:
             raise HTTPException(400, "The uploaded file is empty.")
-        job = store.submit(
-            str(destination),
-            Path(safe_name).stem,
-            options={"force": force, "uploaded_filename": safe_name,
-                     "outputs": list(selection), "serial": serial},
-        )
-        return job.public()
-    except Exception:
-        destination.unlink(missing_ok=True)
-        raise
+    return job.public()
 
 
 @app.post("/api/jobs/{job_id}/reprocess")
@@ -216,6 +203,8 @@ async def reprocess(job_id: str, body: ReprocessBody | None = None):
         raise HTTPException(404, "no such job")
     if source.status in {"queued", "running"}:
         raise HTTPException(409, "This job is already processing.")
+    if source.options.get("temporary_upload"):
+        raise HTTPException(409, "This upload was temporary. Choose the original file again.")
     return store.submit(
         source.url,
         source.title,

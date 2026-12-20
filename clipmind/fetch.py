@@ -800,10 +800,14 @@ async def _fetch_local(url: str, workdir: Path, adapter) -> MediaAsset:
     workdir.mkdir(parents=True, exist_ok=True)
     # Only the copy inside the owned directory belongs to ClipMind. ``source``
     # is the user's own file and must never become something cleanup deletes.
-    root = acquisition.open_workspace(workdir, strategy="local file copy")
     suffix = source.suffix.casefold() or ".media"
-    dest = root / f"source{suffix}"
-    await asyncio.to_thread(shutil.copy2, source, dest)
+    dest = acquisition.workspace(workdir) / f"source{suffix}"
+    # A one-use upload was streamed into this exact job-owned file already.
+    staged = not dest.is_symlink() and dest.resolve() == source
+    strategy = "temporary upload" if staged else "local file copy"
+    acquisition.open_workspace(workdir, strategy=strategy)
+    if not staged:
+        await asyncio.to_thread(shutil.copy2, source, dest)
     metadata = await _probe_local(dest)
     digest = await asyncio.to_thread(_sha256, dest)
     info = adapter.normalize_info(
@@ -815,7 +819,7 @@ async def _fetch_local(url: str, workdir: Path, adapter) -> MediaAsset:
             # Evidence Pack provenance may be shared. Preserve the filename but
             # never publish the user's absolute local directory.
             "webpage_url": f"local:///{quote(source.name)}",
-            "_clipmind_strategy": "local file copy",
+            "_clipmind_strategy": strategy,
         },
     )
     return MediaAsset(media_path=dest, info=info)

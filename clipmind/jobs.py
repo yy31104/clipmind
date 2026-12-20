@@ -6,7 +6,7 @@ import json
 import logging
 import time
 import uuid
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext, suppress
 from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 
@@ -189,11 +189,55 @@ class JobStore:
             title=title or url,
             options=dict(options or {}),
         )
+        self._enqueue(job)
+        return job
+
+    def _enqueue(self, job: Job) -> None:
         self._persist(job)
         self.jobs[job.id] = job
         self._schedule(job)
         self._publish(job)
-        return job
+
+    @contextmanager
+    def upload(self, filename: str, *, temporary: bool, options: dict):
+        """Queue only a completed stream. Recovery discards interrupted transfers."""
+        job_id = uuid.uuid4().hex[:12]
+        suffix = Path(filename).suffix.casefold()
+        workdir = self.workdir(job_id)
+        if temporary:
+            workdir.mkdir(parents=True, exist_ok=False)
+            root = acquisition.open_workspace(workdir, strategy="temporary upload")
+            destination = root / f"source{suffix}"
+            options = {**options, "temporary_upload": True}
+        else:
+            root = self.storage.root / ".uploads"
+            root.mkdir(parents=True, exist_ok=True)
+            destination = root / f"{uuid.uuid4().hex}{suffix}"
+
+        job = Job(id=job_id, url=str(destination), title=Path(filename).stem,
+                  options={**options, "uploaded_filename": filename})
+        created = False
+        try:
+            if temporary:
+                # The durable state precedes any bytes, but a half-uploaded file
+                # is never eligible for scheduling or displayed as queued.
+                job.status, job.stage = "running", "uploading"
+                self._persist(job)
+            with destination.open("xb") as stream:
+                created = True
+                yield job, stream
+            job.status = job.stage = "queued"
+            self._enqueue(job)
+        except BaseException:
+            if job_id not in self.jobs:
+                if temporary:
+                    if acquisition.purge(workdir):
+                        (workdir / "job.json").unlink(missing_ok=True)
+                        with suppress(OSError):
+                            workdir.rmdir()
+                elif created:
+                    destination.unlink(missing_ok=True)
+            raise
 
     def reusable(self, url: str, *, outputs=None) -> Job | None:
         """Find the newest complete Evidence Pack for the same known source."""
