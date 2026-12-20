@@ -6,6 +6,7 @@ on:
       - ".github/workflows/desktop-preview.yml"
       - "packaging/windows.nsi"
       - "scripts/build_windows_installer.py"
+      - "scripts/check_installed_preview.py"
       - "clipmind/desktop.py"
       - "clipmind/web/**"
       - "site/**"
@@ -55,10 +56,14 @@ jobs:
           $wheel = Join-Path $env:RUNNER_TEMP "uv.whl"
           Invoke-WebRequest "https://files.pythonhosted.org/packages/94/5d/f8905f9af5cd46af2a688b2246dbb5a4d95b8557eeffd7f241e037659d9e/uv-0.11.14-py3-none-win_amd64.whl" -OutFile $wheel
           python scripts/build_windows_installer.py $wheel --compiler $compiler
-      - name: Install, start the UI, and uninstall without touching the library
+      - name: Install, extract quick frames, check the ZIP and preserve the library on uninstall
         shell: pwsh
         run: |
           $env:CLIPMIND_OUT = Join-Path $env:RUNNER_TEMP "test-library"
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+            if ($LASTEXITCODE) { throw "Cannot prepare the FFmpeg fixture" }
+          }
           $homeDir = Join-Path $env:LOCALAPPDATA "Programs\ClipMind"
           $setup = Start-Process "dist\ClipMind-Windows-x64-Setup.exe" -ArgumentList "/S" -PassThru -Wait
           if ($setup.ExitCode -ne 0) { throw "Setup failed with exit code $($setup.ExitCode)" }
@@ -74,6 +79,8 @@ jobs:
               } catch { Start-Sleep 1 }
             }
             if (!$ready) { throw "Missing batch controls" }
+            python scripts/check_installed_preview.py --port 18519 --library "$env:CLIPMIND_OUT"
+            if ($LASTEXITCODE) { throw "Media or ZIP check failed" }
             Set-Content -Path "$env:CLIPMIND_OUT\preserve.txt" -Value "keep"
           } finally {
             if (!$server.HasExited) { taskkill /PID $server.Id /T /F }
