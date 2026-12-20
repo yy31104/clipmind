@@ -272,6 +272,9 @@ def entrypoint(argv: list[str] | None = None) -> int:
             return 0 if report["ready"] else 1
         if args.command == "serve":
             import uvicorn
+            from .desktop import prepare_progress_lock
+
+            prepare_progress_lock()
 
             uvicorn.run("clipmind.server:app", host=args.host, port=args.port)
             return 0

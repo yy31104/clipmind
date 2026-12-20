@@ -4,10 +4,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 import socket
-import time
+import sys
 import threading
+import time
 import webbrowser
 
 
@@ -28,6 +28,19 @@ def _prepare_dependency_path() -> None:
         return
     entries.extend(item for item in current.split(os.pathsep) if item)
     os.environ["PATH"] = os.pathsep.join(dict.fromkeys(entries))
+
+
+def prepare_progress_lock() -> None:
+    """Keep the Mac server's MLX progress bars within this process."""
+    if sys.platform != "darwin":
+        return
+    try:
+        from tqdm import tqdm
+    except ImportError:
+        return
+    # tqdm otherwise creates a multiprocessing semaphore even for hidden
+    # progress bars. The server may exit by signal before Python finalizers.
+    tqdm.set_lock(threading.RLock())
 
 
 def _open_when_ready(host: str, port: int) -> None:
@@ -63,6 +76,7 @@ def entrypoint(argv: list[str] | None = None) -> None:
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args(argv)
     _prepare_dependency_path()
+    prepare_progress_lock()
 
     if not args.no_browser:
         threading.Thread(target=_open_when_ready, args=(args.host, args.port), daemon=True).start()

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from clipmind import desktop, fetch, ocr
 
@@ -25,6 +25,17 @@ class DesktopWorkerTests(unittest.TestCase):
             desktop.entrypoint([*command[1:], "52", "3", "--ignore-config", "https://example.org"])
             run.assert_called_once_with(52, 3, ["--ignore-config", "https://example.org"])
             self.assertEqual(fetch._downloader_command(), [sys.executable, "--download-worker"])
+
+    def test_mac_service_keeps_progress_lock_process_local(self):
+        progress = Mock()
+        with (patch.dict(sys.modules, {"tqdm": progress}),
+              patch.object(sys, "platform", "darwin"), patch("uvicorn.run")):
+            desktop.entrypoint(["--no-browser"])
+        progress.tqdm.set_lock.assert_called_once()
+        lock, = progress.tqdm.set_lock.call_args.args
+        with lock:
+            with lock:
+                self.assertEqual(type(lock).__module__, "_thread")
 
     def test_unfrozen_uses_python_safe_path_and_standalone_downloader(self):
         self.assertEqual(ocr._vision_worker_command()[1:], ["-u", "-P", "-m", "clipmind.ocr_worker"])
